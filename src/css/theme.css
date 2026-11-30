@@ -5,6 +5,7 @@
 @import "nav.css";
 @import "footer.css";
 @import "forms.css";
+@import "link-arrow.css"; /* .link-arrow text link with animated arrow */
 @import "quote.css";
 @import "footnotes.css"; /* [Footnote] tags, see inc/footnotes.php */
 @import "toc.css"; /* [cb_toc], see inc/toc.php */
@@ -13,4 +14,4 @@
 /* @import "tables.css"; -- uncomment if this project actually needs styled tables */
 /* @import "accordion.css"; -- uncomment if this project actually needs styled accordions */
 @import "blocks.css"; /* generated — concatenation of src/blocks/*.css, see src/build/generate-utilities.js */
-@import "fixed-header.css"; /* module: fixed-header */
+@import "masthead.css"; /* transparent header over the page hero, not fixed */

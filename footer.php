@@ -3,6 +3,38 @@
 <?php
 $footer_logos = cb_istp2027_get_repeater_setting( 'footer_logos' );
 $footer_email = cb_istp2027_get_setting( 'email' );
+
+// Site-wide CTA (Site-Wide Settings → Footer). Same markup/CSS as the Landing CTA block.
+// Not shown on the one-off landing page template.
+$cta_title = cb_istp2027_get_setting( 'cta_title' );
+$cta_text  = cb_istp2027_get_setting( 'cta_link_text' );
+$cta_raw   = cb_istp2027_get_setting( 'cta_link_url' );
+$cta_url   = $cta_raw ? ( preg_match( '#^(https?:)?//#', $cta_raw ) ? $cta_raw : home_url( '/' . ltrim( $cta_raw, '/' ) ) ) : '';
+$cta_new   = (bool) cb_istp2027_get_setting( 'cta_new_tab' );
+
+if ( ! is_page_template( 'template-landing.php' ) && ( $cta_title || ( $cta_text && $cta_url ) ) ) {
+	?>
+<section class="cta cta--site has-teal-background-color">
+	<div class="container">
+		<div class="cta__inner">
+			<?php
+			if ( $cta_title ) {
+				?>
+				<h2 class="cta__title"><?php echo esc_html( $cta_title ); ?></h2>
+				<?php
+			}
+
+			if ( $cta_text && $cta_url ) {
+				?>
+				<a class="btn btn-primary" href="<?php echo esc_url( $cta_url ); ?>"<?php echo $cta_new ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo cb_istp2027_is_external_url( $cta_url ) ? cb_istp2027_external_link_icon() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><?php echo esc_html( $cta_text ); ?></a>
+				<?php
+			}
+			?>
+		</div>
+	</div>
+</section>
+	<?php
+}
 ?>
 <footer id="footer">
 	<div class="container">

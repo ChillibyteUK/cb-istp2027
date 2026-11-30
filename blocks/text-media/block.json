@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/text-media",
+	"title": "Text & Media",
+	"category": "cb-istp2027",
+	"icon": "align-pull-right",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"linkText": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkTarget": { "type": "boolean", "default": false },
+		"linkStyle": { "type": "string", "default": "link" },
+		"imageId": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"aspect": { "type": "string", "default": "3-2" },
+		"imageSide": { "type": "string", "default": "right" },
+		"textAlign": { "type": "string", "default": "top" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

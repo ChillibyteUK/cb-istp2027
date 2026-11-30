@@ -20,3 +20,15 @@
 	font-size: var(--fs-lede);
 	line-height: 1.5;
 }
+
+/* Small label above a heading. */
+.eyebrow {
+	margin: 0 0 var(--space-2);
+	font-size: var(--fs-meta);
+	font-weight: var(--fw-600);
+	letter-spacing: 0.08em;
+	line-height: 1.3;
+	text-transform: uppercase;
+	color: var(--col-heading);
+}
+

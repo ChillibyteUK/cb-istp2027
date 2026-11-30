@@ -1,0 +1,40 @@
+/*
+ * Text link with a trailing arrow: underlined label, arrow that nudges right
+ * on hover/focus. Markup: <a class="link-arrow">Label <svg>…</svg></a> —
+ * see cb_istp2027_link_arrow_icon() in inc/utilities.php.
+ */
+.link-arrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	font-weight: var(--fw-500);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+
+	svg {
+		flex: none;
+		width: 1.1em;
+		height: 1.1em;
+		transition: transform var(--transition);
+	}
+
+	&:is(:hover, :focus-visible) svg {
+		transform: translateX(0.3em);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		svg {
+			transition: none;
+		}
+
+		&:is(:hover, :focus-visible) svg {
+			transform: none;
+		}
+	}
+}
+
+/* The optional link under a block's text (cb_istp2027_block_link()). */
+.block-link {
+	margin: var(--space-3) 0 0;
+}
+

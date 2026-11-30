@@ -74,7 +74,7 @@ a {
 }
 
 /* Dark backgrounds: links, headings and text are white. */
-:is(#footer, .hero, .has-navy-background-color) {
+:is(#footer, .hero, .page-hero, .has-navy-background-color) {
 	--col-heading: var(--col-white);
 	--col-body: var(--col-white);
 
@@ -94,7 +94,7 @@ a {
 	outline-offset: 2px;
 }
 
-:is(#footer, .hero, .has-navy-background-color) :focus-visible {
+:is(#footer, .hero, .page-hero, .has-navy-background-color) :focus-visible {
 	outline-color: var(--col-amber);
 }
 

@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/landing-hero",
+	"title": "Landing Hero",
+	"category": "cb-istp2027",
+	"icon": "cover-image",
+	"attributes": {
+		"backgroundId": { "type": "number", "default": 0 },
+		"backgroundUrl": { "type": "string", "default": "" },
+		"logoId": { "type": "number", "default": 0 },
+		"logoUrl": { "type": "string", "default": "" },
+		"logoAlt": { "type": "string", "default": "ISTP27" },
+		"eyebrow": { "type": "string", "default": "Welcome to the" },
+		"title": { "type": "string", "default": "International Summit on the Teaching Profession" },
+		"details": { "type": "string", "default": "London\nUnited Kingdom\n9 - 11 March 2027" },
+		"linkText": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkTarget": { "type": "boolean", "default": false },
+		"buttonStyle": { "type": "string", "default": "primary" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

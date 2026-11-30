@@ -124,6 +124,28 @@ function cb_istp2027_register_settings_page() {
 			),
 			'description' => 'Colophon links (Privacy, Cookies etc.) shown bottom right of the footer, in order. A selected file overrides the URL. If empty, a Cookies link to /cookie-policy/ is shown.',
 		),
+		'cta_title'                 => array(
+			'label'       => 'CTA Title',
+			'type'        => 'text',
+			'section'     => 'cb_istp2027_footer',
+			'description' => 'Site-wide call to action, shown above the footer on every page. Leave the title and link empty to hide it.',
+		),
+		'cta_link_text'             => array(
+			'label'   => 'CTA Link Text',
+			'type'    => 'text',
+			'section' => 'cb_istp2027_footer',
+		),
+		'cta_link_url'              => array(
+			'label'       => 'CTA Link URL',
+			'type'        => 'text',
+			'section'     => 'cb_istp2027_footer',
+			'description' => 'Full URL, or a path such as /registration/.',
+		),
+		'cta_new_tab'               => array(
+			'label'   => 'CTA Link: open in new tab',
+			'type'    => 'checkbox',
+			'section' => 'cb_istp2027_footer',
+		),
 		'phone'                     => array(
 			'label'   => 'Phone',
 			'type'    => 'text',

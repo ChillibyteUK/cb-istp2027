@@ -456,3 +456,49 @@ function cb_istp2027_is_external_url( $url ) {
 function cb_istp2027_external_link_icon() {
 	return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
 }
+
+/**
+ * The right-pointing arrow used after text links (.link-arrow, see
+ * src/css/link-arrow.css), inline so it takes the link's colour. Decorative.
+ *
+ * @return string SVG markup.
+ */
+function cb_istp2027_link_arrow_icon() {
+	return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+}
+
+/**
+ * The optional link under a block's text, as chosen in its editor fields:
+ * linkText, linkUrl, linkTarget (new tab) and linkStyle — 'link' for an
+ * underlined text link with an animated arrow, or 'primary' / 'secondary' /
+ * 'light' for a button. Shared by Title & Text and Text & Media.
+ *
+ * @param array $attributes Block attributes.
+ * @return string Escaped HTML, or '' when there is no link.
+ */
+function cb_istp2027_block_link( $attributes ) {
+	$text = $attributes['linkText'] ?? '';
+	$url  = $attributes['linkUrl'] ?? '';
+	if ( ! $text || ! $url ) {
+		return '';
+	}
+
+	$buttons = array(
+		'primary'   => 'btn btn-primary',
+		'secondary' => 'btn',
+		'light'     => 'btn btn-light',
+	);
+	$style   = $attributes['linkStyle'] ?? 'link';
+	$target  = ! empty( $attributes['linkTarget'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+
+	if ( isset( $buttons[ $style ] ) ) {
+		$inner = ( cb_istp2027_is_external_url( $url ) ? cb_istp2027_external_link_icon() : '' ) . esc_html( $text );
+		$class = $buttons[ $style ];
+	} else {
+		$inner = esc_html( $text ) . cb_istp2027_link_arrow_icon();
+		$class = 'link-arrow';
+	}
+
+	return '<p class="block-link"><a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '"' . $target . '>' . $inner . '</a></p>';
+}
+

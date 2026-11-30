@@ -16,6 +16,17 @@
 	max-width: var(--container-max-width);
 }
 
+/* Page content is not wrapped in a container (so blocks like Hero can run full
+   width and constrain their own content). Loose core blocks — paragraphs,
+   headings, lists — placed directly in a page get the container treatment
+   here; our own blocks are <section>s that carry their own .container. */
+main > :not(section, .alignfull) {
+	width: 100%;
+	max-width: var(--container-max-width);
+	margin-inline: auto;
+	padding-inline: var(--container-padding);
+}
+
 .wp-block-columns:not(.alignfull):not(.alignwide) {
 	width: 100%;
 	margin-inline: auto;

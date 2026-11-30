@@ -89,3 +89,8 @@
 		}
 	}
 }
+
+/* Site-wide CTA band above the footer (rendered by footer.php). */
+.cta--site {
+	color: var(--col-white);
+}

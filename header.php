@@ -21,7 +21,7 @@
 <header id="masthead">
 	<nav class="navbar container" aria-label="Primary navigation">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="navbar-brand">
-			<?php bloginfo( 'name' ); ?>
+			<img src="<?php echo esc_url( add_query_arg( 'v', filemtime( get_theme_file_path( 'img/istp-logo.svg' ) ), get_theme_file_uri( 'img/istp-logo.svg' ) ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="629" height="224">
 		</a>
 
 		<button class="navbar-toggler" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Toggle navigation">

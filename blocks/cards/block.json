@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/cards",
+	"title": "Cards",
+	"category": "cb-istp2027",
+	"icon": "columns",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"headingLevel": { "type": "string", "default": "h2" },
+		"cardStyle": { "type": "string", "default": "numbers" },
+		"cards": { "type": "array", "default": [] },
+		"linkText": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkTarget": { "type": "boolean", "default": false },
+		"linkStyle": { "type": "string", "default": "primary" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

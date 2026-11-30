@@ -1,92 +1,91 @@
 <?php
 /**
- * Block template for Hero.
+ * Block template for Hero (inner-page hero). The Home/landing hero is the
+ * separate Landing Hero block.
  *
  * @package cb-istp2027
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$background_id  = (int) ( $attributes['backgroundId'] ?? 0 );
-$background_url = $attributes['backgroundUrl'] ?? '';
-$logo_id        = (int) ( $attributes['logoId'] ?? 0 );
-$logo_url       = $attributes['logoUrl'] ?? '';
-$logo_alt       = $attributes['logoAlt'] ?? '';
-$eyebrow        = $attributes['eyebrow'] ?? '';
-$title          = $attributes['title'] ?? '';
-$details        = array_filter( array_map( 'trim', preg_split( '/\R/', $attributes['details'] ?? '' ) ) );
+$title       = $attributes['title'] ?? '';
+$intro       = $attributes['intro'] ?? '';
+$murmuration = ! empty( $attributes['murmuration'] );
+$link_text   = $attributes['linkText'] ?? '';
+$link_url    = $attributes['linkUrl'] ?? '';
+$has_link    = $link_text && $link_url;
 
-$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'hero' ) );
+if ( ! $title && ! $intro && ! $has_link ) {
+	return;
+}
+
+$button_classes = array(
+	'primary'   => 'btn btn-primary',
+	'secondary' => 'btn',
+	'light'     => 'btn btn-light',
+);
+$button_class   = $button_classes[ $attributes['buttonStyle'] ?? 'primary' ] ?? $button_classes['primary'];
+
+$wrapper_args = array( 'class' => 'page-hero' . ( $murmuration ? ' page-hero--murmuration' : '' ) );
+if ( $murmuration ) {
+	$wrapper_args['data-murmuration'] = '';
+
+	// The flock engine is its own bundle, loaded only on pages that use it.
+	$murmuration_rel = '/js/murmuration.min.js';
+	if ( file_exists( get_theme_file_path( $murmuration_rel ) ) ) {
+		wp_enqueue_script( 'cb-istp2027-murmuration', get_theme_file_uri( $murmuration_rel ), array(), filemtime( get_theme_file_path( $murmuration_rel ) ), true );
+	}
+}
+
+$wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
 ?>
 <section <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
 	<?php
-	if ( $background_id ) {
-		echo wp_get_attachment_image(
-			$background_id,
-			'full',
-			false,
-			array(
-				'class'         => 'hero__bg',
-				'alt'           => '',
-				'sizes'         => '100vw',
-				'loading'       => 'eager',
-				'fetchpriority' => 'high',
-			)
-		);
-	} elseif ( $background_url ) {
+	if ( $murmuration ) {
 		?>
-		<img class="hero__bg" src="<?php echo esc_url( $background_url ); ?>" alt="" fetchpriority="high">
+		<canvas class="page-hero__flock" aria-hidden="true"></canvas>
 		<?php
 	}
 	?>
-	<div class="hero__overlay" aria-hidden="true"></div>
-	<img class="hero__murmuration" src="<?php echo esc_url( add_query_arg( 'v', filemtime( get_theme_file_path( 'img/murmuration.svg' ) ), get_theme_file_uri( 'img/murmuration.svg' ) ) ); ?>" alt="" aria-hidden="true" fetchpriority="high">
-	<div class="container hero__inner">
-		<?php
-		if ( $logo_id ) {
-			echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'hero__logo', 'alt' => $logo_alt ) );
-		} elseif ( $logo_url ) {
-			?>
-			<img class="hero__logo" src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $logo_alt ); ?>">
+	<div class="container page-hero__inner">
+		<div class="page-hero__text">
 			<?php
-		}
-		?>
-		<div class="hero__text">
-			<?php
-			if ( $eyebrow ) {
-				?>
-				<p class="hero__eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
-				<?php
-			}
 			if ( $title ) {
 				?>
-				<h1 class="hero__title"><?php echo esc_html( $title ); ?></h1>
-				<?php
-			}
-			if ( $details ) {
-				?>
-				<ul class="hero__details">
-					<?php foreach ( $details as $detail ) { ?>
-						<li><?php echo esc_html( $detail ); ?></li>
-					<?php } ?>
-				</ul>
+				<h1 class="page-hero__title"><?php echo esc_html( $title ); ?></h1>
 				<?php
 			}
 
-			$link_text = $attributes['linkText'] ?? '';
-			$link_url  = $attributes['linkUrl'] ?? '';
-			if ( $link_text && $link_url ) {
-				$button_classes = array(
-					'primary'   => 'btn btn-primary',
-					'secondary' => 'btn',
-					'light'     => 'btn btn-light',
-				);
-				$button_class   = $button_classes[ $attributes['buttonStyle'] ?? 'primary' ] ?? $button_classes['primary'];
+			if ( $intro ) {
 				?>
-				<a class="hero__button <?php echo esc_attr( $button_class ); ?>" href="<?php echo esc_url( $link_url ); ?>"<?php echo ! empty( $attributes['linkTarget'] ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo cb_istp2027_is_external_url( $link_url ) ? cb_istp2027_external_link_icon() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><?php echo esc_html( $link_text ); ?></a>
+				<p class="lede page-hero__intro"><?php echo esc_html( $intro ); ?></p>
+				<?php
+			}
+
+			if ( $has_link ) {
+				?>
+				<a class="page-hero__button <?php echo esc_attr( $button_class ); ?>" href="<?php echo esc_url( $link_url ); ?>"<?php echo ! empty( $attributes['linkTarget'] ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo cb_istp2027_is_external_url( $link_url ) ? cb_istp2027_external_link_icon() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><?php echo esc_html( $link_text ); ?></a>
 				<?php
 			}
 			?>
 		</div>
+		<?php
+		if ( $murmuration ) {
+			// Empty box: on narrow screens the flock is drawn into this space below the text.
+			?>
+			<div class="page-hero__murmur" aria-hidden="true"></div>
+			<?php
+		}
+		?>
 	</div>
+	<?php
+	if ( $murmuration ) {
+		?>
+		<button class="page-hero__motion" type="button">
+			<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor" /><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor" /></svg>
+			<span class="page-hero__motion-label">Pause animation</span>
+		</button>
+		<?php
+	}
+	?>
 </section>

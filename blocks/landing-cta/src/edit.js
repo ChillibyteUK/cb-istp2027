@@ -9,7 +9,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	const blockProps = useBlockProps( { className: 'container cb-istp2027-editor-block' } );
 
 	return (
-		<EditorBlockShell blockProps={ blockProps } clientId={ clientId } title="CTA" textDomain="cb-istp2027">
+		<EditorBlockShell blockProps={ blockProps } clientId={ clientId } title="Landing CTA" textDomain="cb-istp2027">
 			<TextControl
 				label={ __( 'Title (h2)', 'cb-istp2027' ) }
 				value={ title }

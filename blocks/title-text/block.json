@@ -6,12 +6,22 @@
 	"category": "cb-istp2027",
 	"icon": "align-pull-left",
 	"attributes": {
-		"title": { "type": "string", "default": "" }
+		"eyebrow": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"linkText": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkTarget": { "type": "boolean", "default": false },
+		"linkStyle": { "type": "string", "default": "link" }
 	},
 	"supports": {
 		"anchor": true,
 		"className": true,
-		"align": true
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
 	},
 	"editorScript": "file:./build/index.js",
 	"render": "file:./render.php"

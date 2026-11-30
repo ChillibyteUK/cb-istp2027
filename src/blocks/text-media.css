@@ -1,0 +1,63 @@
+.text-media {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+	.text-media__row {
+		display: grid;
+		align-items: start;
+		gap: var(--space-4);
+	}
+
+	/* "Middle" text alignment: the text column centres against the image. */
+	&.text-media--align-middle .text-media__row {
+		align-items: center;
+	}
+
+	@media (min-width: 992px) {
+		&:not(.text-media--no-image) .text-media__row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-5);
+		}
+
+		/* Image on the left: swap the columns; on mobile the image always follows the text. */
+		&.text-media--image-left .text-media__media {
+			order: -1;
+		}
+	}
+
+	.text-media__title {
+		margin: 0 0 var(--space-3);
+		text-wrap: balance;
+	}
+
+	.text-media__content {
+		color: var(--col-body);
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.text-media__media {
+		margin: 0;
+		overflow: hidden;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+	}
+
+	/* Fixed shapes crop with object-fit; "native" keeps the upload's own proportions. */
+	.text-media__media:not(.text-media__media--native) img {
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.text-media__media--3-2 { aspect-ratio: 3 / 2; }
+	.text-media__media--16-9 { aspect-ratio: 16 / 9; }
+	.text-media__media--4-3 { aspect-ratio: 4 / 3; }
+	.text-media__media--1-1 { aspect-ratio: 1 / 1; }
+	.text-media__media--4-5 { aspect-ratio: 4 / 5; }
+}

@@ -78,6 +78,15 @@ if ( ! class_exists( 'CB_ISTP_2027_Nav_Walker' ) ) {
 				$output                  .= '<span>' . esc_html( $item->title ) . '</span>';
 				$output                  .= '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>';
 				$output                  .= '</button>';
+			} elseif ( in_array( 'menu-btn', $item->classes, true ) ) {
+				// Menu item given the CSS class "menu-btn" in Appearance → Menus: outline button with a user icon.
+				$output .= '<a class="btn btn-outline" href="' . esc_url( $item->url ) . '"';
+				if ( $is_current ) {
+					$output .= ' aria-current="page"';
+				}
+				$output .= '>';
+				$output .= '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" /></svg>';
+				$output .= esc_html( $item->title ) . '</a>';
 			} else {
 				$link_classes = array( 'nav-link' );
 				if ( $is_current ) {
@@ -88,7 +97,12 @@ if ( ! class_exists( 'CB_ISTP_2027_Nav_Walker' ) ) {
 				if ( $is_current ) {
 					$output .= ' aria-current="page"';
 				}
-				$output .= '>' . esc_html( $item->title ) . '</a>';
+				$output .= '>' . esc_html( $item->title );
+				if ( $depth > 0 ) {
+					// Submenu items carry a trailing arrow (see the dropdown panel design).
+					$output .= '<svg class="nav-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>';
+				}
+				$output .= '</a>';
 			}
 		}
 

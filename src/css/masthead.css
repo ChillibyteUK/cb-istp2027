@@ -1,0 +1,157 @@
+/*
+ * Header: solid navy bar with white text, sticky — it sits in the normal flow
+ * above the page and stays at the top of the viewport as you scroll (sticky,
+ * not fixed, so nothing needs to be offset for it). Page heroes therefore
+ * need no extra top padding.
+ *
+ * --nav-height (tokens.css) is the desktop height; --nav-height-mobile
+ * replaces it below the lg breakpoint (992px — hand-kept in sync with
+ * src/build/tokens.config.js, like nav.css). Every --nav-height consumer
+ * (anchor scroll margins, footnotes, TOC, layout.css) follows automatically.
+ */
+
+:root {
+	--nav-height-mobile: 64px;
+}
+
+@media (max-width: 991px) {
+	:root {
+		--nav-height: var(--nav-height-mobile);
+	}
+}
+
+#masthead {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	color: var(--col-white);
+	background-color: var(--col-navy);
+
+	--col-body: var(--col-white);
+
+	:focus-visible {
+		outline-color: var(--col-amber);
+	}
+
+	.navbar-brand,
+	.nav-link {
+		color: var(--col-white);
+	}
+
+	.navbar-toggler {
+		border-color: var(--col-white);
+		color: var(--col-white);
+	}
+
+	/* Top-level items only; submenu links stay at regular weight. */
+	.navbar-nav > .nav-item > .nav-link {
+		font-weight: var(--fw-500);
+	}
+
+	.nav-link {
+		&.active,
+		&[aria-current="page"] {
+			text-decoration: underline;
+			text-underline-offset: 0.35em;
+		}
+
+		&:hover {
+			text-decoration: underline;
+			text-underline-offset: 0.35em;
+		}
+	}
+
+	.btn-outline:hover {
+		background-color: var(--col-white);
+		color: var(--col-navy);
+	}
+
+	/* Open mobile menu and desktop submenus are solid navy panels. */
+	.navbar-collapse.is-open {
+		background-color: var(--col-navy);
+		border-color: transparent;
+	}
+}
+
+body.admin-bar #masthead {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	body.admin-bar #masthead {
+		top: 46px;
+	}
+}
+
+.navbar {
+	height: var(--nav-height);
+	padding-block: 0;
+}
+
+/* Submenu items: label left, arrow right, hairline between them. */
+#masthead .dropdown-menu .nav-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: var(--space-2) 0;
+}
+
+#masthead .dropdown-menu li + li .nav-link {
+	border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+#masthead .dropdown-toggle svg {
+	transition: transform var(--transition);
+}
+
+#masthead .dropdown-toggle[aria-expanded="true"] {
+	text-decoration: underline;
+	text-underline-offset: 0.35em;
+
+	svg {
+		transform: rotate(180deg);
+	}
+}
+
+@media (min-width: 992px) {
+	/* Desktop dropdown: a full-width navy panel hanging from the bottom of the
+	   header, with the items in a fixed-width column left-aligned under the
+	   trigger. The list itself is the column; its ::before paints the
+	   full-bleed panel behind it (clipped by the page's overflow-x: clip). */
+	#masthead .dropdown-menu {
+		top: calc(50% + var(--nav-height) / 2);
+		left: 0;
+		/* As wide as the longest item (so labels never wrap), never narrower than 15rem. */
+		width: max-content;
+		min-width: 15rem;
+		max-width: 28rem;
+		margin: 0;
+		padding: var(--space-2) 0 var(--space-4);
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	#masthead .dropdown-menu::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		bottom: 0;
+		left: -100vw;
+		right: -100vw;
+		background-color: var(--col-navy);
+	}
+
+	#masthead .navbar-nav {
+		gap: 2.75rem;
+		align-items: center;
+	}
+
+	/* nav.css resets the collapse panel to transparent here; keep it that way. */
+	#masthead .navbar-collapse.is-open {
+		background-color: transparent;
+	}
+}

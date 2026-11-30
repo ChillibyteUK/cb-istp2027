@@ -14,9 +14,16 @@
 }
 
 .navbar-brand {
+	display: block;
 	font-weight: var(--fw-700);
 	text-decoration: none;
 	color: var(--col-body);
+}
+
+.navbar-brand img {
+	display: block;
+	width: auto;
+	height: 2.75rem;
 }
 
 .navbar-toggler {
@@ -96,7 +103,6 @@
 	border: 0;
 	background: none;
 	font-family: inherit;
-	font-size: inherit;
 	line-height: inherit;
 	text-align: inherit;
 	cursor: pointer;

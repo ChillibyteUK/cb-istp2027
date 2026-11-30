@@ -1,0 +1,109 @@
+.cards {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+	.cards__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+
+	/* One column on small screens, three from lg; further cards wrap on to new rows. */
+	.cards__list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@media (min-width: 992px) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+	}
+
+	/* Always white, with a fine outline, whatever the section background. */
+	.cards__card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		--col-body: var(--col-ink);
+		color: var(--col-ink);
+	}
+
+	/* [number or icon] [title], then a rule under it. */
+	.cards__head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-3) var(--space-4);
+		border-bottom: 1px solid var(--col-line);
+	}
+
+	.cards__number {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		background-color: var(--col-pale-teal);
+		font-weight: var(--fw-700);
+		color: var(--col-navy);
+	}
+
+	/* The icon file is a mask over brand teal, so any SVG/PNG takes the colour. */
+	.cards__icon {
+		flex: none;
+		width: 2.5rem;
+		height: 2.5rem;
+		background-color: var(--col-teal-deep);
+		mask: var(--icon-url) center / contain no-repeat;
+		-webkit-mask: var(--icon-url) center / contain no-repeat;
+	}
+
+	.cards__card-title {
+		margin: 0;
+		font-size: var(--fs-h3);
+		text-wrap: balance;
+	}
+
+	/* Desktop: where subgrid is supported, each card spans two shared rows (head,
+	   body), so every card's rule sits at the same height whatever its title's
+	   length. Row spacing moves from the list's gap to the cards' margin so the
+	   rows inside a card don't pick it up. Without subgrid cards just hug. */
+	@media (min-width: 992px) {
+		@supports (grid-template-rows: subgrid) {
+			.cards__list {
+				row-gap: 0;
+				margin-bottom: calc(-1 * var(--space-4));
+			}
+
+			.cards__card {
+				display: grid;
+				grid-row: span 2;
+				grid-template-rows: subgrid;
+				margin-bottom: var(--space-4);
+			}
+		}
+	}
+
+	.cards__body {
+		flex: 1;
+		padding: var(--space-3) var(--space-4) var(--space-4);
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.cards__link {
+		margin-top: var(--space-4);
+		text-align: center;
+
+		.block-link {
+			margin: 0;
+		}
+	}
+}

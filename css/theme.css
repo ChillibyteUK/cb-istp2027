@@ -185,11 +185,11 @@ a {
 }
 
 /* Dark backgrounds: links, headings and text are white. */
-:is(#footer, .hero, .has-navy-background-color) {
+:is(#footer, .hero, .page-hero, .has-navy-background-color) {
 	--col-heading: var(--col-white);
 	--col-body: var(--col-white);
 }
-:is(#footer,.hero,.has-navy-background-color) a:not(.btn) {
+:is(#footer,.hero,.page-hero,.has-navy-background-color) a:not(.btn) {
 		color: var(--col-white);
 	}
 
@@ -204,7 +204,7 @@ a {
 	outline-offset: 2px;
 }
 
-:is(#footer, .hero, .has-navy-background-color) :focus-visible {
+:is(#footer, .hero, .page-hero, .has-navy-background-color) :focus-visible {
 	outline-color: var(--col-amber);
 }
 
@@ -317,6 +317,16 @@ ol {
 	line-height: 1.5;
 }
 
+/* Small label above a heading. */
+.eyebrow {
+	margin: 0 0 var(--space-2);
+	font-size: var(--fs-meta);
+	font-weight: var(--fw-600);
+	letter-spacing: 0.08em;
+	line-height: 1.3;
+	text-transform: uppercase;
+	color: var(--col-heading);
+}
 /*
  * Structural grid container rules. The actual `.col-*` / `.col-md-*` span
  * classes are generated (see src/build/generate-utilities.js) since they're
@@ -333,6 +343,17 @@ ol {
 
 .container {
 	max-width: var(--container-max-width);
+}
+
+/* Page content is not wrapped in a container (so blocks like Hero can run full
+   width and constrain their own content). Loose core blocks — paragraphs,
+   headings, lists — placed directly in a page get the container treatment
+   here; our own blocks are <section>s that carry their own .container. */
+main > :not(section, .alignfull) {
+	width: 100%;
+	max-width: var(--container-max-width);
+	margin-inline: auto;
+	padding-inline: var(--container-padding);
 }
 
 .wp-block-columns:not(.alignfull):not(.alignwide) {
@@ -451,9 +472,16 @@ ol {
 }
 
 .navbar-brand {
+	display: block;
 	font-weight: var(--fw-700);
 	text-decoration: none;
 	color: var(--col-body);
+}
+
+.navbar-brand img {
+	display: block;
+	width: auto;
+	height: 2.75rem;
 }
 
 .navbar-toggler {
@@ -532,7 +560,6 @@ ol {
 	border: 0;
 	background: none;
 	font-family: inherit;
-	font-size: inherit;
 	line-height: inherit;
 	text-align: inherit;
 	cursor: pointer;
@@ -677,6 +704,10 @@ ol {
 			text-decoration: underline;
 		}
 
+/* Site-wide CTA band above the footer (rendered by footer.php). */
+.cta--site {
+	color: var(--col-white);
+}
 /* Minimal, deliberately unopinionated form base — expected to be overridden per project. */
 
 input,
@@ -781,6 +812,43 @@ select {
 	color: var(--col-navy);
 }
 
+/*
+ * Text link with a trailing arrow: underlined label, arrow that nudges right
+ * on hover/focus. Markup: <a class="link-arrow">Label <svg>…</svg></a> —
+ * see cb_istp2027_link_arrow_icon() in inc/utilities.php.
+ */
+.link-arrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	font-weight: var(--fw-500);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+.link-arrow svg {
+		flex: none;
+		width: 1.1em;
+		height: 1.1em;
+		transition: transform var(--transition);
+	}
+.link-arrow:is(:hover,:focus-visible) svg {
+		transform: translateX(0.3em);
+	}
+@media (prefers-reduced-motion: reduce) {
+		.link-arrow svg {
+			transition: none;
+		}
+
+		.link-arrow:is(:hover,:focus-visible) svg {
+			transform: none;
+		}
+	}
+
+/* The optional link under a block's text (cb_istp2027_block_link()). */
+.block-link {
+	margin: var(--space-3) 0 0;
+}
+/* .link-arrow text link with animated arrow */
 /* Default Gutenberg quote (core/quote) — structural reset + citation dash.
    Type comes from typography.css where a project maps it, so the editor
    iframe matches the frontend automatically. */
@@ -1932,7 +2000,337 @@ article h2[id] {
 		}
 	}
 
-/* --- src/blocks/cta.css --- */
+/* --- src/blocks/cards.css --- */
+.cards {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+}
+.cards .cards__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+/* One column on small screens, three from lg; further cards wrap on to new rows. */
+.cards .cards__list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+@media (min-width: 992px) {
+.cards .cards__list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+	}
+		}
+/* Always white, with a fine outline, whatever the section background. */
+.cards .cards__card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		--col-body: var(--col-ink);
+		color: var(--col-ink);
+	}
+/* [number or icon] [title], then a rule under it. */
+.cards .cards__head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-3) var(--space-4);
+		border-bottom: 1px solid var(--col-line);
+	}
+.cards .cards__number {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		background-color: var(--col-pale-teal);
+		font-weight: var(--fw-700);
+		color: var(--col-navy);
+	}
+/* The icon file is a mask over brand teal, so any SVG/PNG takes the colour. */
+.cards .cards__icon {
+		flex: none;
+		width: 2.5rem;
+		height: 2.5rem;
+		background-color: var(--col-teal-deep);
+		mask: var(--icon-url) center / contain no-repeat;
+		-webkit-mask: var(--icon-url) center / contain no-repeat;
+	}
+.cards .cards__card-title {
+		margin: 0;
+		font-size: var(--fs-h3);
+		text-wrap: balance;
+	}
+/* Desktop: where subgrid is supported, each card spans two shared rows (head,
+	   body), so every card's rule sits at the same height whatever its title's
+	   length. Row spacing moves from the list's gap to the cards' margin so the
+	   rows inside a card don't pick it up. Without subgrid cards just hug. */
+@media (min-width: 992px) {
+		@supports (grid-template-rows: subgrid) {
+			.cards .cards__list {
+				row-gap: 0;
+				margin-bottom: calc(-1 * var(--space-4));
+			}
+
+			.cards .cards__card {
+				display: grid;
+				grid-row: span 2;
+				grid-template-rows: subgrid;
+				margin-bottom: var(--space-4);
+			}
+		}
+	}
+.cards .cards__body {
+		flex: 1;
+		padding: var(--space-3) var(--space-4) var(--space-4);
+	}
+:is(.cards .cards__body)  > :last-child {
+			margin-bottom: 0;
+		}
+.cards .cards__link {
+		margin-top: var(--space-4);
+		text-align: center;
+	}
+:is(.cards .cards__link) .block-link {
+			margin: 0;
+		}
+
+/* --- src/blocks/hero.css --- */
+.page-hero {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	color: var(--col-white);
+	background-color: var(--col-navy);
+	background-image: var(--gradient-hero);
+}
+.page-hero .page-hero__flock {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		mix-blend-mode: screen;
+	}
+.page-hero .page-hero__inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		align-items: center;
+		gap: var(--space-4);
+		padding-block: var(--space-5);
+	}
+.page-hero .page-hero__title {
+		max-width: 24ch;
+		margin: 0;
+		font-size: var(--fs-h1);
+		font-weight: var(--fw-300);
+		line-height: 1.1;
+		color: var(--col-white);
+	}
+.page-hero .page-hero__intro {
+		max-width: 46ch;
+		margin: var(--space-3) 0 0;
+	}
+.page-hero .page-hero__button {
+		margin-top: var(--space-4);
+	}
+/* Pause / play for the animation (WCAG 2.2.2): icon only in an outlined box.
+	   The label stays in the DOM, visually hidden, as the accessible name. */
+.page-hero .page-hero__motion {
+		position: absolute;
+		right: var(--space-3);
+		bottom: var(--space-3);
+		z-index: 3;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 2px solid var(--col-white);
+		border-radius: var(--radius-btn);
+		background: rgb(10 22 58 / 0.85);
+		color: var(--col-white);
+		cursor: pointer;
+	}
+.page-hero .page-hero__motion svg {
+		flex: none;
+		width: 14px;
+		height: 14px;
+	}
+.page-hero .page-hero__motion-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+/* With the animation: text left, the flock fills the right and bleeds off the hero. */
+.page-hero--murmuration .page-hero__inner {
+		grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+		padding-bottom: calc(var(--space-5) + var(--space-3));
+	}
+.page-hero--murmuration .page-hero__murmur {
+		height: 340px;
+	}
+@media (min-width: 1000px) {
+.page-hero--murmuration {
+		min-height: 640px;
+		display: grid;
+		align-content: center;
+}
+	}
+@media (max-width: 820px) {
+		.page-hero--murmuration .page-hero__inner {
+			grid-template-columns: 1fr;
+		}
+
+		.page-hero--murmuration .page-hero__murmur {
+			height: 240px;
+		}
+	}
+
+/* --- src/blocks/icon-cards.css --- */
+.icon-cards {
+	padding-block: var(--space-5);
+
+	/* Pale teal unless a background colour is chosen in the editor. */
+}
+.icon-cards:not(.has-background) {
+		background-color: var(--col-pale-teal);
+	}
+.icon-cards .icon-cards__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+.icon-cards .icon-cards__row {
+		row-gap: var(--space-3);
+	}
+/* Cards fill their grid cell so a row's cards share one height. */
+.icon-cards .icon-cards__card {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		height: 100%;
+		padding: var(--space-4);
+		background: var(--col-white);
+		--col-heading: var(--col-teal-deep);
+		--col-body: var(--col-ink);
+		color: var(--col-ink);
+	}
+/* The icon file is a mask over brand teal, so any SVG/PNG takes the colour. */
+.icon-cards .icon-cards__icon {
+		flex: none;
+		width: 3rem;
+		height: 3rem;
+		background-color: var(--col-teal);
+		mask: var(--icon-url) left top / contain no-repeat;
+		-webkit-mask: var(--icon-url) left top / contain no-repeat;
+	}
+.icon-cards .icon-cards__card-title {
+		margin: 0 0 var(--space-2);
+	}
+.icon-cards .icon-cards__body > :last-child {
+		margin-bottom: 0;
+	}
+
+/* --- src/blocks/key-facts.css --- */
+.key-facts {
+	border-block: 1px solid var(--col-grey-300);
+
+	/* White unless a background colour is chosen in the editor. */
+}
+.key-facts:not(.has-background) {
+		background-color: var(--col-white);
+	}
+.key-facts .key-facts__list {
+		display: grid;
+		grid-template-columns: repeat(var(--facts-count, 3), minmax(0, 1fr));
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+/* Desktop: icon, then the value, then its label underneath, centred in
+	   equal cells split by hairlines. */
+.key-facts .key-facts__item {
+		display: grid;
+		grid-template-areas:
+			"icon"
+			"value"
+			"label";
+		justify-items: center;
+		row-gap: var(--space-1);
+		padding: var(--space-4) var(--space-3);
+		text-align: center;
+	}
+:is(.key-facts .key-facts__item) + .key-facts__item {
+			border-left: 1px solid var(--col-grey-300);
+		}
+/* The icon file is a mask over the icon colour, so any SVG/PNG takes it. */
+.key-facts .key-facts__icon {
+		grid-area: icon;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-bottom: var(--space-1);
+		background-color: var(--col-teal-deep);
+		mask: var(--icon-url) center / contain no-repeat;
+		-webkit-mask: var(--icon-url) center / contain no-repeat;
+	}
+.key-facts .key-facts__label {
+		grid-area: label;
+		font-size: var(--fs-meta);
+		line-height: 1.3;
+		color: var(--col-slate);
+	}
+.key-facts .key-facts__value {
+		grid-area: value;
+		font-size: var(--fs-h3);
+		font-weight: var(--fw-700);
+		line-height: 1.2;
+		color: var(--col-navy);
+	}
+/* Mobile: one fact per row — icon in the left column, and in the right
+	   column the label as an eyebrow above the value. */
+@media (max-width: 767px) {
+		.key-facts .key-facts__list {
+			grid-template-columns: 1fr;
+		}
+
+		.key-facts .key-facts__item {
+			grid-template-columns: auto 1fr;
+			grid-template-areas:
+				"icon label"
+				"icon value";
+			justify-items: start;
+			align-items: center;
+			column-gap: var(--space-3);
+			row-gap: 0;
+			padding: var(--space-3) 0;
+			text-align: left;
+		}
+
+			:is(.key-facts .key-facts__item) + .key-facts__item {
+				border-left: 0;
+				border-top: 1px solid var(--col-grey-300);
+			}
+
+		.key-facts .key-facts__icon {
+			margin-bottom: 0;
+		}
+	}
+
+/* --- src/blocks/landing-cta.css --- */
 .cta {
 	padding-block: var(--space-5);
 	text-align: center;
@@ -1945,7 +2343,7 @@ article h2[id] {
 		margin-bottom: 0;
 	}
 
-/* --- src/blocks/hero.css --- */
+/* --- src/blocks/landing-hero.css --- */
 .hero {
 	--hero-fs-eyebrow: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
 	--hero-fs-title: var(--fs-h1);
@@ -2065,49 +2463,61 @@ article h2[id] {
 			margin-left: 0.6em;
 		}
 
-/* --- src/blocks/icon-cards.css --- */
-.icon-cards {
+/* --- src/blocks/text-media.css --- */
+.text-media {
 	padding-block: var(--space-5);
 
-	/* Pale teal unless a background colour is chosen in the editor. */
+	/* Transparent unless a background colour is chosen in the editor. */
 }
-.icon-cards:not(.has-background) {
-		background-color: var(--col-pale-teal);
+.text-media .text-media__row {
+		display: grid;
+		align-items: start;
+		gap: var(--space-4);
 	}
-.icon-cards .icon-cards__title {
-		margin: 0 0 var(--space-4);
+/* "Middle" text alignment: the text column centres against the image. */
+.text-media.text-media--align-middle .text-media__row {
+		align-items: center;
+	}
+@media (min-width: 992px) {
+		.text-media:not(.text-media--no-image) .text-media__row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-5);
+		}
+
+		/* Image on the left: swap the columns; on mobile the image always follows the text. */
+		.text-media.text-media--image-left .text-media__media {
+			order: -1;
+		}
+	}
+.text-media .text-media__title {
+		margin: 0 0 var(--space-3);
 		text-wrap: balance;
 	}
-.icon-cards .icon-cards__row {
-		row-gap: var(--space-3);
+.text-media .text-media__content {
+		color: var(--col-body);
 	}
-/* Cards fill their grid cell so a row's cards share one height. */
-.icon-cards .icon-cards__card {
-		display: flex;
-		align-items: flex-start;
-		gap: var(--space-3);
+:is(.text-media .text-media__content)  > :last-child {
+			margin-bottom: 0;
+		}
+.text-media .text-media__media {
+		margin: 0;
+		overflow: hidden;
+	}
+:is(.text-media .text-media__media) img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+/* Fixed shapes crop with object-fit; "native" keeps the upload's own proportions. */
+.text-media .text-media__media:not(.text-media__media--native) img {
 		height: 100%;
-		padding: var(--space-4);
-		background: var(--col-white);
-		--col-heading: var(--col-teal-deep);
-		--col-body: var(--col-ink);
-		color: var(--col-ink);
+		object-fit: cover;
 	}
-/* The icon file is a mask over brand teal, so any SVG/PNG takes the colour. */
-.icon-cards .icon-cards__icon {
-		flex: none;
-		width: 3rem;
-		height: 3rem;
-		background-color: var(--col-teal);
-		mask: var(--icon-url) left top / contain no-repeat;
-		-webkit-mask: var(--icon-url) left top / contain no-repeat;
-	}
-.icon-cards .icon-cards__card-title {
-		margin: 0 0 var(--space-2);
-	}
-.icon-cards .icon-cards__body > :last-child {
-		margin-bottom: 0;
-	}
+.text-media .text-media__media--3-2 { aspect-ratio: 3 / 2; }
+.text-media .text-media__media--16-9 { aspect-ratio: 16 / 9; }
+.text-media .text-media__media--4-3 { aspect-ratio: 4 / 3; }
+.text-media .text-media__media--1-1 { aspect-ratio: 1 / 1; }
+.text-media .text-media__media--4-5 { aspect-ratio: 4 / 5; }
 
 /* --- src/blocks/title-text.css --- */
 .title-text {
@@ -2125,11 +2535,10 @@ article h2[id] {
 		}
 /* generated — concatenation of src/blocks/*.css, see src/build/generate-utilities.js */
 /*
- * Fixed header with a static offset — no JS measuring, no layout shift.
- * .navbar is exactly --nav-height tall (content vertically centred), so
- * plain padding-top on main always clears it. Padding, not margin: a margin
- * would collapse with the first child's own margin-top and swallow it. The
- * +1px covers a 1px header border-bottom, if the project adds one.
+ * Header: solid navy bar with white text, sticky — it sits in the normal flow
+ * above the page and stays at the top of the viewport as you scroll (sticky,
+ * not fixed, so nothing needs to be offset for it). Page heroes therefore
+ * need no extra top padding.
  *
  * --nav-height (tokens.css) is the desktop height; --nav-height-mobile
  * replaces it below the lg breakpoint (992px — hand-kept in sync with
@@ -2148,17 +2557,55 @@ article h2[id] {
 }
 
 #masthead {
-	position: fixed;
+	position: sticky;
 	top: 0;
-	left: 0;
-	right: 0;
 	z-index: 50;
-	background-color: var(--col-body-bg);
-	/* Backstop: a fixed left:0/right:0 bar sizes against the scrollable
-	   overflow width (not the viewport) once the page scrolls sideways for
-	   any reason, stretching the nav with it. Viewport units are immune. */
-	max-width: 100vw;
+	color: var(--col-white);
+	background-color: var(--col-navy);
+
+	--col-body: var(--col-white);
 }
+
+#masthead :focus-visible {
+		outline-color: var(--col-amber);
+	}
+
+#masthead .navbar-brand,#masthead .nav-link {
+		color: var(--col-white);
+	}
+
+#masthead .navbar-toggler {
+		border-color: var(--col-white);
+		color: var(--col-white);
+	}
+
+/* Top-level items only; submenu links stay at regular weight. */
+
+#masthead .navbar-nav > .nav-item > .nav-link {
+		font-weight: var(--fw-500);
+	}
+
+.active:is(#masthead .nav-link),[aria-current="page"]:is(#masthead .nav-link) {
+			text-decoration: underline;
+			text-underline-offset: 0.35em;
+		}
+
+:is(#masthead .nav-link):hover {
+			text-decoration: underline;
+			text-underline-offset: 0.35em;
+		}
+
+#masthead .btn-outline:hover {
+		background-color: var(--col-white);
+		color: var(--col-navy);
+	}
+
+/* Open mobile menu and desktop submenus are solid navy panels. */
+
+#masthead .navbar-collapse.is-open {
+		background-color: var(--col-navy);
+		border-color: transparent;
+	}
 
 body.admin-bar #masthead {
 	top: 32px;
@@ -2170,16 +2617,79 @@ body.admin-bar #masthead {
 	}
 }
 
-/* Not on the Landing template (header-landing.php): it has no masthead to clear. */
-body:not(.landing) main {
-	padding-top: calc(var(--nav-height) + 1px);
-}
-
 .navbar {
 	height: var(--nav-height);
 	padding-block: 0;
 }
 
-/* module: fixed-header */
+/* Submenu items: label left, arrow right, hairline between them. */
+#masthead .dropdown-menu .nav-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: var(--space-2) 0;
+}
+
+#masthead .dropdown-menu li + li .nav-link {
+	border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+#masthead .dropdown-toggle svg {
+	transition: transform var(--transition);
+}
+
+#masthead .dropdown-toggle[aria-expanded="true"] {
+	text-decoration: underline;
+	text-underline-offset: 0.35em;
+}
+
+:is(#masthead .dropdown-toggle[aria-expanded="true"]) svg {
+		transform: rotate(180deg);
+	}
+
+@media (min-width: 992px) {
+	/* Desktop dropdown: a full-width navy panel hanging from the bottom of the
+	   header, with the items in a fixed-width column left-aligned under the
+	   trigger. The list itself is the column; its ::before paints the
+	   full-bleed panel behind it (clipped by the page's overflow-x: clip). */
+	#masthead .dropdown-menu {
+		top: calc(50% + var(--nav-height) / 2);
+		left: 0;
+		/* As wide as the longest item (so labels never wrap), never narrower than 15rem. */
+		width: max-content;
+		min-width: 15rem;
+		max-width: 28rem;
+		margin: 0;
+		padding: var(--space-2) 0 var(--space-4);
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	#masthead .dropdown-menu::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		bottom: 0;
+		left: -100vw;
+		right: -100vw;
+		background-color: var(--col-navy);
+	}
+
+	#masthead .navbar-nav {
+		gap: 2.75rem;
+		align-items: center;
+	}
+
+	/* nav.css resets the collapse panel to transparent here; keep it that way. */
+	#masthead .navbar-collapse.is-open {
+		background-color: transparent;
+	}
+}
+
+/* transparent header over the page hero, not fixed */
 
 /*# sourceMappingURL=theme.css.map */

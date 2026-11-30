@@ -1,16 +1,12 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "cb-istp2027/cta",
-	"title": "CTA",
+	"name": "cb-istp2027/key-facts",
+	"title": "Key Facts",
 	"category": "cb-istp2027",
-	"icon": "megaphone",
+	"icon": "calendar-alt",
 	"attributes": {
-		"title": { "type": "string", "default": "" },
-		"linkText": { "type": "string", "default": "" },
-		"linkUrl": { "type": "string", "default": "" },
-		"linkTarget": { "type": "boolean", "default": false },
-		"buttonStyle": { "type": "string", "default": "secondary" }
+		"items": { "type": "array", "default": [] }
 	},
 	"supports": {
 		"anchor": true,
