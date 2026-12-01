@@ -1,0 +1,60 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/programme",
+	"title": "Programme",
+	"category": "cb-istp2027",
+	"icon": "calendar-alt",
+	"description": "The four-day summit programme: a tab per day, each a list of timed events with details and speakers who open their bio on click.",
+	"attributes": {
+		"days": {
+			"type": "array",
+			"default": [
+				{
+					"label": "Monday",
+					"events": [],
+					"shortLabel": "Mon"
+				},
+				{
+					"label": "Tuesday",
+					"events": [],
+					"shortLabel": "Tue"
+				},
+				{
+					"label": "Wednesday",
+					"events": [],
+					"shortLabel": "Wed"
+				},
+				{
+					"label": "Thursday",
+					"events": [],
+					"shortLabel": "Thu"
+				}
+			]
+		},
+		"pdf": {
+			"type": "number",
+			"default": 0
+		},
+		"pdfName": {
+			"type": "string",
+			"default": ""
+		},
+		"pdfLabel": {
+			"type": "string",
+			"default": "Download the full programme (PDF)"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

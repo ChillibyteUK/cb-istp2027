@@ -1,20 +1,55 @@
 import { __ } from '@wordpress/i18n';
-import { useBlockProps } from '@wordpress/block-editor';
-import { TextControl, TextareaControl, ToggleControl, RadioControl } from '@wordpress/components';
+import { useBlockProps, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
+import { TextControl, TextareaControl, ToggleControl, RadioControl, Button } from '@wordpress/components';
 import SiteUrlInput from '../../_shared/SiteUrlInput';
 import EditorBlockShell from '../../_shared/EditorBlockShell';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { title, intro, murmuration, linkText, linkUrl, linkTarget, buttonStyle } = attributes;
+	const { breadcrumbs, title, iconId, iconUrl, intro, murmuration, linkText, linkUrl, linkTarget, buttonStyle } = attributes;
 	const blockProps = useBlockProps( { className: 'container cb-istp2027-editor-block' } );
 
 	return (
 		<EditorBlockShell blockProps={ blockProps } clientId={ clientId } title="Hero" textDomain="cb-istp2027">
-			<TextControl
-				label={ __( 'Title (h1)', 'cb-istp2027' ) }
-				value={ title }
-				onChange={ ( value ) => setAttributes( { title: value } ) }
+			<ToggleControl
+				label={ __( 'Show breadcrumbs above the title (sub-pages)', 'cb-istp2027' ) }
+				help={ __( 'Appears automatically on pages that have a parent page; top-level pages never show it.', 'cb-istp2027' ) }
+				checked={ breadcrumbs }
+				onChange={ ( value ) => setAttributes( { breadcrumbs: value } ) }
 			/>
+			<div className="cb-istp2027-editor-field-pair cb-istp2027-editor-field-pair--60-40">
+				<TextControl
+					label={ __( 'Title (h1)', 'cb-istp2027' ) }
+					value={ title }
+					onChange={ ( value ) => setAttributes( { title: value } ) }
+				/>
+				<div className="cb-istp2027-editor-field">
+					<span className="cb-istp2027-editor-field__label">{ __( 'Icon (optional, SVG or PNG)', 'cb-istp2027' ) }</span>
+					<MediaUploadCheck>
+						<MediaUpload
+							onSelect={ ( media ) => setAttributes( { iconId: media.id, iconUrl: media.url } ) }
+							allowedTypes={ [ 'image' ] }
+							value={ iconId }
+							render={ ( { open } ) => (
+								<div className="cb-istp2027-editor-field__control cb-istp2027-editor-icon-picker">
+									{ iconUrl && <img src={ iconUrl } alt="" /> }
+									<Button variant="secondary" onClick={ open }>
+										{ iconUrl ? __( 'Replace', 'cb-istp2027' ) : __( 'Select icon', 'cb-istp2027' ) }
+									</Button>
+									{ iconUrl && (
+										<Button
+											variant="tertiary"
+											isDestructive
+											onClick={ () => setAttributes( { iconId: 0, iconUrl: '' } ) }
+										>
+											{ __( 'Remove', 'cb-istp2027' ) }
+										</Button>
+									) }
+								</div>
+							) }
+						/>
+					</MediaUploadCheck>
+				</div>
+			</div>
 			<TextareaControl
 				label={ __( 'Intro', 'cb-istp2027' ) }
 				value={ intro }

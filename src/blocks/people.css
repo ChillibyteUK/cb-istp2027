@@ -1,0 +1,186 @@
+.people {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+	.people__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+
+	/* People by Role: a heading and grid per role, with space between roles. */
+	.people__group + .people__group {
+		margin-top: var(--space-5);
+	}
+
+	/* Optional "view all" button, centred under the grid. */
+	.people__link {
+		margin-top: var(--space-4);
+		text-align: center;
+
+		.block-link {
+			margin: 0;
+		}
+	}
+
+	/* Two across on small screens (as the mobile design), four from lg. */
+	.people__list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4) var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@media (min-width: 992px) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+	}
+}
+
+/* ---- Person card + modal (markup: cb_istp2027_person_card()) ---------------
+   Not scoped under .people: a by-role block will reuse these. */
+
+.person-card {
+	display: grid;
+	align-content: start;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+}
+
+/* The clickable variant (opens the biography modal). */
+button.person-card {
+	cursor: pointer;
+
+	&:is(:hover, :focus-visible) .person__name {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+}
+
+.person__photo {
+	position: relative;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background-color: var(--col-grey-300);
+
+	> img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+/* Country flag chip, top right of the photo. */
+.person__flag {
+	position: absolute;
+	top: var(--space-2);
+	right: var(--space-2);
+	display: grid;
+	padding: 0.25rem;
+	border-radius: var(--radius-sm);
+	background-color: var(--col-white);
+
+	img {
+		display: block;
+		width: 1.5rem;
+		height: auto;
+	}
+}
+
+.person__name {
+	margin-top: var(--space-2);
+	font-weight: var(--fw-700);
+	line-height: 1.3;
+}
+
+.person__job {
+	line-height: 1.3;
+}
+
+.person__org {
+	font-size: var(--fs-meta);
+	line-height: 1.3;
+	color: var(--col-slate);
+}
+
+.person-modal {
+	width: min(56rem, calc(100% - 2rem));
+	max-height: calc(100dvh - 2rem);
+	padding: 0;
+	border: 0;
+	background-color: var(--col-white);
+	color: var(--col-ink);
+	--col-heading: var(--col-navy);
+	--col-body: var(--col-ink);
+
+	&::backdrop {
+		background-color: rgb(10 22 58 / 0.7);
+	}
+
+	.person-modal__close {
+		position: absolute;
+		top: var(--space-3);
+		right: var(--space-3);
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
+		border: 1px solid var(--col-navy);
+		background-color: var(--col-white);
+		color: var(--col-navy);
+		cursor: pointer;
+	}
+
+	.person-modal__inner {
+		display: grid;
+		gap: var(--space-4);
+		padding: var(--space-4);
+
+		@media (min-width: 768px) {
+			grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+			padding: var(--space-5) var(--space-5) var(--space-5) var(--space-4);
+		}
+	}
+
+	.person-modal__text {
+		/* Clears the close button. */
+		padding-right: 3rem;
+	}
+
+	.person-modal__name {
+		margin: 0;
+		font-size: 1.75rem;
+		line-height: 1.2;
+	}
+
+	.person-modal__job {
+		margin: var(--space-2) 0 0;
+	}
+
+	.person-modal__org {
+		margin: 0;
+		color: var(--col-slate);
+	}
+
+	.person-modal__bio {
+		margin-top: var(--space-3);
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+}
+
+/* No background scrolling behind an open modal. */
+body:has(dialog[open]) {
+	overflow: hidden;
+}

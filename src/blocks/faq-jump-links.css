@@ -1,0 +1,38 @@
+.faq-jump {
+	padding-block: var(--space-4);
+
+	.faq-jump__nav {
+		padding-bottom: var(--space-3);
+		border-bottom: 1px solid var(--col-line);
+	}
+
+	.faq-jump__label {
+		margin-bottom: var(--space-2);
+	}
+
+	/* A row of underlined links on desktop, a stacked list on small screens. */
+	.faq-jump__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@media (min-width: 768px) {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: var(--space-2) var(--space-4);
+		}
+
+		a {
+			font-weight: var(--fw-500);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+
+			&:is(:hover, :focus-visible) {
+				text-decoration-thickness: 2px;
+			}
+		}
+	}
+}

@@ -9,7 +9,8 @@
 		"title": { "type": "string", "default": "" },
 		"content": { "type": "string", "default": "" },
 		"iconId": { "type": "number", "default": 0 },
-		"iconUrl": { "type": "string", "default": "" }
+		"iconUrl": { "type": "string", "default": "" },
+		"tone": { "type": "string", "default": "info" }
 	},
 	"supports": {
 		"anchor": true,

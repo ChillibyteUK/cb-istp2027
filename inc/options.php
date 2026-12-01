@@ -74,7 +74,9 @@ function cb_istp2027_register_settings_page() {
 	register_setting( 'cb_istp2027_settings', CB_ISTP2027_SETTINGS_OPTION );
 
 	add_settings_section( 'cb_istp2027_general', 'General', '__return_false', 'theme-general-settings' );
+	add_settings_section( 'cb_istp2027_design', 'Design', '__return_false', 'theme-general-settings' );
 	add_settings_section( 'cb_istp2027_footer', 'Footer', '__return_false', 'theme-general-settings' );
+	add_settings_section( 'cb_istp2027_portal', 'Delegate Portal', '__return_false', 'theme-general-settings' );
 	add_settings_section( 'cb_istp2027_social', 'Social', '__return_false', 'theme-general-settings' );
 	add_settings_section( 'cb_istp2027_tracking', 'Tracking & Verification', '__return_false', 'theme-general-settings' );
 
@@ -83,6 +85,24 @@ function cb_istp2027_register_settings_page() {
 			'label'   => 'Email',
 			'type'    => 'email',
 			'section' => 'cb_istp2027_general',
+		),
+		'design'                    => array(
+			'label'       => 'Site Design',
+			'type'        => 'select',
+			'section'     => 'cb_istp2027_design',
+			'options'     => array(
+				'classic' => 'Classic (the signed-off wireframe styling)',
+				'refined' => 'Refined (richer colour, cards, watermark and colour logos)',
+			),
+			'description' => 'The look visitors see. To compare the two without changing this, add ?design=classic or ?design=refined to any page address (it sticks for that browser until ?design=default).',
+		),
+		'design_switcher'           => array(
+			'label'          => 'Design Switcher',
+			'type'           => 'checkbox',
+			'checkbox_label' => 'Show a small Classic / Refined switch on every page',
+			'section'        => 'cb_istp2027_design',
+			'default'        => '0',
+			'description'    => 'For presenting the two designs to the client. Turn off before launch.',
 		),
 		'footer_logos'              => array(
 			'label'       => 'Footer Logos',
@@ -95,6 +115,10 @@ function cb_istp2027_register_settings_page() {
 				),
 				'logo' => array(
 					'label' => 'Logo',
+					'type'  => 'image',
+				),
+				'logo_colour' => array(
+					'label' => 'Colour logo (Refined design, on white)',
 					'type'  => 'image',
 				),
 			),
@@ -145,6 +169,19 @@ function cb_istp2027_register_settings_page() {
 			'label'   => 'CTA Link: open in new tab',
 			'type'    => 'checkbox',
 			'section' => 'cb_istp2027_footer',
+		),
+		'portal_password'          => array(
+			'label'       => 'Portal Password',
+			'type'        => 'text',
+			'section'     => 'cb_istp2027_portal',
+			'description' => 'The one shared password for everything under /portal/. Delegates are not given accounts. Changing it signs everyone out. Leave empty to lock the portal completely (nobody but logged-in editors gets in).',
+		),
+		'portal_session_days'       => array(
+			'label'       => 'Stay Signed In (days)',
+			'type'        => 'text',
+			'section'     => 'cb_istp2027_portal',
+			'placeholder' => '7',
+			'description' => 'How long a delegate stays signed in after entering the password. Default 7.',
 		),
 		'phone'                     => array(
 			'label'   => 'Phone',
@@ -325,6 +362,11 @@ function cb_istp2027_render_settings_field( $args ) {
 		return;
 	}
 
+	if ( 'select' === $args['type'] ) {
+		cb_istp2027_render_select_field( $args );
+		return;
+	}
+
 	$value = cb_istp2027_get_setting( $args['key'] );
 	?>
 	<input
@@ -440,6 +482,29 @@ function cb_istp2027_render_checkbox_field( $args ) {
 		>
 		<?php echo esc_html( $args['checkbox_label'] ?? 'Enabled' ); ?>
 	</label>
+	<?php
+	if ( ! empty( $args['description'] ) ) {
+		?>
+		<p class="description"><?php echo esc_html( $args['description'] ); ?></p>
+		<?php
+	}
+}
+
+/**
+ * Render a `select`-type field: `options` is [ value => label ].
+ *
+ * @param array $args Field args: key, options, description.
+ * @return void
+ */
+function cb_istp2027_render_select_field( $args ) {
+	$value = cb_istp2027_get_setting( $args['key'], array_key_first( $args['options'] ) );
+	$name  = sprintf( '%s[%s]', CB_ISTP2027_SETTINGS_OPTION, $args['key'] );
+	?>
+	<select id="<?php echo esc_attr( $args['key'] ); ?>" name="<?php echo esc_attr( $name ); ?>">
+		<?php foreach ( $args['options'] as $option_value => $option_label ) { ?>
+			<option value="<?php echo esc_attr( $option_value ); ?>" <?php selected( $value, $option_value ); ?>><?php echo esc_html( $option_label ); ?></option>
+		<?php } ?>
+	</select>
 	<?php
 	if ( ! empty( $args['description'] ) ) {
 		?>

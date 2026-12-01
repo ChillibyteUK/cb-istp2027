@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/vimeo",
+	"title": "Vimeo Video",
+	"category": "cb-istp2027",
+	"icon": "video-alt3",
+	"description": "A video from Vimeo, from its link. Video is only ever served from Vimeo.",
+	"attributes": {
+		"url": { "type": "string", "default": "" },
+		"videoTitle": { "type": "string", "default": "" },
+		"caption": { "type": "string", "default": "" }
+	},
+	"supports": { "anchor": true, "className": true, "align": false },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

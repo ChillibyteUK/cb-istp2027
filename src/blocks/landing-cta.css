@@ -2,8 +2,12 @@
 	padding-block: var(--space-5);
 	text-align: center;
 
+	/* One measure for every CTA title (the Landing CTA block and the footer CTA
+	   share this rule), so a short title wraps like a long one instead of
+	   stretching across the whole container. */
 	.cta__title {
-		margin: 0 0 var(--space-4);
+		max-width: 20em;
+		margin: 0 auto var(--space-4);
 		text-wrap: balance;
 	}
 

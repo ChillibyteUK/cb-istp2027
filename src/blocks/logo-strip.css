@@ -1,0 +1,28 @@
+.logo-strip {
+	padding-block: var(--space-5);
+
+	/* The logos are white SVGs, so navy unless another (dark) colour is chosen. */
+	&:not(.has-background) {
+		background-color: var(--col-navy);
+	}
+
+	.logo-strip__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-3) var(--space-5);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		/* Same sizing as the footer: the SVGs have a viewBox but no intrinsic
+		   size, so the height is definite and max-width caps the wide ones. */
+		img {
+			width: auto;
+			height: 3rem;
+			max-width: 11rem;
+			object-fit: contain;
+		}
+	}
+}

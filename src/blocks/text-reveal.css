@@ -1,0 +1,140 @@
+.text-reveal {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+	.text-reveal__heading {
+		/* Same extra space between the columns as Title & Text. */
+		@media (min-width: 992px) {
+			padding-inline-end: 3rem;
+		}
+	}
+
+	.text-reveal__title {
+		margin: 0;
+		text-wrap: balance;
+	}
+
+	/* "Main Theme": a small outlined tag above the title. */
+	.text-reveal__heading--tag .text-reveal__badge {
+		display: inline-block;
+		margin-bottom: var(--space-2);
+		padding: 0.2rem 0.75rem;
+		border: 1px solid var(--col-slate);
+		font-size: var(--fs-meta);
+		line-height: 1.4;
+		color: var(--col-ink);
+	}
+
+	/* "1", "2", "3": a square chip beside the title. */
+	.text-reveal__heading--chip {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+
+		.text-reveal__badge {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 2.5rem;
+			height: 2.5rem;
+			background-color: var(--col-pale-teal);
+			font-weight: var(--fw-700);
+			color: var(--col-navy);
+		}
+	}
+
+	.text-reveal__body {
+		color: var(--col-body);
+	}
+
+	.text-reveal__content > :last-child {
+		margin-bottom: 0;
+	}
+
+	/* Hidden content: a bold lead-in at body size, then an icon list divided by hairlines. */
+	.text-reveal__panel {
+		margin-top: var(--space-4);
+	}
+
+	.text-reveal__lead {
+		margin: 0 0 var(--space-2);
+		font-weight: var(--fw-700);
+		color: var(--col-navy);
+	}
+
+	.text-reveal__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-bottom: 1px solid var(--col-line);
+
+		li {
+			display: flex;
+			align-items: flex-start;
+			gap: var(--space-2);
+			padding: var(--space-3) 0;
+			border-top: 1px solid var(--col-line);
+		}
+
+		/* The icon's top lines up with the top of the capital letters in the first
+		   line of text. DM Sans caps start 0.388em below the top of a 1.5 line-height
+		   line (measured: ascent .992, descent .31, cap height .703), so offset by
+		   0.39em; the em follows the fluid text size. Revisit if the font or the
+		   line-height changes. */
+		svg {
+			flex: none;
+			margin-top: 0.39em;
+			color: var(--col-teal-deep);
+		}
+	}
+
+	/* The toggle is JS-only: shown once the script has hidden the panel. */
+	.text-reveal__toggle {
+		display: none;
+		align-items: center;
+		gap: 0.4em;
+		margin-top: var(--space-3);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: var(--fw-500);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+
+		svg {
+			flex: none;
+			transition: transform var(--transition);
+		}
+
+		&:is(:hover, :focus-visible) .text-reveal__toggle-more {
+			transform: translateX(0.3em);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			svg {
+				transition: none;
+			}
+
+			&:is(:hover, :focus-visible) .text-reveal__toggle-more {
+				transform: none;
+			}
+		}
+	}
+
+	&.is-enhanced .text-reveal__toggle {
+		display: inline-flex;
+	}
+
+	/* Arrow when closed, chevron up when open. */
+	.text-reveal__toggle-less,
+	.text-reveal__toggle[aria-expanded="true"] .text-reveal__toggle-more {
+		display: none;
+	}
+
+	.text-reveal__toggle[aria-expanded="true"] .text-reveal__toggle-less {
+		display: block;
+	}
+}

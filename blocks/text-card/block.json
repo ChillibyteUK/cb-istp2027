@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/text-card",
+	"title": "Title, Text & Card",
+	"category": "cb-istp2027",
+	"icon": "id-alt",
+	"description": "A title with text underneath on the left, and a single outlined card (icon, title, text, link) on the right — e.g. Press enquiries and the Press office.",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"cardIcon": { "type": "number", "default": 0 },
+		"cardIconUrl": { "type": "string", "default": "" },
+		"cardTitle": { "type": "string", "default": "" },
+		"cardText": { "type": "string", "default": "" },
+		"linkText": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkTarget": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

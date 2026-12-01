@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/explore",
+	"title": "Explore",
+	"category": "cb-istp2027",
+	"icon": "admin-links",
+	"description": "A title and a grid of link cards (icon, label, arrow). Automatic: a parent page lists its children; a child page lists its parent and siblings. Or a manual list.",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"headingLevel": { "type": "string", "default": "h2" },
+		"source": { "type": "string", "default": "auto" },
+		"items": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

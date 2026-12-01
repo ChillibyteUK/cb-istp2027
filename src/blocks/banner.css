@@ -3,8 +3,8 @@
 
 	.banner__box {
 		display: flex;
-		align-items: center;
-		gap: 2.5rem;
+		align-items: flex-start;
+		gap: var(--space-3);
 		padding: var(--space-3) var(--space-4);
 		background: var(--col-pale-teal);
 	}
@@ -12,8 +12,9 @@
 	/* The uploaded file is a mask over deep teal, so any SVG/PNG takes the colour. */
 	.banner__icon {
 		flex: none;
-		width: 3rem;
-		height: 3rem;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-top: 0.125rem; /* centres it on the title's first line */
 		background-color: var(--col-teal-deep);
 		mask: var(--icon-url) center / contain no-repeat;
 		-webkit-mask: var(--icon-url) center / contain no-repeat;
@@ -21,35 +22,17 @@
 
 	.banner__title {
 		margin: 0 0 var(--space-2);
-		font-size: var(--fs-h3);
+		font-size: var(--fs-card-title);
 	}
 
 	.banner__divider {
 		flex: none;
-		align-self: center;
+		align-self: stretch;
 		width: 3px;
-		height: 3rem;
 		background: var(--col-teal-deep);
 	}
 
 	.banner__content > :last-child {
 		margin-bottom: 0;
-	}
-
-	@media (max-width: 767px) {
-		.banner__box {
-			align-items: flex-start;
-			gap: var(--space-3);
-		}
-
-		.banner__icon {
-			width: 1.5rem;
-			height: 1.5rem;
-		}
-
-		.banner__divider {
-			align-self: stretch;
-			height: auto;
-		}
 	}
 }

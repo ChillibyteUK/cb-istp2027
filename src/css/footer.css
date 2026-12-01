@@ -54,7 +54,7 @@
 	.footer__meta {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--space-2) var(--space-5);
 		font-size: var(--fs-base);
 		font-weight: var(--fw-500);
@@ -65,12 +65,26 @@
 		}
 	}
 
-	.footer__email {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: 2.75rem;
-		text-decoration: underline;
+
+	/* The footer menus (Footer 1/2, Portal Footer 1/2): each a stack of links, same look as the colophon stack. */
+	.footer__nav {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2rem; /* still above the 24px WCAG 2.2 target minimum */
+			text-decoration: underline;
+		}
+	}
+
+	.footer__colophon {
+		display: flex;
+		flex-direction: column;
 	}
 
 	.footer__links {
@@ -84,7 +98,7 @@
 		a {
 			display: inline-flex;
 			align-items: center;
-			min-height: 2.75rem;
+			min-height: 2rem; /* still above the 24px WCAG 2.2 target minimum */
 			text-decoration: underline;
 		}
 	}

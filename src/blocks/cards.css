@@ -1,5 +1,12 @@
 .cards {
-	padding-block: var(--space-5);
+	/* No vertical padding by default — switched on per block in the editor. */
+	&.cards--pt {
+		padding-top: var(--space-5);
+	}
+
+	&.cards--pb {
+		padding-bottom: var(--space-5);
+	}
 
 	/* Transparent unless a background colour is chosen in the editor. */
 	.cards__title {
@@ -65,7 +72,7 @@
 
 	.cards__card-title {
 		margin: 0;
-		font-size: var(--fs-h3);
+		font-size: var(--fs-card-title);
 		text-wrap: balance;
 	}
 
@@ -91,10 +98,22 @@
 
 	.cards__body {
 		flex: 1;
+		display: flex;
+		flex-direction: column;
 		padding: var(--space-3) var(--space-4) var(--space-4);
+	}
 
-		> :last-child {
-			margin-bottom: 0;
+	.cards__text > :last-child {
+		margin-bottom: 0;
+	}
+
+	/* The card's link sits at the bottom, so links line up across a row. */
+	.cards__card-link {
+		margin-top: auto;
+		padding-top: var(--space-3);
+
+		.block-link {
+			margin: 0;
 		}
 	}
 

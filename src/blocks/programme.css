@@ -1,0 +1,237 @@
+.programme {
+	padding-block: var(--space-5);
+
+	/* Tabs: only shown (hidden attribute removed) once programme.js has run. */
+	.programme__tabs {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		margin-bottom: var(--space-4);
+		border-bottom: 1px solid var(--col-grey-300);
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.programme__tab {
+		padding: var(--space-3) var(--space-2);
+		border: 0;
+		border-bottom: 3px solid transparent;
+		margin-bottom: -1px;
+		background: none;
+		color: var(--col-slate);
+		font: inherit;
+		font-weight: var(--fw-500);
+		cursor: pointer;
+
+		&:is(:hover, :focus-visible) {
+			color: var(--col-navy);
+		}
+
+		&[aria-selected="true"] {
+			border-bottom-color: var(--col-navy);
+			color: var(--col-navy);
+			font-weight: var(--fw-700);
+		}
+	}
+
+	/* Small screens: the short label (Mon) replaces the full one. The full name stays for screen readers. */
+	.programme__tab-short {
+		display: none;
+	}
+
+	@media (max-width: 767px) {
+		.programme__tab-long {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		.programme__tab-short {
+			display: inline;
+		}
+	}
+
+	/* No JS: every day shows, under its own heading. With JS the tabs name the day. */
+	.programme__day-title {
+		margin: var(--space-4) 0 var(--space-2);
+	}
+
+	&.is-enhanced {
+		.programme__day-title {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		.programme__panel[hidden] {
+			display: none;
+		}
+	}
+
+	.programme__events {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.programme__event {
+		border-bottom: 1px solid var(--col-grey-300);
+	}
+
+	.programme__head {
+		display: grid;
+		grid-template-columns: 9rem minmax(0, 1fr) auto;
+		gap: var(--space-3);
+		align-items: start;
+		padding-block: var(--space-3);
+		list-style: none;
+
+		@media (max-width: 767px) {
+			grid-template-columns: minmax(0, 1fr) auto;
+
+			.programme__when {
+				grid-column: 1 / -1;
+			}
+		}
+
+		/* An event with nothing to open has no chevron column. */
+		div&:not(summary) {
+			grid-template-columns: 9rem minmax(0, 1fr);
+
+			@media (max-width: 767px) {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+	}
+
+	summary.programme__head {
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&:is(:hover, :focus-visible) .programme__title {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	.programme__when {
+		font-variant-numeric: tabular-nums;
+		color: var(--col-slate);
+	}
+
+	.programme__what {
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	.programme__title {
+		font-weight: var(--fw-700);
+	}
+
+	.programme__summary {
+		color: var(--col-slate);
+	}
+
+	.programme__chevron {
+		margin-top: 0.2rem;
+		transition: rotate 0.2s;
+	}
+
+	details[open] > summary .programme__chevron {
+		rotate: 180deg;
+	}
+
+	/* Details sit under the title column, lined up with it. */
+	.programme__body {
+		padding: 0 0 var(--space-4) calc(9rem + var(--space-3));
+
+		@media (max-width: 767px) {
+			padding-left: 0;
+		}
+
+		> p {
+			margin: 0 0 var(--space-2);
+		}
+	}
+
+	.programme__people {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin: var(--space-3) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.programme__person {
+		width: 7rem;
+	}
+
+	/* Full width on small screens, a centred hug-width button from md up. */
+	.programme__download {
+		margin: var(--space-4) 0 0;
+		text-align: center;
+	}
+
+	/* Outlined, for a light background (.btn-outline is white, for dark ones). */
+	.programme__download-btn {
+		width: 100%;
+		min-height: 3rem;
+		padding: 0 var(--space-4);
+		border: 1px solid var(--col-navy);
+		border-radius: 0;
+		background-color: transparent;
+		color: var(--col-navy);
+		font-weight: var(--fw-700);
+
+		@media (min-width: 768px) {
+			width: auto;
+		}
+
+		&:is(:hover, :focus-visible) {
+			background-color: var(--col-navy);
+			color: var(--col-white);
+		}
+	}
+
+	.programme__download-icon {
+		flex: none;
+		width: 0.875rem;
+		height: 1.0625rem;
+	}
+}
+
+/* Compact person card (programme): small photo and type. */
+.person-card--small {
+	.person__flag {
+		top: 0.25rem;
+		right: 0.25rem;
+		padding: 0.125rem;
+
+		img {
+			width: 1rem;
+		}
+	}
+
+	.person__name {
+		margin-top: var(--space-1, 0.25rem);
+		font-size: var(--fs-meta);
+	}
+
+	.person__job {
+		display: none;
+	}
+
+	.person__org {
+		font-size: 0.75rem;
+	}
+}

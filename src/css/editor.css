@@ -389,6 +389,25 @@
 	min-width: 0;
 }
 
+/* Title and URL: stacked in a narrow row-layout cell, 50:50 side by side in the
+   column layout (like the link fields everywhere else). */
+.cb-istp2027-repeater-field__link-pair {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.cb-istp2027-repeater-field--column .cb-istp2027-repeater-field__link-pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	align-items: start;
+}
+
+.cb-istp2027-repeater-field__link-url {
+	min-width: 0;
+}
+
 .cb-istp2027-repeater-field__image img {
 	display: block;
 	max-width: 60px;
@@ -439,6 +458,17 @@
 		animation: none;
 		background-color: rgb(255 180 34 / 0.4);
 	}
+}
+
+/* A radio group as one cell of a field pair: fill the cell white, like its neighbour,
+   so the pair's grey divider colour doesn't show around a shorter control. */
+.cb-istp2027-editor-field-pair > .cb-istp2027-radio-inline {
+	display: flex;
+	background: #fff;
+}
+
+.cb-istp2027-editor-field-pair > .cb-istp2027-radio-inline > .components-base-control {
+	flex: 1;
 }
 
 /* Radio options in a row rather than a column (e.g. the CTA block's button style). */
@@ -500,4 +530,101 @@
 
 .cb-istp2027-editor-field-pair > * {
 	min-width: 0;
+}
+
+/* Wide first cell, then two narrow ones (e.g. Title | Title level | Title style). */
+.cb-istp2027-editor-block > .cb-istp2027-editor-field-pair--wide-first,
+.cb-istp2027-editor-block__content > .cb-istp2027-editor-field-pair--wide-first {
+	grid-template-columns: 2fr 1fr 1fr;
+}
+
+/* PostTypeMultiPicker (blocks/_shared): the ordered list of chosen posts. */
+.cb-istp2027-multi-picker__list {
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.cb-istp2027-multi-picker__item {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 4px 0 4px 8px;
+	border-bottom: 1px solid #ddd;
+}
+
+.cb-istp2027-multi-picker__title {
+	flex: 1;
+	min-width: 0;
+}
+
+/*
+ * ComboboxControl (PostTypePicker / PostTypeMultiPicker's "Add a person"
+ * search). Core draws the box on .components-combobox-control__suggestions-
+ * container, but the theme's own input style (dark outline, 48px) also lands
+ * on the input inside it, so the field showed as two boxes, one inside the
+ * other. Keep the themed input as the one visible box (it then matches the
+ * TextControls around it) and strip the container's own outline and padding.
+ */
+.cb-istp2027-editor-block .components-combobox-control__suggestions-container {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.cb-istp2027-editor-block .components-combobox-control__suggestions-container .components-flex {
+	padding: 0;
+}
+
+.cb-istp2027-editor-block .components-combobox-control__input {
+	width: 100%;
+}
+
+/* A repeater nested inside a repeater row (RepeaterField type 'repeater'). */
+.cb-istp2027-repeater-field__nested {
+	padding: 12px;
+	border: 1px dashed #bbb;
+	background: #fafafa;
+}
+
+.cb-istp2027-repeater-field__nested .cb-istp2027-repeater-field__row {
+	background: #fff;
+}
+
+
+/* 60:40 (e.g. Hero: Title | Icon). */
+.cb-istp2027-editor-block > .cb-istp2027-editor-field-pair--60-40,
+.cb-istp2027-editor-block__content > .cb-istp2027-editor-field-pair--60-40 {
+	grid-template-columns: 3fr 2fr;
+}
+
+/* Compact icon picker: thumbnail, then the buttons beside it. */
+.cb-istp2027-editor-icon-picker {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.cb-istp2027-editor-icon-picker img {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+	background: #fff;
+	border: 1px solid #ccc;
+}
+
+/* Repeater: two short fields (e.g. start and end time) on one line. */
+.cb-istp2027-repeater-field__pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 12rem));
+	gap: 1rem;
+}
+
+/* Programme day tabs: the two tab labels sit 50:50 (the pair rule above only reaches direct children of the block). */
+.cb-istp2027-programme-day > .cb-istp2027-editor-field-pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
 }

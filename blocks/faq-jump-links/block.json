@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/faq-jump-links",
+	"title": "FAQ Jump Links",
+	"category": "cb-istp2027",
+	"icon": "anchor",
+	"description": "A \"Jump to a topic\" row of links, filled automatically from the FAQ blocks on the page.",
+	"attributes": {
+		"label": { "type": "string", "default": "Jump to a topic" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

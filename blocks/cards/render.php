@@ -10,7 +10,11 @@ defined( 'ABSPATH' ) || exit;
 
 $title      = $attributes['title'] ?? '';
 $level      = 'h3' === ( $attributes['headingLevel'] ?? 'h2' ) ? 'h3' : 'h2';
-$card_level = 'h3' === $level ? 'h4' : 'h3';
+// Card titles sit one level under the block's title; with no block title they are the h2s themselves,
+// so the heading outline never skips a level. Styling is by class, so they look the same.
+$card_level = $title ? ( 'h3' === $level ? 'h4' : 'h3' ) : 'h2';
+// Visual size of the title: its own choice, otherwise it follows the heading level.
+$title_style = in_array( $attributes['titleStyle'] ?? '', array( 'h2', 'h3' ), true ) ? $attributes['titleStyle'] : $level;
 $use_icons  = 'icons' === ( $attributes['cardStyle'] ?? 'numbers' );
 $link_html  = cb_istp2027_block_link( $attributes );
 
@@ -27,14 +31,18 @@ if ( ! $title && ! $cards && ! $link_html ) {
 	return;
 }
 
-$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'cards' ) );
+$wrapper_attributes = get_block_wrapper_attributes(
+	array(
+		'class' => 'cards' . ( ! empty( $attributes['paddingTop'] ) ? ' cards--pt' : '' ) . ( ! empty( $attributes['paddingBottom'] ) ? ' cards--pb' : '' ),
+	)
+);
 ?>
 <section <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
 	<div class="container">
 		<?php
 		if ( $title ) {
 			?>
-			<<?php echo esc_attr( $level ); ?> class="cards__title reveal"><?php echo esc_html( $title ); ?></<?php echo esc_attr( $level ); ?>>
+			<<?php echo esc_attr( $level ); ?> class="cards__title <?php echo esc_attr( $title_style ); ?> reveal"><?php echo esc_html( $title ); ?></<?php echo esc_attr( $level ); ?>>
 			<?php
 		}
 
@@ -47,6 +55,15 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'cards' ) 
 					$icon_url   = ( $use_icons && $icon_id ) ? wp_get_attachment_url( $icon_id ) : '';
 					$card_title = $card['title'] ?? '';
 					$card_text  = $card['content'] ?? '';
+					// Optional per-card text link (repeater `link` field: linkText, link, linkTarget).
+					$card_link  = cb_istp2027_block_link(
+						array(
+							'linkText'   => $card['linkText'] ?? '',
+							'linkUrl'    => $card['link'] ?? '',
+							'linkTarget' => ! empty( $card['linkTarget'] ),
+							'linkStyle'  => 'link',
+						)
+					);
 					?>
 					<li class="cards__card reveal" style="--reveal-delay: <?php echo esc_attr( min( $index % 3, 5 ) * 0.1 ); ?>s">
 						<div class="cards__head">
@@ -72,9 +89,23 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'cards' ) 
 							?>
 						</div>
 						<?php
-						if ( $card_text ) {
+						if ( $card_text || $card_link ) {
 							?>
-							<div class="cards__body"><?php echo wp_kses_post( wpautop( esc_html( $card_text ) ) ); ?></div>
+							<div class="cards__body">
+								<?php
+								if ( $card_text ) {
+									?>
+									<div class="cards__text"><?php echo wp_kses_post( wpautop( esc_html( $card_text ) ) ); ?></div>
+									<?php
+								}
+
+								if ( $card_link ) {
+									?>
+									<div class="cards__card-link"><?php echo $card_link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in cb_istp2027_block_link(). ?></div>
+									<?php
+								}
+								?>
+							</div>
 							<?php
 						}
 						?>

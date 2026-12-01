@@ -10,6 +10,8 @@ defined( 'ABSPATH' ) || exit;
 
 $title       = $attributes['title'] ?? '';
 $intro       = $attributes['intro'] ?? '';
+$icon_id     = absint( $attributes['iconId'] ?? 0 );
+$icon_url    = $icon_id ? wp_get_attachment_url( $icon_id ) : '';
 $murmuration = ! empty( $attributes['murmuration'] );
 $link_text   = $attributes['linkText'] ?? '';
 $link_url    = $attributes['linkUrl'] ?? '';
@@ -37,6 +39,18 @@ if ( $murmuration ) {
 	}
 }
 
+// In the delegate portal (/portal/ and its children) the hero starts with a "Back to ISTP 2027" link, instead of breadcrumbs.
+$in_portal = cb_istp2027_is_portal();
+
+// Breadcrumbs: Home / Parent / … / This page. Only on sub-pages (3+ items), unless switched off.
+$crumbs = array();
+if ( ! $in_portal && ( $attributes['breadcrumbs'] ?? true ) ) {
+	$crumbs = cb_istp2027_get_breadcrumbs();
+	if ( count( $crumbs ) < 3 ) {
+		$crumbs = array();
+	}
+}
+
 $wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
 ?>
 <section <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
@@ -47,9 +61,57 @@ $wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
 		<?php
 	}
 	?>
+	<?php
+	if ( $in_portal ) {
+		?>
+		<div class="container page-hero__back">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+				Back to ISTP 2027
+			</a>
+		</div>
+		<?php
+	}
+	?>
 	<div class="container page-hero__inner">
 		<div class="page-hero__text">
 			<?php
+			if ( $crumbs ) {
+				?>
+				<nav class="page-hero__crumbs" aria-label="Breadcrumb">
+					<ol itemscope itemtype="https://schema.org/BreadcrumbList">
+						<?php
+						foreach ( $crumbs as $index => $crumb ) {
+							?>
+							<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+								<?php
+								if ( ! empty( $crumb['url'] ) ) {
+									?>
+									<a href="<?php echo esc_url( $crumb['url'] ); ?>" itemprop="item"><span itemprop="name"><?php echo esc_html( $crumb['label'] ); ?></span></a>
+									<?php
+								} else {
+									?>
+									<span itemprop="name" aria-current="page"><?php echo esc_html( $crumb['label'] ); ?></span>
+									<?php
+								}
+								?>
+								<meta itemprop="position" content="<?php echo esc_attr( $index + 1 ); ?>">
+							</li>
+							<?php
+						}
+						?>
+					</ol>
+				</nav>
+				<?php
+			}
+
+			if ( $icon_url ) {
+				// Root-relative so the mask isn't a cross-origin fetch on a second hostname.
+				?>
+				<span class="page-hero__icon" style="--icon-url: url('<?php echo esc_url( wp_make_link_relative( $icon_url ) ); ?>')" aria-hidden="true"></span>
+				<?php
+			}
+
 			if ( $title ) {
 				?>
 				<h1 class="page-hero__title"><?php echo esc_html( $title ); ?></h1>

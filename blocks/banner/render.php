@@ -16,7 +16,7 @@ if ( ! $title && ! $content ) {
 	return;
 }
 
-$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'banner' ) );
+$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'banner banner--' . ( 'notice' === ( $attributes['tone'] ?? 'info' ) ? 'notice' : 'info' ) ) );
 ?>
 <section <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
 	<div class="container">

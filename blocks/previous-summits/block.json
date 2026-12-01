@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/previous-summits",
+	"title": "Previous Summit Cards",
+	"category": "cb-istp2027",
+	"icon": "backup",
+	"description": "One card per previous summit: image, title and country, city and dates, themes, summary, website link, and a collapsible list of document links.",
+	"attributes": {
+		"documentsLabel": { "type": "string", "default": "Outcomes & reports" },
+		"summits": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

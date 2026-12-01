@@ -6,7 +6,10 @@
 	"category": "cb-istp2027",
 	"icon": "cover-image",
 	"attributes": {
+		"breadcrumbs": { "type": "boolean", "default": true },
 		"title": { "type": "string", "default": "" },
+		"iconId": { "type": "number", "default": 0 },
+		"iconUrl": { "type": "string", "default": "" },
 		"intro": { "type": "string", "default": "" },
 		"murmuration": { "type": "boolean", "default": true },
 		"linkText": { "type": "string", "default": "" },

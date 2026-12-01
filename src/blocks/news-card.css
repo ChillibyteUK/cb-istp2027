@@ -1,0 +1,78 @@
+/* Shared news card (cb_istp2027_news_card() in inc/news.php): Latest News, Featured and the listing. */
+/* White card, fine outline, whatever the section background. The title's
+   link is stretched over the whole card, so the card is one click target. */
+.news-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--col-line);
+	background-color: var(--col-white);
+	--col-heading: var(--col-navy);
+	color: var(--col-ink);
+}
+
+.news-card__media {
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	background-color: var(--col-grey-300);
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.news-card__body {
+	flex: 1;
+	padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.news-card__meta {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0 0 var(--space-2);
+	font-size: var(--fs-meta);
+	line-height: 1.3;
+	color: var(--col-slate);
+}
+
+.news-card__dot {
+	flex: none;
+	width: 0.3em;
+	height: 0.3em;
+	border-radius: 50%;
+	background-color: currentColor;
+}
+
+.news-card__title {
+	margin: 0;
+	font-size: var(--fs-card-title);
+	line-height: 1.25;
+	text-wrap: balance;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+
+		&:is(:hover, :focus-visible) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+}
+
+.news-card__excerpt {
+	margin: var(--space-2) 0 0;
+	font-size: var(--fs-meta);
+	color: var(--col-body);
+}
+

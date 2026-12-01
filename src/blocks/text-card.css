@@ -1,0 +1,89 @@
+.text-card {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+
+	/* Stacked on small screens. From lg, the text takes the left half of the 12
+	   columns and the card the last four. */
+	.text-card__row {
+		display: grid;
+		gap: var(--space-4);
+
+		@media (min-width: 992px) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--grid-gutter);
+		}
+	}
+
+	.text-card__main {
+		@media (min-width: 992px) {
+			grid-column: 1 / span 6;
+		}
+	}
+
+	.text-card__title {
+		margin: 0 0 var(--space-3);
+		text-wrap: balance;
+	}
+
+	.text-card__text {
+		color: var(--col-body);
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	/* Always a white card with a fine outline, whatever the section background. */
+	.text-card__card {
+		align-self: start;
+		max-width: 28rem;
+		padding: var(--space-4);
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		color: var(--col-ink);
+
+		@media (min-width: 992px) {
+			grid-column: 9 / span 4;
+			max-width: none;
+		}
+	}
+
+	.text-card__icon-box {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		margin-bottom: var(--space-3);
+		background-color: var(--col-pale-teal);
+	}
+
+	/* The icon file is a mask over brand teal, so any SVG/PNG takes the colour. */
+	.text-card__icon {
+		width: 1.25rem;
+		height: 1.25rem;
+		background-color: var(--col-teal-deep);
+		mask: var(--icon-url) center / contain no-repeat;
+		-webkit-mask: var(--icon-url) center / contain no-repeat;
+	}
+
+	.text-card__card-title {
+		margin: 0 0 var(--space-2);
+		font-size: var(--fs-card-title);
+	}
+
+	.text-card__card-text > :last-child {
+		margin-bottom: 0;
+	}
+
+	.text-card__link {
+		margin: var(--space-3) 0 0;
+
+		a:not(.link-arrow) {
+			font-weight: var(--fw-500);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+}

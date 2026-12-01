@@ -27,7 +27,11 @@ function cb_istp2027_setup() {
 	register_nav_menus(
 		array(
 			'primary' => __( 'Primary Menu', 'cb-istp2027' ),
-			'footer'  => __( 'Footer Menu', 'cb-istp2027' ),
+			'footer-1'        => __( 'Footer Menu 1', 'cb-istp2027' ),
+			'footer-2'        => __( 'Footer Menu 2', 'cb-istp2027' ),
+			'portal'          => __( 'Delegate Portal Menu', 'cb-istp2027' ),
+			'portal-footer-1' => __( 'Delegate Portal Footer Menu 1', 'cb-istp2027' ),
+			'portal-footer-2' => __( 'Delegate Portal Footer Menu 2', 'cb-istp2027' ),
 		)
 	);
 }

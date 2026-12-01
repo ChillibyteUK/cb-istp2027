@@ -1,0 +1,88 @@
+.faq {
+	padding-block: var(--space-4);
+
+	/* Topics are separated by a hairline, as in the design. The line sits on the
+	   content row, inside the container, so it lines up with the text rather than
+	   running edge to edge. The section's own top padding moves inside the row so
+	   the space above and below the line stays equal. */
+	& + .faq {
+		padding-top: 0;
+
+		.row {
+			padding-top: var(--space-4);
+			border-top: 1px solid var(--col-line);
+		}
+	}
+
+	/* The sticky header covers the top of the viewport, so jump links land below it. */
+	scroll-margin-top: calc(var(--nav-height) + var(--space-3));
+
+	.faq__title {
+		margin: 0;
+		padding-inline-end: 3rem;
+		text-wrap: balance;
+	}
+
+	.faq__list {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	/* Native <details>: closed to start, keyboard and screen-reader friendly, no JS. */
+	.faq__item {
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		color: var(--col-ink);
+
+		summary {
+			display: flex;
+			align-items: center;
+			gap: var(--space-3);
+			padding: var(--space-3);
+			font-weight: var(--fw-700);
+			color: var(--col-navy);
+			cursor: pointer;
+			list-style: none;
+
+			&::-webkit-details-marker {
+				display: none;
+			}
+
+			&:hover .faq__question {
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+			}
+		}
+
+		&[open] summary {
+			border-bottom: 1px solid var(--col-line);
+		}
+	}
+
+	.faq__question {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.faq__chevron {
+		flex: none;
+		transition: transform var(--transition);
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	.faq__item[open] .faq__chevron {
+		transform: rotate(180deg);
+	}
+
+	.faq__answer {
+		padding: var(--space-3);
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+}

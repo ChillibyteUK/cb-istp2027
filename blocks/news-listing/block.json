@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/news-listing",
+	"title": "News Listing",
+	"category": "cb-istp2027",
+	"icon": "list-view",
+	"description": "News cards with category filters and numbered pagination, updated without a page load.",
+	"attributes": {
+		"title": { "type": "string", "default": "Latest" },
+		"headingLevel": { "type": "string", "default": "h2" },
+		"filterLabel": { "type": "string", "default": "Filter news" },
+		"perPage": { "type": "number", "default": 6 },
+		"showExcerpt": { "type": "boolean", "default": false },
+		"emptyTitle": { "type": "string", "default": "There are no news articles yet" },
+		"emptyText": { "type": "string", "default": "Check back soon for updates from ISTP 2027." }
+	},
+	"supports": { "anchor": true, "className": true, "align": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

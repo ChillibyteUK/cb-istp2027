@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/people",
+	"title": "People",
+	"category": "cb-istp2027",
+	"icon": "groups",
+	"description": "A grid of hand-picked people (photo, flag, name, role, organisation).",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"headingLevel": { "type": "string", "default": "h2" },
+		"people": { "type": "array", "default": [] },
+		"linkText": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkTarget": { "type": "boolean", "default": false },
+		"linkStyle": { "type": "string", "default": "secondary" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

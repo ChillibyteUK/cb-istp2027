@@ -8,7 +8,10 @@
 	"attributes": {
 		"title": { "type": "string", "default": "" },
 		"headingLevel": { "type": "string", "default": "h2" },
+		"titleStyle": { "type": "string", "default": "" },
 		"cardStyle": { "type": "string", "default": "numbers" },
+		"paddingTop": { "type": "boolean", "default": false },
+		"paddingBottom": { "type": "boolean", "default": false },
 		"cards": { "type": "array", "default": [] },
 		"linkText": { "type": "string", "default": "" },
 		"linkUrl": { "type": "string", "default": "" },

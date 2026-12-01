@@ -24,8 +24,14 @@
   --col-slate: #44506a; /* secondary text, form borders */
 
   /* Supporting colours */
+  --col-teal-50: #eef6f6; /* lightest band tint (Refined design) */
+  --col-teal-100: #e7f2f2; /* teal-50's slightly deeper neighbour, for panels on a teal-50 band (Refined) */
+  --col-teal-600: #3c7c7a; /* teal that carries white text at 4.8:1 (brand teal is 3:1) */
+  --col-teal-900: #1f5452; /* hover / pressed teal */
+  --col-navy-700: #17275c; /* second dark surface, inside navy sections */
   --col-teal-light: #8fcbc7; /* headings, links, icons in dark mode */
   --col-amber-hover: #ffc75e;
+  --col-amber-50: #fdf3df; /* "Important" panel tint (Refined design); navy text on it is 15:1 */
   --col-error: #b42318;
   --col-line: #c9d6dc; /* dividers, card outlines */
 
@@ -53,7 +59,9 @@
   --font-family-base: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fs-h1: clamp(2.5rem, 1.756rem + 3.175vw, 4.375rem); /* Display, 40 / 70px, 300 */
   --fs-h2: clamp(1.75rem, 1.353rem + 1.693vw, 2.75rem); /* 28 / 44px, 700 */
-  --fs-h3: 1.25rem; /* 20px, 700 */
+  /* h3 = h2 scaled by 30/36 (the wireframes' h3:h2 ratio): same clamp shape, 23 / 37px. */
+  --fs-h3: clamp(1.458rem, 1.128rem + 1.411vw, 2.292rem); /* 23 / 37px, 700 */
+  --fs-card-title: 1.25rem; /* 20px, 700 — titles inside cards, banners and fact strips */
   --fs-h4: 1.125rem;
   --fs-h5: 1rem;
   --fs-h6: 1rem;

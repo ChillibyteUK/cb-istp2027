@@ -1,0 +1,32 @@
+.latest-news {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+	.latest-news__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+
+	.latest-news__list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@media (min-width: 992px) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+	}
+
+	.latest-news__link {
+		margin-top: var(--space-4);
+		text-align: center;
+
+		.block-link {
+			margin: 0;
+		}
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/people-by-role",
+	"title": "People by Role",
+	"category": "cb-istp2027",
+	"icon": "groups",
+	"description": "Everyone in the People list, grouped under their role (Representatives, Moderator…). Each card opens a biography modal.",
+	"attributes": {
+		"roles": { "type": "array", "default": [] },
+		"headingLevel": { "type": "string", "default": "h2" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

@@ -1,9 +1,27 @@
 .title-text {
 	padding-block: var(--space-5);
 
+	/* "Line above": a thin rule across the container at the top of the block, with the padding moved below it. */
+	&.title-text--line {
+		padding-top: 0;
+
+		.title-text__line {
+			margin: 0 0 var(--space-5);
+			border: 0;
+			border-top: 1px solid var(--col-line);
+		}
+	}
+
 	.title-text__title {
 		margin: 0;
 		text-wrap: balance;
+
+		/* Widens the space between the two columns without touching the grid gutter.
+		   Only from lg (992px, kept in sync with src/build/tokens.config.js), where
+		   the columns sit side by side. */
+		@media (min-width: 992px) {
+			padding-inline-end: 3rem;
+		}
 	}
 
 	.title-text__body {

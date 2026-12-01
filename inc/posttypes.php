@@ -50,6 +50,41 @@ function cb_istp2027_register_post_types() {
 	);
 	*/
 
+	// People: speakers, ministers, union leaders, moderators. Shown through the
+	// People block and its modal — no pages of their own. Order with the Post
+	// Types Order plugin (menu_order); queries order by menu_order.
+	register_post_type(
+		'person',
+		array(
+			'labels'              => array(
+				'name'               => 'People',
+				'singular_name'      => 'Person',
+				'add_new_item'       => 'Add New Person',
+				'edit_item'          => 'Edit Person',
+				'new_item'           => 'New Person',
+				'view_item'          => 'View Person',
+				'search_items'       => 'Search People',
+				'not_found'          => 'No people found',
+				'not_found_in_trash' => 'No people in trash',
+				'featured_image'     => 'Photo',
+				'set_featured_image' => 'Set photo',
+			),
+			'public'              => false,
+			'publicly_queryable'  => false,
+			'exclude_from_search' => true,
+			'has_archive'         => false,
+			'show_ui'             => true,
+			'show_in_menu'        => true,
+			'show_in_rest'        => true,
+			'menu_position'       => 26,
+			'menu_icon'           => 'dashicons-groups',
+			'supports'            => array( 'title', 'editor', 'thumbnail', 'page-attributes' ),
+			'capability_type'     => 'post',
+			'map_meta_cap'        => true,
+			'rewrite'             => false,
+		)
+	);
+
 }
 add_action( 'init', 'cb_istp2027_register_post_types' );
 

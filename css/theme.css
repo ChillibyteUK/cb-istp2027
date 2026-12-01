@@ -24,8 +24,14 @@
   --col-slate: #44506a; /* secondary text, form borders */
 
   /* Supporting colours */
+  --col-teal-50: #eef6f6; /* lightest band tint (Refined design) */
+  --col-teal-100: #e7f2f2; /* teal-50's slightly deeper neighbour, for panels on a teal-50 band (Refined) */
+  --col-teal-600: #3c7c7a; /* teal that carries white text at 4.8:1 (brand teal is 3:1) */
+  --col-teal-900: #1f5452; /* hover / pressed teal */
+  --col-navy-700: #17275c; /* second dark surface, inside navy sections */
   --col-teal-light: #8fcbc7; /* headings, links, icons in dark mode */
   --col-amber-hover: #ffc75e;
+  --col-amber-50: #fdf3df; /* "Important" panel tint (Refined design); navy text on it is 15:1 */
   --col-error: #b42318;
   --col-line: #c9d6dc; /* dividers, card outlines */
 
@@ -53,7 +59,9 @@
   --font-family-base: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fs-h1: clamp(2.5rem, 1.756rem + 3.175vw, 4.375rem); /* Display, 40 / 70px, 300 */
   --fs-h2: clamp(1.75rem, 1.353rem + 1.693vw, 2.75rem); /* 28 / 44px, 700 */
-  --fs-h3: 1.25rem; /* 20px, 700 */
+  /* h3 = h2 scaled by 30/36 (the wireframes' h3:h2 ratio): same clamp shape, 23 / 37px. */
+  --fs-h3: clamp(1.458rem, 1.128rem + 1.411vw, 2.292rem); /* 23 / 37px, 700 */
+  --fs-card-title: 1.25rem; /* 20px, 700 — titles inside cards, banners and fact strips */
   --fs-h4: 1.125rem;
   --fs-h5: 1rem;
   --fs-h6: 1rem;
@@ -155,10 +163,13 @@ h1 {
 	font-size: var(--fs-h1);
 	font-weight: var(--fw-300);
 }
-h2 {
+/* .h2 / .h3 give any element (or a heading of another level) that heading size. */
+h2,
+.h2 {
 	font-size: var(--fs-h2);
 }
-h3 {
+h3,
+.h3 {
 	font-size: var(--fs-h3);
 }
 h4 {
@@ -293,6 +304,32 @@ ol {
 	text-decoration: underline;
 	text-underline-offset: 0.15em;
 }
+
+/* Icon tiles (Title & Text): a row of small pale tiles, each the uploaded file as a deep-teal mask. */
+.icon-tiles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-3);
+	padding: 0;
+	list-style: none;
+}
+
+.icon-tile {
+	position: relative;
+	width: 3rem;
+	height: 3rem;
+	background-color: var(--col-pale-teal);
+}
+
+.icon-tile::after {
+		content: "";
+		position: absolute;
+		inset: 0.75rem;
+		background-color: var(--col-teal-deep);
+		mask: var(--icon-url) center / contain no-repeat;
+		-webkit-mask: var(--icon-url) center / contain no-repeat;
+	}
 
 /* Webfonts — self-hosted variable DM Sans for everything, latin,
    preloaded via inc/head-tags.php */
@@ -666,7 +703,7 @@ main > :not(section, .alignfull) {
 #footer .footer__meta {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--space-2) var(--space-5);
 		font-size: var(--fs-base);
 		font-weight: var(--fw-500);
@@ -680,12 +717,26 @@ main > :not(section, .alignfull) {
 	}
 		}
 
-#footer .footer__email {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: 2.75rem;
-		text-decoration: underline;
+/* The footer menus (Footer 1/2, Portal Footer 1/2): each a stack of links, same look as the colophon stack. */
+
+#footer .footer__nav {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+:is(#footer .footer__nav) a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2rem; /* still above the 24px WCAG 2.2 target minimum */
+			text-decoration: underline;
+		}
+
+#footer .footer__colophon {
+		display: flex;
+		flex-direction: column;
 	}
 
 #footer .footer__links {
@@ -700,7 +751,7 @@ main > :not(section, .alignfull) {
 :is(#footer .footer__links) a {
 			display: inline-flex;
 			align-items: center;
-			min-height: 2.75rem;
+			min-height: 2rem; /* still above the 24px WCAG 2.2 target minimum */
 			text-decoration: underline;
 		}
 
@@ -867,6 +918,288 @@ select {
 	content: "\2014\00a0";
 }
 
+/* Delegate portal (everything under /portal/): login screen and portal chrome. See inc/portal.php. */
+
+/* Header: "Delegate area" label beside the logo. */
+.navbar-brand:has(.navbar-brand__area) {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.navbar-brand__area {
+	padding-left: var(--space-3);
+	border-left: 1px solid rgb(255 255 255 / 0.4);
+	font-size: var(--fs-meta);
+	font-weight: var(--fw-500);
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+/* Login. */
+.portal-login {
+	padding-block: var(--space-6);
+}
+.portal-login .portal-login__back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		margin-bottom: var(--space-4);
+		font-size: var(--fs-meta);
+		font-weight: var(--fw-500);
+		color: var(--col-slate);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+.portal-login .portal-login__box {
+		max-width: 28rem;
+		margin-inline: auto;
+	}
+.portal-login .portal-login__icon {
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		margin-bottom: var(--space-3);
+		background-color: var(--col-pale-teal);
+		color: var(--col-teal-deep);
+	}
+.portal-login .portal-login__title {
+		margin: 0 0 var(--space-3);
+	}
+.portal-login .portal-login__intro {
+		margin: 0 0 var(--space-4);
+		font-size: var(--fs-lede);
+	}
+.portal-login .portal-login__error {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2);
+		margin: 0 0 var(--space-4);
+		padding: var(--space-3);
+		border: 2px solid var(--col-error);
+		color: var(--col-ink);
+	}
+:is(.portal-login .portal-login__error) svg {
+			flex: none;
+			margin-top: 0.2em;
+			color: var(--col-error);
+		}
+.portal-login .portal-login__form {
+		display: grid;
+		gap: var(--space-2);
+	}
+:is(.portal-login .portal-login__form) label {
+			margin: 0;
+			font-weight: var(--fw-700);
+		}
+:is(.portal-login .portal-login__form) button {
+			margin-top: var(--space-2);
+			justify-self: stretch;
+		}
+.portal-login .portal-login__help {
+		margin: var(--space-3) 0 0;
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+/* delegate portal chrome + login, see inc/portal.php */
+/* Classic / Refined switch (Site-Wide Settings → Design), part of the main stylesheet so it shows in both designs. */
+.design-switcher {
+	position: fixed;
+	z-index: 50;
+	left: var(--space-3);
+	bottom: var(--space-3);
+	display: flex;
+	gap: var(--space-1);
+	align-items: center;
+	padding: var(--space-1) var(--space-2);
+	border-radius: var(--radius-lg);
+	background: var(--col-navy);
+	box-shadow: var(--shadow-lg);
+	color: var(--col-white);
+	font-size: var(--fs-meta);
+}
+.design-switcher a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		padding: 0 var(--space-2);
+		border-radius: var(--radius-sm);
+		color: var(--col-white);
+		text-decoration: none;
+	}
+[aria-current="true"]:is(.design-switcher a) {
+			background: var(--col-amber);
+			color: var(--col-navy);
+			font-weight: var(--fw-700);
+		}
+:is(.design-switcher a):focus-visible {
+			outline-color: var(--col-amber);
+		}
+/* Classic / Refined comparison switch, see inc/design.php */
+/* Single news article (single.php): one narrow reading column, then related articles. */
+.article {
+	padding-block: var(--space-4) var(--space-5);
+}
+.article .article__column {
+		width: 100%;
+		max-width: 44rem;
+		margin-inline: auto;
+		padding-inline: var(--container-padding);
+	}
+.article .article__back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		margin-bottom: var(--space-3);
+		font-size: var(--fs-meta);
+		font-weight: var(--fw-500);
+		color: var(--col-slate);
+		text-decoration: none;
+	}
+:is(.article .article__back):is(:hover,:focus-visible) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+.article .article__category {
+		margin: 0 0 var(--space-2);
+	}
+.article .article__chip {
+		display: inline-block;
+		padding: 0.2em 0.7em;
+		border: 1px solid var(--col-line);
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+.article .article__title {
+		margin: 0 0 var(--space-2);
+		font-size: var(--fs-h2);
+		font-weight: 700;
+		line-height: 1.15;
+		text-wrap: balance;
+	}
+.article .article__date {
+		margin: 0 0 var(--space-3);
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+.article .article__standfirst {
+		margin: 0 0 var(--space-4);
+	}
+.article .article__image {
+		margin: 0 0 var(--space-4);
+	}
+:is(.article .article__image) img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+.article figcaption {
+		margin-top: var(--space-2);
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+:is(.article .article__content)  > * + * {
+			margin-top: var(--space-3);
+		}
+:is(.article .article__content)  > :is(h2,h3) {
+			margin-top: var(--space-4);
+			margin-bottom: 0;
+		}
+:is(.article .article__content)  > h2 {
+			font-size: var(--fs-h3);
+			line-height: 1.2;
+		}
+:is(.article .article__content)  > h3 {
+			font-size: var(--fs-card-title);
+			line-height: 1.25;
+		}
+:is(.article .article__content) .wp-block-image img {
+			display: block;
+			max-width: 100%;
+			height: auto;
+		}
+:is(.article .article__content) .wp-block-image,:is(.article .article__content) .wp-block-image figure {
+			margin: 0;
+		}
+/* The pull quote. */
+:is(.article .article__content) .wp-block-quote {
+			margin-block: var(--space-4);
+			padding: var(--space-3) var(--space-4);
+			border-left: 4px solid var(--col-navy);
+			background-color: var(--col-grey-100);
+			--col-heading: var(--col-navy);
+		}
+:is(:is(.article .article__content) .wp-block-quote) p {
+				margin: 0 0 var(--space-2);
+				font-size: var(--fs-card-title);
+				font-weight: 700;
+				line-height: 1.35;
+				color: var(--col-navy);
+			}
+:is(:is(.article .article__content) .wp-block-quote) cite {
+				font-size: var(--fs-meta);
+				color: var(--col-slate);
+			}
+/* Related downloads: a file block as a bordered row. */
+:is(.article .article__content) .wp-block-file {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--space-3);
+			padding: var(--space-3);
+			border: 1px solid var(--col-line);
+		}
+:is(:is(.article .article__content) .wp-block-file)  > a:not(.wp-block-file__button) {
+				font-weight: 700;
+				color: var(--col-navy);
+				text-decoration: none;
+			}
+:is(:is(.article .article__content) .wp-block-file) .wp-block-file__button.wp-element-button {
+				flex: none;
+				min-height: 0;
+				padding: 0;
+				border: 0;
+				background: none;
+				font-size: var(--fs-meta);
+				color: var(--col-teal-deep);
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+			}
+.article .article__share {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		margin-top: var(--space-4);
+		padding-block: var(--space-3);
+		border-block: 1px solid var(--col-line);
+	}
+:is(.article .article__share) ul {
+			display: flex;
+			gap: var(--space-2);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+:is(.article .article__share) a,:is(.article .article__share) button {
+			display: grid;
+			place-items: center;
+			width: 2.25rem;
+			height: 2.25rem;
+			padding: 0;
+			border: 1px solid var(--col-line);
+			background: var(--col-white);
+			color: var(--col-navy);
+			cursor: pointer;
+		}
+:is(:is(.article .article__share) a,:is(.article .article__share) button):is(:hover,:focus-visible) {
+				border-color: var(--col-navy);
+			}
+.article .article__share-label {
+		font-size: var(--fs-meta);
+		font-weight: 700;
+	}
+/* single news article, see single.php */
 /* Footnotes ([Footnote] tags → numbered list, see inc/footnotes.php).
    Ported verbatim from cbp-footnotes' assets/cbp-footnotes.css so existing
    content renders identically with the plugin gone — part of theme.min.css,
@@ -1955,57 +2288,44 @@ article h2[id] {
 }
 .banner .banner__box {
 		display: flex;
-		align-items: center;
-		gap: 2.5rem;
+		align-items: flex-start;
+		gap: var(--space-3);
 		padding: var(--space-3) var(--space-4);
 		background: var(--col-pale-teal);
 	}
 /* The uploaded file is a mask over deep teal, so any SVG/PNG takes the colour. */
 .banner .banner__icon {
 		flex: none;
-		width: 3rem;
-		height: 3rem;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-top: 0.125rem; /* centres it on the title's first line */
 		background-color: var(--col-teal-deep);
 		mask: var(--icon-url) center / contain no-repeat;
 		-webkit-mask: var(--icon-url) center / contain no-repeat;
 	}
 .banner .banner__title {
 		margin: 0 0 var(--space-2);
-		font-size: var(--fs-h3);
+		font-size: var(--fs-card-title);
 	}
 .banner .banner__divider {
 		flex: none;
-		align-self: center;
+		align-self: stretch;
 		width: 3px;
-		height: 3rem;
 		background: var(--col-teal-deep);
 	}
 .banner .banner__content > :last-child {
 		margin-bottom: 0;
 	}
-@media (max-width: 767px) {
-		.banner .banner__box {
-			align-items: flex-start;
-			gap: var(--space-3);
-		}
-
-		.banner .banner__icon {
-			width: 1.5rem;
-			height: 1.5rem;
-		}
-
-		.banner .banner__divider {
-			align-self: stretch;
-			height: auto;
-		}
-	}
 
 /* --- src/blocks/cards.css --- */
-.cards {
-	padding-block: var(--space-5);
-
-	/* Transparent unless a background colour is chosen in the editor. */
-}
+/* No vertical padding by default — switched on per block in the editor. */
+.cards.cards--pt {
+		padding-top: var(--space-5);
+	}
+.cards.cards--pb {
+		padding-bottom: var(--space-5);
+	}
+/* Transparent unless a background colour is chosen in the editor. */
 .cards .cards__title {
 		margin: 0 0 var(--space-4);
 		text-wrap: balance;
@@ -2064,7 +2384,7 @@ article h2[id] {
 	}
 .cards .cards__card-title {
 		margin: 0;
-		font-size: var(--fs-h3);
+		font-size: var(--fs-card-title);
 		text-wrap: balance;
 	}
 /* Desktop: where subgrid is supported, each card spans two shared rows (head,
@@ -2088,10 +2408,20 @@ article h2[id] {
 	}
 .cards .cards__body {
 		flex: 1;
+		display: flex;
+		flex-direction: column;
 		padding: var(--space-3) var(--space-4) var(--space-4);
 	}
-:is(.cards .cards__body)  > :last-child {
-			margin-bottom: 0;
+.cards .cards__text > :last-child {
+		margin-bottom: 0;
+	}
+/* The card's link sits at the bottom, so links line up across a row. */
+.cards .cards__card-link {
+		margin-top: auto;
+		padding-top: var(--space-3);
+	}
+:is(.cards .cards__card-link) .block-link {
+			margin: 0;
 		}
 .cards .cards__link {
 		margin-top: var(--space-4);
@@ -2099,6 +2429,290 @@ article h2[id] {
 	}
 :is(.cards .cards__link) .block-link {
 			margin: 0;
+		}
+
+/* --- src/blocks/delegate-notices.css --- */
+.delegate-notices {
+	padding-block: var(--space-5);
+}
+.delegate-notices .delegate-notices__title {
+		margin: 0;
+		text-wrap: balance;
+	}
+@media (min-width: 992px) {
+.delegate-notices .delegate-notices__title {
+			padding-inline-end: 3rem;
+	}
+		}
+/* A stack of outlined rows, one rule between each. White whatever the section background. */
+.delegate-notices .delegate-notices__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+	}
+.delegate-notices .delegate-notices__item {
+		padding: var(--space-3);
+	}
+:is(.delegate-notices .delegate-notices__item) + :is(.delegate-notices .delegate-notices__item) {
+			border-top: 1px solid var(--col-line);
+		}
+.delegate-notices .delegate-notices__meta {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		margin: 0 0 var(--space-1);
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+.delegate-notices .delegate-notices__bell {
+		flex: none;
+		color: var(--col-teal-deep);
+	}
+.delegate-notices .delegate-notices__message {
+		margin: 0;
+		color: var(--col-body);
+	}
+/* "Show all" button under the list. Only shown once JS has collapsed the list. */
+.delegate-notices .delegate-notices__toggle {
+		margin-top: var(--space-3);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--col-teal-deep);
+		font: inherit;
+		font-weight: var(--fw-500);
+		cursor: pointer;
+	}
+[hidden]:is(.delegate-notices .delegate-notices__toggle) {
+			display: none;
+		}
+[aria-expanded="true"]:is(.delegate-notices .delegate-notices__toggle) svg {
+			transform: rotate(180deg);
+		}
+[aria-expanded="true"]:is(.delegate-notices .delegate-notices__toggle):is(:hover,:focus-visible) svg {
+			transform: rotate(180deg);
+		}
+
+/* --- src/blocks/explore.css --- */
+.explore {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+}
+.explore .explore__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+/* One column on small screens, two from md, three from lg. */
+.explore .explore__list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+@media (min-width: 768px) {
+.explore .explore__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+		}
+@media (min-width: 992px) {
+.explore .explore__list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+	}
+		}
+/* Cards share a height: the row stretches them, and the minimum keeps a card
+	   with no icon as tall as one with an icon. */
+.explore .explore__list > li {
+		display: flex;
+	}
+/* Always a white card with a fine outline, whatever the section background. */
+.explore .explore__card {
+		flex: 1;
+		min-height: calc(2.75rem + 2 * var(--space-2) + 2px);
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		color: var(--col-navy);
+		font-weight: var(--fw-700);
+		line-height: 1.3;
+		text-decoration: none;
+		transition: border-color var(--transition);
+	}
+:is(.explore .explore__card) svg {
+			flex: none;
+			margin-left: auto;
+			transition: transform var(--transition);
+		}
+:is(.explore .explore__card):is(:hover,:focus-visible) {
+			border-color: var(--col-teal-deep);
+		}
+:is(.explore .explore__card):is(:hover,:focus-visible) svg {
+				transform: translateX(0.25rem);
+			}
+@media (prefers-reduced-motion: reduce) {
+			:is(.explore .explore__card),:is(.explore .explore__card) svg {
+				transition: none;
+			}
+
+			:is(.explore .explore__card):is(:hover,:focus-visible) svg {
+				transform: none;
+			}
+		}
+.explore .explore__icon {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		background-color: var(--col-pale-teal);
+	}
+/* The icon file is a mask over brand teal, so any SVG/PNG takes the colour. */
+.explore .explore__glyph {
+		width: 1.5rem;
+		height: 1.5rem;
+		background-color: var(--col-teal-deep);
+		mask: var(--icon-url) center / contain no-repeat;
+		-webkit-mask: var(--icon-url) center / contain no-repeat;
+	}
+.explore .explore__text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15em;
+		min-width: 0;
+	}
+.explore .explore__label {
+		min-width: 0;
+	}
+/* Optional line under the label: regular weight, body colour. */
+.explore .explore__intro {
+		font-size: var(--fs-meta);
+		font-weight: var(--fw-400, 400);
+		line-height: 1.4;
+		color: var(--col-body);
+	}
+
+/* --- src/blocks/faq-jump-links.css --- */
+.faq-jump {
+	padding-block: var(--space-4);
+}
+.faq-jump .faq-jump__nav {
+		padding-bottom: var(--space-3);
+		border-bottom: 1px solid var(--col-line);
+	}
+.faq-jump .faq-jump__label {
+		margin-bottom: var(--space-2);
+	}
+/* A row of underlined links on desktop, a stacked list on small screens. */
+.faq-jump .faq-jump__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+@media (min-width: 768px) {
+.faq-jump .faq-jump__list {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: var(--space-2) var(--space-4);
+	}
+		}
+:is(.faq-jump .faq-jump__list) a {
+			font-weight: var(--fw-500);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+:is(:is(.faq-jump .faq-jump__list) a):is(:hover,:focus-visible) {
+				text-decoration-thickness: 2px;
+			}
+
+/* --- src/blocks/faq.css --- */
+.faq {
+	padding-block: var(--space-4);
+
+	/* Topics are separated by a hairline, as in the design. The line sits on the
+	   content row, inside the container, so it lines up with the text rather than
+	   running edge to edge. The section's own top padding moves inside the row so
+	   the space above and below the line stays equal. */
+}
+.faq + .faq {
+		padding-top: 0;
+	}
+:is(.faq + .faq) .row {
+			padding-top: var(--space-4);
+			border-top: 1px solid var(--col-line);
+		}
+.faq {
+
+	/* The sticky header covers the top of the viewport, so jump links land below it. */
+	scroll-margin-top: calc(var(--nav-height) + var(--space-3));
+}
+.faq .faq__title {
+		margin: 0;
+		padding-inline-end: 3rem;
+		text-wrap: balance;
+	}
+.faq .faq__list {
+		display: grid;
+		gap: var(--space-2);
+	}
+/* Native <details>: closed to start, keyboard and screen-reader friendly, no JS. */
+.faq .faq__item {
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		color: var(--col-ink);
+	}
+:is(.faq .faq__item) summary {
+			display: flex;
+			align-items: center;
+			gap: var(--space-3);
+			padding: var(--space-3);
+			font-weight: var(--fw-700);
+			color: var(--col-navy);
+			cursor: pointer;
+			list-style: none;
+		}
+:is(:is(.faq .faq__item) summary)::-webkit-details-marker {
+				display: none;
+			}
+:is(:is(.faq .faq__item) summary):hover .faq__question {
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+			}
+[open]:is(.faq .faq__item) summary {
+			border-bottom: 1px solid var(--col-line);
+		}
+.faq .faq__question {
+		flex: 1;
+		min-width: 0;
+	}
+.faq .faq__chevron {
+		flex: none;
+		transition: transform var(--transition);
+	}
+@media (prefers-reduced-motion: reduce) {
+.faq .faq__chevron {
+			transition: none;
+	}
+		}
+.faq .faq__item[open] .faq__chevron {
+		transform: rotate(180deg);
+	}
+.faq .faq__answer {
+		padding: var(--space-3);
+	}
+:is(.faq .faq__answer)  > :last-child {
+			margin-bottom: 0;
 		}
 
 /* --- src/blocks/hero.css --- */
@@ -2120,6 +2734,23 @@ article h2[id] {
 		pointer-events: none;
 		mix-blend-mode: screen;
 	}
+/* "Back to ISTP 2027" at the top of the hero, in the delegate portal. */
+.page-hero .page-hero__back {
+		position: relative;
+		z-index: 1;
+		padding-top: var(--space-3);
+	}
+:is(.page-hero .page-hero__back) a {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4em;
+			min-height: 2rem; /* WCAG 2.2 target size: at least 24px tall */
+			font-size: var(--fs-meta);
+			font-weight: var(--fw-500);
+			color: inherit;
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
 .page-hero .page-hero__inner {
 		position: relative;
 		z-index: 1;
@@ -2128,6 +2759,55 @@ article h2[id] {
 		gap: var(--space-4);
 		padding-block: var(--space-5);
 	}
+/* Breadcrumbs above the title: small, muted, slash-separated. */
+.page-hero .page-hero__crumbs {
+		margin-bottom: var(--space-3);
+		font-size: var(--fs-meta);
+		line-height: 1.4;
+	}
+:is(.page-hero .page-hero__crumbs) ol {
+			display: flex;
+			flex-wrap: wrap;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+:is(.page-hero .page-hero__crumbs) li {
+			color: rgb(255 255 255 / 0.7);
+
+			/* The slash is decoration; the empty alt text keeps it out of screen readers. */
+		}
+:is(:is(.page-hero .page-hero__crumbs) li) + li::before {
+				content: "/" / "";
+				margin-inline: 0.6em;
+				opacity: 0.7;
+			}
+:is(.page-hero .page-hero__crumbs) a {
+			color: inherit;
+			text-decoration: none;
+		}
+:is(:is(.page-hero .page-hero__crumbs) a):is(:hover,:focus-visible) {
+				color: var(--col-white);
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+			}
+/* Optional icon above the title: a pale tile with the uploaded file as a deep-teal mask. */
+.page-hero .page-hero__icon {
+		display: block;
+		width: 3rem;
+		height: 3rem;
+		margin-bottom: var(--space-3);
+		background-color: var(--col-pale-teal);
+		position: relative;
+	}
+:is(.page-hero .page-hero__icon)::after {
+			content: "";
+			position: absolute;
+			inset: 0.75rem;
+			background-color: var(--col-teal-deep);
+			mask: var(--icon-url) center / contain no-repeat;
+			-webkit-mask: var(--icon-url) center / contain no-repeat;
+		}
 .page-hero .page-hero__title {
 		max-width: 24ch;
 		margin: 0;
@@ -2205,9 +2885,10 @@ article h2[id] {
 .icon-cards {
 	padding-block: var(--space-5);
 
-	/* Pale teal unless a background colour is chosen in the editor. */
+	/* Pale teal unless a background colour is chosen in the editor, or the
+	   outlined "icon above" layout, which sits on the plain page. */
 }
-.icon-cards:not(.has-background) {
+.icon-cards:not(.has-background,.icon-cards--above) {
 		background-color: var(--col-pale-teal);
 	}
 .icon-cards .icon-cards__title {
@@ -2240,9 +2921,156 @@ article h2[id] {
 	}
 .icon-cards .icon-cards__card-title {
 		margin: 0 0 var(--space-2);
+		font-size: var(--fs-card-title);
 	}
 .icon-cards .icon-cards__body > :last-child {
 		margin-bottom: 0;
+	}
+/* Optional per-card link (an email address, a phone number, or a page). */
+.icon-cards .icon-cards__link {
+		margin: var(--space-3) 0 0;
+	}
+:is(.icon-cards .icon-cards__link) a:not(.link-arrow) {
+			font-weight: var(--fw-500);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+/* "Icon above": the icon sits in a small square over the text, the card has a
+	   fine outline, and any link is pinned to the bottom so links line up in a row. */
+.icon-cards.icon-cards--above .icon-cards__card {
+			flex-direction: column;
+			align-items: stretch;
+			border: 1px solid var(--col-line);
+		}
+.icon-cards.icon-cards--above .icon-cards__icon-box {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 2.5rem;
+			height: 2.5rem;
+			background-color: var(--col-pale-teal);
+		}
+.icon-cards.icon-cards--above .icon-cards__icon {
+			width: 1.25rem;
+			height: 1.25rem;
+			background-color: var(--col-teal-deep);
+			mask: var(--icon-url) center / contain no-repeat;
+			-webkit-mask: var(--icon-url) center / contain no-repeat;
+		}
+.icon-cards.icon-cards--above .icon-cards__body {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+		}
+.icon-cards.icon-cards--above .icon-cards__link {
+			margin-top: auto;
+			padding-top: var(--space-3);
+		}
+
+/* --- src/blocks/image-cards.css --- */
+/* No vertical padding by default — switched on per block in the editor. */
+.image-cards.image-cards--pt {
+		padding-top: var(--space-5);
+	}
+.image-cards.image-cards--pb {
+		padding-bottom: var(--space-5);
+	}
+/* Transparent unless a background colour is chosen in the editor. */
+.image-cards .image-cards__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+/* One column on small screens; two (or three) from lg. */
+.image-cards .image-cards__list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+@media (min-width: 992px) {
+.image-cards .image-cards__list {
+			gap: var(--space-4);
+	}
+		}
+@media (min-width: 768px) {
+.image-cards.image-cards--2 .image-cards__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+		}
+@media (min-width: 768px) {
+.image-cards.image-cards--3 .image-cards__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+		}
+@media (min-width: 992px) {
+.image-cards.image-cards--3 .image-cards__list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+		}
+/* Always white, with a fine outline, whatever the section background. */
+.image-cards .image-cards__card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		--col-body: var(--col-ink);
+		color: var(--col-ink);
+	}
+.image-cards .image-cards__media {
+		aspect-ratio: 21 / 10;
+		overflow: hidden;
+		background-color: var(--col-grey-300);
+	}
+:is(.image-cards .image-cards__media) img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+.image-cards.image-cards--2 .image-cards__media {
+		aspect-ratio: 3 / 1;
+	}
+@media (max-width: 767px) {
+.image-cards.image-cards--2 .image-cards__media {
+			aspect-ratio: 21 / 10;
+	}
+		}
+.image-cards .image-cards__body {
+		display: grid;
+		gap: var(--space-1);
+		align-content: start;
+		padding: var(--space-3);
+	}
+.image-cards .image-cards__meta {
+		margin: 0;
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+.image-cards .image-cards__dot {
+		display: inline-block;
+		width: 0.3em;
+		height: 0.3em;
+		margin-inline: 0.6em;
+		border-radius: 50%;
+		background-color: currentColor;
+		vertical-align: middle;
+	}
+.image-cards .image-cards__card-title {
+		margin: 0;
+		font-size: var(--fs-base);
+		font-weight: var(--fw-700);
+		line-height: 1.3;
+	}
+.image-cards .image-cards__subtitle {
+		margin: 0;
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+.image-cards .image-cards__intro {
+		margin: var(--space-1) 0 0;
 	}
 
 /* --- src/blocks/key-facts.css --- */
@@ -2295,7 +3123,7 @@ article h2[id] {
 	}
 .key-facts .key-facts__value {
 		grid-area: value;
-		font-size: var(--fs-h3);
+		font-size: var(--fs-card-title);
 		font-weight: var(--fw-700);
 		line-height: 1.2;
 		color: var(--col-navy);
@@ -2334,9 +3162,14 @@ article h2[id] {
 .cta {
 	padding-block: var(--space-5);
 	text-align: center;
+
+	/* One measure for every CTA title (the Landing CTA block and the footer CTA
+	   share this rule), so a short title wraps like a long one instead of
+	   stretching across the whole container. */
 }
 .cta .cta__title {
-		margin: 0 0 var(--space-4);
+		max-width: 20em;
+		margin: 0 auto var(--space-4);
 		text-wrap: balance;
 	}
 .cta .cta__title:last-child {
@@ -2463,6 +3296,1040 @@ article h2[id] {
 			margin-left: 0.6em;
 		}
 
+/* --- src/blocks/latest-news.css --- */
+.latest-news {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+}
+.latest-news .latest-news__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+.latest-news .latest-news__list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+@media (min-width: 992px) {
+.latest-news .latest-news__list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+	}
+		}
+.latest-news .latest-news__link {
+		margin-top: var(--space-4);
+		text-align: center;
+	}
+:is(.latest-news .latest-news__link) .block-link {
+			margin: 0;
+		}
+
+/* --- src/blocks/logo-strip.css --- */
+.logo-strip {
+	padding-block: var(--space-5);
+
+	/* The logos are white SVGs, so navy unless another (dark) colour is chosen. */
+}
+.logo-strip:not(.has-background) {
+		background-color: var(--col-navy);
+	}
+.logo-strip .logo-strip__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-3) var(--space-5);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		/* Same sizing as the footer: the SVGs have a viewBox but no intrinsic
+		   size, so the height is definite and max-width caps the wide ones. */
+	}
+:is(.logo-strip .logo-strip__list) img {
+			width: auto;
+			height: 3rem;
+			max-width: 11rem;
+			object-fit: contain;
+		}
+
+/* --- src/blocks/news-card.css --- */
+/* Shared news card (cb_istp2027_news_card() in inc/news.php): Latest News, Featured and the listing. */
+/* White card, fine outline, whatever the section background. The title's
+   link is stretched over the whole card, so the card is one click target. */
+.news-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--col-line);
+	background-color: var(--col-white);
+	--col-heading: var(--col-navy);
+	color: var(--col-ink);
+}
+
+.news-card__media {
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	background-color: var(--col-grey-300);
+}
+
+.news-card__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+.news-card__body {
+	flex: 1;
+	padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.news-card__meta {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0 0 var(--space-2);
+	font-size: var(--fs-meta);
+	line-height: 1.3;
+	color: var(--col-slate);
+}
+
+.news-card__dot {
+	flex: none;
+	width: 0.3em;
+	height: 0.3em;
+	border-radius: 50%;
+	background-color: currentColor;
+}
+
+.news-card__title {
+	margin: 0;
+	font-size: var(--fs-card-title);
+	line-height: 1.25;
+	text-wrap: balance;
+}
+
+.news-card__title a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+:is(.news-card__title a)::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+
+:is(.news-card__title a):is(:hover,:focus-visible) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+
+.news-card__excerpt {
+	margin: var(--space-2) 0 0;
+	font-size: var(--fs-meta);
+	color: var(--col-body);
+}
+
+/* --- src/blocks/news-featured.css --- */
+.news-featured {
+	padding-block: var(--space-5) 0;
+}
+.news-featured .news-featured__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+/* One wide outlined card, image beside the text from lg. The title link is stretched over the card. */
+.news-featured .news-featured__card {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr;
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		color: var(--col-ink);
+	}
+@media (min-width: 992px) {
+.news-featured .news-featured__card {
+			grid-template-columns: 7fr 5fr;
+	}
+		}
+.news-featured .news-featured__media {
+		aspect-ratio: 3 / 2;
+		overflow: hidden;
+		background-color: var(--col-grey-300);
+	}
+@media (min-width: 992px) {
+.news-featured .news-featured__media {
+			aspect-ratio: auto;
+			min-height: 20rem;
+	}
+		}
+:is(.news-featured .news-featured__media) img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+.news-featured .news-featured__body {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: var(--space-4);
+	}
+@media (min-width: 992px) {
+.news-featured .news-featured__body {
+			padding: var(--space-5);
+	}
+		}
+.news-featured .news-featured__meta {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		margin: 0 0 var(--space-2);
+		font-size: var(--fs-meta);
+		line-height: 1.3;
+		color: var(--col-slate);
+	}
+.news-featured .news-featured__dot {
+		flex: none;
+		width: 0.3em;
+		height: 0.3em;
+		border-radius: 50%;
+		background-color: currentColor;
+	}
+.news-featured .news-featured__headline {
+		margin: 0 0 var(--space-2);
+		font-size: var(--fs-h3);
+		line-height: 1.2;
+		text-wrap: balance;
+	}
+:is(.news-featured .news-featured__headline) a {
+			color: inherit;
+			text-decoration: none;
+		}
+:is(:is(.news-featured .news-featured__headline) a)::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+			}
+.news-featured .news-featured__excerpt {
+		margin: 0 0 var(--space-3);
+		color: var(--col-body);
+	}
+.news-featured .news-featured__more {
+		margin-top: auto;
+		align-self: flex-start;
+	}
+.news-featured .news-featured__card:is(:hover,:focus-within) .news-featured__more svg {
+		transform: translateX(0.3em);
+	}
+
+/* --- src/blocks/news-listing.css --- */
+.news-listing {
+	padding-block: var(--space-5);
+}
+.news-listing .news-listing__title {
+		margin: 0 0 var(--space-3);
+		text-wrap: balance;
+	}
+.news-listing .news-listing__filters {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		margin: 0 0 var(--space-4);
+	}
+.news-listing .news-listing__filters-label {
+		margin: 0;
+		font-size: var(--fs-meta);
+		font-weight: var(--fw-500);
+		color: var(--col-slate);
+	}
+.news-listing .news-listing__pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+/* Filter pills: outlined, filled navy when current. */
+.news-listing .news-listing__pill {
+		display: inline-block;
+		padding: 0.4em 1em;
+		border: 1px solid var(--col-navy);
+		border-radius: 999px;
+		font-size: var(--fs-meta);
+		line-height: 1.3;
+		color: var(--col-navy);
+		text-decoration: none;
+		transition: background-color var(--transition), color var(--transition);
+	}
+:is(.news-listing .news-listing__pill):is(:hover,:focus-visible) {
+			background-color: var(--col-pale-teal);
+		}
+[aria-current="true"]:is(.news-listing .news-listing__pill) {
+			background-color: var(--col-navy);
+			color: var(--col-white);
+		}
+.news-listing .news-listing__list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		transition: opacity var(--transition);
+	}
+@media (min-width: 768px) {
+.news-listing .news-listing__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+		}
+@media (min-width: 992px) {
+.news-listing .news-listing__list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+	}
+		}
+.news-listing.is-loading .news-listing__list {
+		opacity: 0.5;
+	}
+.news-listing .news-listing__none {
+		margin: 0;
+		padding: var(--space-4) 0;
+		grid-column: 1 / -1;
+	}
+.news-listing .news-listing__pagination {
+		margin-top: var(--space-4);
+	}
+:is(.news-listing .news-listing__pagination) ul {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: var(--space-2);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+.news-listing .news-listing__page {
+		display: grid;
+		place-items: center;
+		min-width: 2.5rem;
+		height: 2.5rem;
+		padding-inline: 0.5rem;
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		color: var(--col-navy);
+		text-decoration: none;
+	}
+:is(.news-listing .news-listing__page):is(:hover,:focus-visible) {
+			border-color: var(--col-navy);
+		}
+[aria-current="page"]:is(.news-listing .news-listing__page) {
+			border-color: var(--col-navy);
+			background-color: var(--col-navy);
+			color: var(--col-white);
+		}
+.news-listing .news-listing__gap {
+		display: grid;
+		place-items: center;
+		min-width: 1.5rem;
+	}
+/* Empty state: the Banner block's look. */
+.news-listing .news-listing__empty {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-3) var(--space-4);
+		background: var(--col-pale-teal);
+	}
+:is(.news-listing .news-listing__empty)  > :last-child {
+			margin-bottom: 0;
+		}
+.news-listing .news-listing__empty-title {
+		margin: 0 0 var(--space-2);
+		font-size: var(--fs-card-title);
+	}
+
+/* --- src/blocks/people.css --- */
+.people {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+}
+.people .people__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+/* People by Role: a heading and grid per role, with space between roles. */
+.people .people__group + .people__group {
+		margin-top: var(--space-5);
+	}
+/* Optional "view all" button, centred under the grid. */
+.people .people__link {
+		margin-top: var(--space-4);
+		text-align: center;
+	}
+:is(.people .people__link) .block-link {
+			margin: 0;
+		}
+/* Two across on small screens (as the mobile design), four from lg. */
+.people .people__list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4) var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+@media (min-width: 992px) {
+.people .people__list {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: var(--space-4);
+	}
+		}
+
+/* ---- Person card + modal (markup: cb_istp2027_person_card()) ---------------
+   Not scoped under .people: a by-role block will reuse these. */
+
+.person-card {
+	display: grid;
+	align-content: start;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+}
+
+/* The clickable variant (opens the biography modal). */
+button.person-card {
+	cursor: pointer;
+}
+button.person-card:is(:hover,:focus-visible) .person__name {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+.person__photo {
+	position: relative;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background-color: var(--col-grey-300);
+}
+
+.person__photo  > img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+/* Country flag chip, top right of the photo. */
+.person__flag {
+	position: absolute;
+	top: var(--space-2);
+	right: var(--space-2);
+	display: grid;
+	padding: 0.25rem;
+	border-radius: var(--radius-sm);
+	background-color: var(--col-white);
+}
+.person__flag img {
+		display: block;
+		width: 1.5rem;
+		height: auto;
+	}
+
+.person__name {
+	margin-top: var(--space-2);
+	font-weight: var(--fw-700);
+	line-height: 1.3;
+}
+
+.person__job {
+	line-height: 1.3;
+}
+
+.person__org {
+	font-size: var(--fs-meta);
+	line-height: 1.3;
+	color: var(--col-slate);
+}
+
+.person-modal {
+	width: min(56rem, calc(100% - 2rem));
+	max-height: calc(100dvh - 2rem);
+	padding: 0;
+	border: 0;
+	background-color: var(--col-white);
+	color: var(--col-ink);
+	--col-heading: var(--col-navy);
+	--col-body: var(--col-ink);
+}
+
+.person-modal::backdrop {
+		background-color: rgb(10 22 58 / 0.7);
+	}
+
+.person-modal .person-modal__close {
+		position: absolute;
+		top: var(--space-3);
+		right: var(--space-3);
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
+		border: 1px solid var(--col-navy);
+		background-color: var(--col-white);
+		color: var(--col-navy);
+		cursor: pointer;
+	}
+
+.person-modal .person-modal__inner {
+		display: grid;
+		gap: var(--space-4);
+		padding: var(--space-4);
+	}
+
+@media (min-width: 768px) {
+
+.person-modal .person-modal__inner {
+			grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+			padding: var(--space-5) var(--space-5) var(--space-5) var(--space-4);
+	}
+		}
+
+.person-modal .person-modal__text {
+		/* Clears the close button. */
+		padding-right: 3rem;
+	}
+
+.person-modal .person-modal__name {
+		margin: 0;
+		font-size: 1.75rem;
+		line-height: 1.2;
+	}
+
+.person-modal .person-modal__job {
+		margin: var(--space-2) 0 0;
+	}
+
+.person-modal .person-modal__org {
+		margin: 0;
+		color: var(--col-slate);
+	}
+
+.person-modal .person-modal__bio {
+		margin-top: var(--space-3);
+	}
+
+:is(.person-modal .person-modal__bio)  > :last-child {
+			margin-bottom: 0;
+		}
+
+/* No background scrolling behind an open modal. */
+body:has(dialog[open]) {
+	overflow: hidden;
+}
+
+/* --- src/blocks/previous-summits.css --- */
+.summits {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+
+	/* One column on small screens, two from md, three from lg. Cards are
+	   top-aligned at their own natural heights (ragged, as in the design), so
+	   opening one card's documents grows only that card. */
+}
+.summits .summits__list {
+		display: grid;
+		align-items: start;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+@media (min-width: 768px) {
+.summits .summits__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+		}
+@media (min-width: 992px) {
+.summits .summits__list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+	}
+		}
+/* White card, fine outline. */
+.summits .summit {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		--col-body: var(--col-ink);
+		color: var(--col-ink);
+	}
+/* Every image frame is the same 16:9 size and the image covers it, centred, so
+	   squarer images (e.g. the 400x400 logo tiles) are trimmed top and bottom.
+	   Keep the subject in the middle band of an image. */
+.summits .summit__media {
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background-color: var(--col-grey-100);
+	}
+:is(.summits .summit__media) img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center;
+		}
+.summits .summit__body {
+		flex: 1;
+		padding: var(--space-4);
+	}
+.summits .summit__title {
+		margin: 0;
+		font-size: var(--fs-card-title);
+		line-height: 1.25;
+	}
+.summits .summit__where {
+		margin: var(--space-1) 0 0;
+		font-size: var(--fs-base);
+		color: var(--col-slate);
+	}
+/* "Title • Country" and "City • Dates": a small dot between the parts. */
+.summits .summit__dot {
+		display: inline-block;
+		width: 0.3em;
+		height: 0.3em;
+		margin-inline: 0.6em;
+		border-radius: 50%;
+		background-color: currentColor;
+		vertical-align: middle;
+	}
+.summits .summit__themes {
+		margin-top: var(--space-3);
+	}
+:is(.summits .summit__themes) ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-1);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+:is(.summits .summit__themes) li {
+			padding: 0.2rem 0.6rem;
+			background-color: var(--col-pale-teal);
+			color: var(--col-navy);
+			font-size: var(--fs-meta);
+			font-weight: var(--fw-500);
+			line-height: 1.3;
+		}
+.summits .summit__label {
+		margin: 0 0 var(--space-1);
+		font-size: var(--fs-meta);
+		font-weight: var(--fw-600);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--col-slate);
+	}
+.summits .summit__summary {
+		margin-top: var(--space-3);
+	}
+:is(.summits .summit__summary)  > :last-child {
+			margin-bottom: 0;
+		}
+.summits .summit__link {
+		margin: var(--space-3) 0 0;
+	}
+/* Collapsible documents: native <details>, so keyboard, screen readers and
+	   no-JS all work. */
+.summits .summit__docs {
+		border-top: 1px solid var(--col-line);
+	}
+:is(.summits .summit__docs) summary {
+			display: flex;
+			align-items: center;
+			gap: var(--space-2);
+			padding: var(--space-3) var(--space-4);
+			font-weight: var(--fw-700);
+			color: var(--col-navy);
+			cursor: pointer;
+			list-style: none;
+		}
+:is(:is(.summits .summit__docs) summary)::-webkit-details-marker {
+				display: none;
+			}
+:is(:is(.summits .summit__docs) summary):hover .summit__docs-label {
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+			}
+[open]:is(.summits .summit__docs) summary {
+			border-bottom: 1px solid var(--col-line);
+		}
+.summits .summit__docs-count {
+		display: grid;
+		place-items: center;
+		min-width: 1.5rem;
+		height: 1.5rem;
+		padding-inline: 0.35rem;
+		background-color: var(--col-pale-teal);
+		font-size: var(--fs-meta);
+		font-weight: var(--fw-600);
+		line-height: 1;
+	}
+.summits .summit__chevron {
+		margin-left: auto;
+		flex: none;
+		transition: transform var(--transition);
+	}
+@media (prefers-reduced-motion: reduce) {
+.summits .summit__chevron {
+			transition: none;
+	}
+		}
+.summits .summit__docs[open] .summit__chevron {
+		transform: rotate(180deg);
+	}
+.summits .summit__doc-list {
+		margin: 0;
+		padding: var(--space-2) var(--space-4) var(--space-3);
+		list-style: none;
+	}
+:is(.summits .summit__doc-list) li + li {
+			border-top: 1px solid var(--col-line);
+		}
+.summits .summit__doc {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-2) 0;
+		color: var(--col-navy);
+		text-decoration: none;
+	}
+:is(.summits .summit__doc):is(:hover,:focus-visible) .summit__doc-title {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+:is(.summits .summit__doc) svg {
+			flex: none;
+			color: var(--col-teal-deep);
+		}
+.summits .summit__doc-title {
+		flex: 1;
+		min-width: 0;
+		font-weight: var(--fw-500);
+	}
+.summits .summit__doc-meta {
+		flex: none;
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+
+/* --- src/blocks/programme.css --- */
+.programme {
+	padding-block: var(--space-5);
+
+	/* Tabs: only shown (hidden attribute removed) once programme.js has run. */
+}
+.programme .programme__tabs {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		margin-bottom: var(--space-4);
+		border-bottom: 1px solid var(--col-grey-300);
+	}
+[hidden]:is(.programme .programme__tabs) {
+			display: none;
+		}
+.programme .programme__tab {
+		padding: var(--space-3) var(--space-2);
+		border: 0;
+		border-bottom: 3px solid transparent;
+		margin-bottom: -1px;
+		background: none;
+		color: var(--col-slate);
+		font: inherit;
+		font-weight: var(--fw-500);
+		cursor: pointer;
+	}
+:is(.programme .programme__tab):is(:hover,:focus-visible) {
+			color: var(--col-navy);
+		}
+[aria-selected="true"]:is(.programme .programme__tab) {
+			border-bottom-color: var(--col-navy);
+			color: var(--col-navy);
+			font-weight: var(--fw-700);
+		}
+/* Small screens: the short label (Mon) replaces the full one. The full name stays for screen readers. */
+.programme .programme__tab-short {
+		display: none;
+	}
+@media (max-width: 767px) {
+		.programme .programme__tab-long {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		.programme .programme__tab-short {
+			display: inline;
+		}
+	}
+/* No JS: every day shows, under its own heading. With JS the tabs name the day. */
+.programme .programme__day-title {
+		margin: var(--space-4) 0 var(--space-2);
+	}
+.programme.is-enhanced .programme__day-title {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+.programme.is-enhanced .programme__panel[hidden] {
+			display: none;
+		}
+.programme .programme__events {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+.programme .programme__event {
+		border-bottom: 1px solid var(--col-grey-300);
+	}
+.programme .programme__head {
+		display: grid;
+		grid-template-columns: 9rem minmax(0, 1fr) auto;
+		gap: var(--space-3);
+		align-items: start;
+		padding-block: var(--space-3);
+		list-style: none;
+	}
+@media (max-width: 767px) {
+.programme .programme__head {
+			grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+			:is(.programme .programme__head) .programme__when {
+				grid-column: 1 / -1;
+			}
+		}
+/* An event with nothing to open has no chevron column. */
+div:is(.programme .programme__head):not(summary) {
+			grid-template-columns: 9rem minmax(0, 1fr);
+		}
+@media (max-width: 767px) {
+div:is(.programme .programme__head):not(summary) {
+				grid-template-columns: minmax(0, 1fr);
+		}
+			}
+.programme summary.programme__head {
+		cursor: pointer;
+	}
+:is(.programme summary.programme__head)::-webkit-details-marker {
+			display: none;
+		}
+:is(.programme summary.programme__head):is(:hover,:focus-visible) .programme__title {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+.programme .programme__when {
+		font-variant-numeric: tabular-nums;
+		color: var(--col-slate);
+	}
+.programme .programme__what {
+		display: grid;
+		gap: 0.25rem;
+	}
+.programme .programme__title {
+		font-weight: var(--fw-700);
+	}
+.programme .programme__summary {
+		color: var(--col-slate);
+	}
+.programme .programme__chevron {
+		margin-top: 0.2rem;
+		transition: rotate 0.2s;
+	}
+.programme details[open] > summary .programme__chevron {
+		rotate: 180deg;
+	}
+/* Details sit under the title column, lined up with it. */
+.programme .programme__body {
+		padding: 0 0 var(--space-4) calc(9rem + var(--space-3));
+	}
+@media (max-width: 767px) {
+.programme .programme__body {
+			padding-left: 0;
+	}
+		}
+:is(.programme .programme__body)  > p {
+			margin: 0 0 var(--space-2);
+		}
+.programme .programme__people {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin: var(--space-3) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+.programme .programme__person {
+		width: 7rem;
+	}
+/* Full width on small screens, a centred hug-width button from md up. */
+.programme .programme__download {
+		margin: var(--space-4) 0 0;
+		text-align: center;
+	}
+/* Outlined, for a light background (.btn-outline is white, for dark ones). */
+.programme .programme__download-btn {
+		width: 100%;
+		min-height: 3rem;
+		padding: 0 var(--space-4);
+		border: 1px solid var(--col-navy);
+		border-radius: 0;
+		background-color: transparent;
+		color: var(--col-navy);
+		font-weight: var(--fw-700);
+	}
+@media (min-width: 768px) {
+.programme .programme__download-btn {
+			width: auto;
+	}
+		}
+:is(.programme .programme__download-btn):is(:hover,:focus-visible) {
+			background-color: var(--col-navy);
+			color: var(--col-white);
+		}
+.programme .programme__download-icon {
+		flex: none;
+		width: 0.875rem;
+		height: 1.0625rem;
+	}
+
+/* Compact person card (programme): small photo and type. */
+.person-card--small .person__flag {
+		top: 0.25rem;
+		right: 0.25rem;
+		padding: 0.125rem;
+	}
+:is(.person-card--small .person__flag) img {
+			width: 1rem;
+		}
+.person-card--small .person__name {
+		margin-top: var(--space-1, 0.25rem);
+		font-size: var(--fs-meta);
+	}
+.person-card--small .person__job {
+		display: none;
+	}
+.person-card--small .person__org {
+		font-size: 0.75rem;
+	}
+
+/* --- src/blocks/text-card.css --- */
+.text-card {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+
+	/* Stacked on small screens. From lg, the text takes the left half of the 12
+	   columns and the card the last four. */
+}
+.text-card .text-card__row {
+		display: grid;
+		gap: var(--space-4);
+	}
+@media (min-width: 992px) {
+.text-card .text-card__row {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--grid-gutter);
+	}
+		}
+@media (min-width: 992px) {
+.text-card .text-card__main {
+			grid-column: 1 / span 6;
+	}
+		}
+.text-card .text-card__title {
+		margin: 0 0 var(--space-3);
+		text-wrap: balance;
+	}
+.text-card .text-card__text {
+		color: var(--col-body);
+	}
+:is(.text-card .text-card__text)  > :last-child {
+			margin-bottom: 0;
+		}
+/* Always a white card with a fine outline, whatever the section background. */
+.text-card .text-card__card {
+		align-self: start;
+		max-width: 28rem;
+		padding: var(--space-4);
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		color: var(--col-ink);
+	}
+@media (min-width: 992px) {
+.text-card .text-card__card {
+			grid-column: 9 / span 4;
+			max-width: none;
+	}
+		}
+.text-card .text-card__icon-box {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		margin-bottom: var(--space-3);
+		background-color: var(--col-pale-teal);
+	}
+/* The icon file is a mask over brand teal, so any SVG/PNG takes the colour. */
+.text-card .text-card__icon {
+		width: 1.25rem;
+		height: 1.25rem;
+		background-color: var(--col-teal-deep);
+		mask: var(--icon-url) center / contain no-repeat;
+		-webkit-mask: var(--icon-url) center / contain no-repeat;
+	}
+.text-card .text-card__card-title {
+		margin: 0 0 var(--space-2);
+		font-size: var(--fs-card-title);
+	}
+.text-card .text-card__card-text > :last-child {
+		margin-bottom: 0;
+	}
+.text-card .text-card__link {
+		margin: var(--space-3) 0 0;
+	}
+:is(.text-card .text-card__link) a:not(.link-arrow) {
+			font-weight: var(--fw-500);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+
 /* --- src/blocks/text-media.css --- */
 .text-media {
 	padding-block: var(--space-5);
@@ -2519,19 +4386,176 @@ article h2[id] {
 .text-media .text-media__media--1-1 { aspect-ratio: 1 / 1; }
 .text-media .text-media__media--4-5 { aspect-ratio: 4 / 5; }
 
-/* --- src/blocks/title-text.css --- */
-.title-text {
+/* --- src/blocks/text-reveal.css --- */
+.text-reveal {
 	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
 }
-.title-text .title-text__title {
+/* Same extra space between the columns as Title & Text. */
+@media (min-width: 992px) {
+.text-reveal .text-reveal__heading {
+			padding-inline-end: 3rem;
+	}
+		}
+.text-reveal .text-reveal__title {
 		margin: 0;
 		text-wrap: balance;
 	}
+/* "Main Theme": a small outlined tag above the title. */
+.text-reveal .text-reveal__heading--tag .text-reveal__badge {
+		display: inline-block;
+		margin-bottom: var(--space-2);
+		padding: 0.2rem 0.75rem;
+		border: 1px solid var(--col-slate);
+		font-size: var(--fs-meta);
+		line-height: 1.4;
+		color: var(--col-ink);
+	}
+/* "1", "2", "3": a square chip beside the title. */
+.text-reveal .text-reveal__heading--chip {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+	}
+:is(.text-reveal .text-reveal__heading--chip) .text-reveal__badge {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 2.5rem;
+			height: 2.5rem;
+			background-color: var(--col-pale-teal);
+			font-weight: var(--fw-700);
+			color: var(--col-navy);
+		}
+.text-reveal .text-reveal__body {
+		color: var(--col-body);
+	}
+.text-reveal .text-reveal__content > :last-child {
+		margin-bottom: 0;
+	}
+/* Hidden content: a bold lead-in at body size, then an icon list divided by hairlines. */
+.text-reveal .text-reveal__panel {
+		margin-top: var(--space-4);
+	}
+.text-reveal .text-reveal__lead {
+		margin: 0 0 var(--space-2);
+		font-weight: var(--fw-700);
+		color: var(--col-navy);
+	}
+.text-reveal .text-reveal__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-bottom: 1px solid var(--col-line);
+	}
+:is(.text-reveal .text-reveal__list) li {
+			display: flex;
+			align-items: flex-start;
+			gap: var(--space-2);
+			padding: var(--space-3) 0;
+			border-top: 1px solid var(--col-line);
+		}
+/* The icon's top lines up with the top of the capital letters in the first
+		   line of text. DM Sans caps start 0.388em below the top of a 1.5 line-height
+		   line (measured: ascent .992, descent .31, cap height .703), so offset by
+		   0.39em; the em follows the fluid text size. Revisit if the font or the
+		   line-height changes. */
+:is(.text-reveal .text-reveal__list) svg {
+			flex: none;
+			margin-top: 0.39em;
+			color: var(--col-teal-deep);
+		}
+/* The toggle is JS-only: shown once the script has hidden the panel. */
+.text-reveal .text-reveal__toggle {
+		display: none;
+		align-items: center;
+		gap: 0.4em;
+		margin-top: var(--space-3);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: var(--fw-500);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+:is(.text-reveal .text-reveal__toggle) svg {
+			flex: none;
+			transition: transform var(--transition);
+		}
+:is(.text-reveal .text-reveal__toggle):is(:hover,:focus-visible) .text-reveal__toggle-more {
+			transform: translateX(0.3em);
+		}
+@media (prefers-reduced-motion: reduce) {
+			:is(.text-reveal .text-reveal__toggle) svg {
+				transition: none;
+			}
+
+			:is(.text-reveal .text-reveal__toggle):is(:hover,:focus-visible) .text-reveal__toggle-more {
+				transform: none;
+			}
+		}
+.text-reveal.is-enhanced .text-reveal__toggle {
+		display: inline-flex;
+	}
+/* Arrow when closed, chevron up when open. */
+.text-reveal .text-reveal__toggle-less,.text-reveal .text-reveal__toggle[aria-expanded="true"] .text-reveal__toggle-more {
+		display: none;
+	}
+.text-reveal .text-reveal__toggle[aria-expanded="true"] .text-reveal__toggle-less {
+		display: block;
+	}
+
+/* --- src/blocks/title-text.css --- */
+.title-text {
+	padding-block: var(--space-5);
+
+	/* "Line above": a thin rule across the container at the top of the block, with the padding moved below it. */
+}
+.title-text.title-text--line {
+		padding-top: 0;
+	}
+.title-text.title-text--line .title-text__line {
+			margin: 0 0 var(--space-5);
+			border: 0;
+			border-top: 1px solid var(--col-line);
+		}
+.title-text .title-text__title {
+		margin: 0;
+		text-wrap: balance;
+
+		/* Widens the space between the two columns without touching the grid gutter.
+		   Only from lg (992px, kept in sync with src/build/tokens.config.js), where
+		   the columns sit side by side. */
+	}
+@media (min-width: 992px) {
+.title-text .title-text__title {
+			padding-inline-end: 3rem;
+	}
+		}
 .title-text .title-text__body {
 		color: var(--col-body);
 	}
 :is(.title-text .title-text__body)  > :last-child {
 			margin-bottom: 0;
+		}
+
+/* --- src/blocks/vimeo.css --- */
+.vimeo-video {
+	margin: 0;
+}
+.vimeo-video .vimeo-video__frame {
+		aspect-ratio: 16 / 9;
+		background-color: var(--col-navy);
+	}
+:is(.vimeo-video .vimeo-video__frame) iframe {
+			display: block;
+			width: 100%;
+			height: 100%;
+			border: 0;
 		}
 /* generated — concatenation of src/blocks/*.css, see src/build/generate-utilities.js */
 /*

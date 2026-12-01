@@ -161,3 +161,56 @@ function cb_istp2027_absolute_editor_style_base_urls( $settings ) {
 	return $settings;
 }
 add_filter( 'block_editor_settings_all', 'cb_istp2027_absolute_editor_style_base_urls' );
+
+/**
+ * Page icon: an optional icon per page (page meta cb_istp2027_icon, an
+ * attachment ID), edited in the "Page icon" panel of the page editor
+ * (blocks/_editor-page-icon) and shown by the Explore block's automatic mode.
+ * Pages need custom-fields support for their meta to reach the block editor.
+ *
+ * @return void
+ */
+function cb_istp2027_register_page_icon_meta() {
+	add_post_type_support( 'page', 'custom-fields' );
+
+	register_post_meta(
+		'page',
+		'cb_istp2027_icon',
+		array(
+			'type'              => 'integer',
+			'single'            => true,
+			'default'           => 0,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'absint',
+			'auth_callback'     => static function () {
+				return current_user_can( 'edit_pages' );
+			},
+		)
+	);
+}
+add_action( 'init', 'cb_istp2027_register_page_icon_meta' );
+
+/**
+ * Enqueue the Page icon panel in the block editor.
+ *
+ * @return void
+ */
+function cb_istp2027_enqueue_page_icon_panel() {
+	$asset_file = CB_ISTP2027_DIR . '/blocks/_editor-page-icon/build/index.asset.php';
+
+	if ( ! file_exists( $asset_file ) ) {
+		return;
+	}
+
+	$asset = require $asset_file;
+
+	wp_enqueue_script(
+		'cb-istp2027-editor-page-icon',
+		get_template_directory_uri() . '/blocks/_editor-page-icon/build/index.js',
+		$asset['dependencies'],
+		$asset['version'],
+		true
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'cb_istp2027_enqueue_page_icon_panel' );
+

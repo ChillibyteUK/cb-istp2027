@@ -1,0 +1,102 @@
+.news-featured {
+	padding-block: var(--space-5) 0;
+
+	.news-featured__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+
+	/* One wide outlined card, image beside the text from lg. The title link is stretched over the card. */
+	.news-featured__card {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr;
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		color: var(--col-ink);
+
+		@media (min-width: 992px) {
+			grid-template-columns: 7fr 5fr;
+		}
+	}
+
+	.news-featured__media {
+		aspect-ratio: 3 / 2;
+		overflow: hidden;
+		background-color: var(--col-grey-300);
+
+		@media (min-width: 992px) {
+			aspect-ratio: auto;
+			min-height: 20rem;
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.news-featured__body {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: var(--space-4);
+
+		@media (min-width: 992px) {
+			padding: var(--space-5);
+		}
+	}
+
+	.news-featured__meta {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		margin: 0 0 var(--space-2);
+		font-size: var(--fs-meta);
+		line-height: 1.3;
+		color: var(--col-slate);
+	}
+
+	.news-featured__dot {
+		flex: none;
+		width: 0.3em;
+		height: 0.3em;
+		border-radius: 50%;
+		background-color: currentColor;
+	}
+
+	.news-featured__headline {
+		margin: 0 0 var(--space-2);
+		font-size: var(--fs-h3);
+		line-height: 1.2;
+		text-wrap: balance;
+
+		a {
+			color: inherit;
+			text-decoration: none;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+			}
+		}
+	}
+
+	.news-featured__excerpt {
+		margin: 0 0 var(--space-3);
+		color: var(--col-body);
+	}
+
+	.news-featured__more {
+		margin-top: auto;
+		align-self: flex-start;
+	}
+
+	.news-featured__card:is(:hover, :focus-within) .news-featured__more svg {
+		transform: translateX(0.3em);
+	}
+}

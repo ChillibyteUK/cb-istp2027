@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/image-cards",
+	"title": "Image Cards",
+	"category": "cb-istp2027",
+	"icon": "images-alt2",
+	"description": "Outlined cards in two or three columns: image, optional meta line, title, optional subtitle and a short intro.",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"headingLevel": {
+			"type": "string",
+			"default": "h2"
+		},
+		"columns": {
+			"type": "string",
+			"default": "3"
+		},
+		"paddingTop": {
+			"type": "boolean",
+			"default": false
+		},
+		"paddingBottom": {
+			"type": "boolean",
+			"default": false
+		},
+		"cards": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

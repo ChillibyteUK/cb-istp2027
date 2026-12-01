@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/news-featured",
+	"title": "News Featured",
+	"category": "cb-istp2027",
+	"icon": "star-filled",
+	"description": "The pinned (sticky) post as a large featured card. Renders nothing if no post is pinned.",
+	"attributes": {
+		"title": { "type": "string", "default": "Featured" },
+		"headingLevel": { "type": "string", "default": "h2" }
+	},
+	"supports": { "anchor": true, "className": true, "align": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

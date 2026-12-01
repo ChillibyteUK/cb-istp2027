@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/logo-strip",
+	"title": "Logo Strip",
+	"category": "cb-istp2027",
+	"icon": "images-alt2",
+	"description": "The partner logos from Site-Wide Settings → Footer, in the same order. White logos, so navy background by default.",
+	"attributes": {},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

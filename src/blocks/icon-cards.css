@@ -1,8 +1,9 @@
 .icon-cards {
 	padding-block: var(--space-5);
 
-	/* Pale teal unless a background colour is chosen in the editor. */
-	&:not(.has-background) {
+	/* Pale teal unless a background colour is chosen in the editor, or the
+	   outlined "icon above" layout, which sits on the plain page. */
+	&:not(.has-background, .icon-cards--above) {
 		background-color: var(--col-pale-teal);
 	}
 
@@ -40,9 +41,59 @@
 
 	.icon-cards__card-title {
 		margin: 0 0 var(--space-2);
+		font-size: var(--fs-card-title);
 	}
 
 	.icon-cards__body > :last-child {
 		margin-bottom: 0;
+	}
+
+	/* Optional per-card link (an email address, a phone number, or a page). */
+	.icon-cards__link {
+		margin: var(--space-3) 0 0;
+
+		a:not(.link-arrow) {
+			font-weight: var(--fw-500);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	/* "Icon above": the icon sits in a small square over the text, the card has a
+	   fine outline, and any link is pinned to the bottom so links line up in a row. */
+	&.icon-cards--above {
+		.icon-cards__card {
+			flex-direction: column;
+			align-items: stretch;
+			border: 1px solid var(--col-line);
+		}
+
+		.icon-cards__icon-box {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 2.5rem;
+			height: 2.5rem;
+			background-color: var(--col-pale-teal);
+		}
+
+		.icon-cards__icon {
+			width: 1.25rem;
+			height: 1.25rem;
+			background-color: var(--col-teal-deep);
+			mask: var(--icon-url) center / contain no-repeat;
+			-webkit-mask: var(--icon-url) center / contain no-repeat;
+		}
+
+		.icon-cards__body {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.icon-cards__link {
+			margin-top: auto;
+			padding-top: var(--space-3);
+		}
 	}
 }

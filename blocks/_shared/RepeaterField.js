@@ -3,6 +3,7 @@ import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { TextControl, TextareaControl, ToggleControl, Button, RadioControl } from '@wordpress/components';
 import SiteUrlInput from './SiteUrlInput';
 import useRowMotion from './useRowMotion';
+import PostTypeMultiPicker from './PostTypeMultiPicker';
 
 /**
  * Generic repeater UI for a block attribute holding an array of row objects.
@@ -27,7 +28,9 @@ import useRowMotion from './useRowMotion';
  * @param {string}   props.label    Field group label.
  * @param {Object[]} props.value    Current rows.
  * @param {Function} props.onChange ( rows ) => void
- * @param {Object[]} props.fields   [ { name, label, type: 'text'|'number'|'textarea'|'image'|'file'|'link'|'radio', help, mimeTypes, linkTarget, options } ]
+ * @param {Object[]} props.fields   [ { name, label, type: 'text'|'number'|'date'|'time'|'timerange'|'posts'|'textarea'|'image'|'file'|'link'|'radio'|'repeater', help, mimeTypes, linkTarget, options } ]
+ *                                  A `repeater` field nests another repeater: it takes its own `fields`, `emptyRow`
+ *                                  and optional `layout`, and edits the row's array of that name.
  *                                  The URL half of a `link` field is SiteUrlInput (type-ahead search of
  *                                  pages and posts, plain text when nothing matches).
  *                                  `linkTarget` (link fields only) adds an "open in new tab" toggle,
@@ -143,19 +146,23 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 						if ( 'link' === field.type ) {
 							return (
 								<div className="cb-istp2027-repeater-field__link" key={ field.name }>
-									<TextControl
-										label={ __( `${ field.label } Title`, 'cb-istp2027' ) }
-										hideLabelFromVision={ ! isColumn }
-										value={ row[ `${ field.name }Text` ] || '' }
-										onChange={ ( v ) => updateRow( index, { [ `${ field.name }Text` ]: v } ) }
-									/>
-									<span className={ isColumn ? 'cb-istp2027-editor-field__label' : 'screen-reader-text' }>
-										{ __( `${ field.label } URL`, 'cb-istp2027' ) }
-									</span>
-									<SiteUrlInput
-										value={ row[ field.name ] }
-										onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
-									/>
+									<div className="cb-istp2027-repeater-field__link-pair">
+										<TextControl
+											label={ __( `${ field.label } Title`, 'cb-istp2027' ) }
+											hideLabelFromVision={ ! isColumn }
+											value={ row[ `${ field.name }Text` ] || '' }
+											onChange={ ( v ) => updateRow( index, { [ `${ field.name }Text` ]: v } ) }
+										/>
+										<div className="cb-istp2027-repeater-field__link-url">
+											<span className={ isColumn ? 'cb-istp2027-editor-field__label' : 'screen-reader-text' }>
+												{ __( `${ field.label } URL`, 'cb-istp2027' ) }
+											</span>
+											<SiteUrlInput
+												value={ row[ field.name ] }
+												onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+											/>
+										</div>
+									</div>
 									{ field.help && <p className="cb-istp2027-editor-field__help">{ field.help }</p> }
 									{ field.linkTarget && (
 										<ToggleControl
@@ -226,6 +233,55 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 							);
 						}
 
+						if ( 'timerange' === field.type ) {
+							// Start and end time side by side: `name` is the start, `endName` the end.
+							return (
+								<div className="cb-istp2027-repeater-field__pair" key={ field.name }>
+									<TextControl
+										type="time"
+										label={ __( 'Start', 'cb-istp2027' ) }
+										value={ row[ field.name ] || '' }
+										onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+									/>
+									<TextControl
+										type="time"
+										label={ __( 'End', 'cb-istp2027' ) }
+										value={ row[ field.endName ] || '' }
+										onChange={ ( v ) => updateRow( index, { [ field.endName ]: v } ) }
+									/>
+								</div>
+							);
+						}
+
+						if ( 'posts' === field.type ) {
+							// Several posts of one type, in order (e.g. the people at an event): stores an array of IDs.
+							return (
+								<div className="cb-istp2027-repeater-field__posts" key={ field.name }>
+									<PostTypeMultiPicker
+										label={ field.label }
+										postType={ field.postType }
+										value={ row[ field.name ] }
+										onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+										help={ field.help }
+									/>
+								</div>
+							);
+						}
+
+						if ( 'date' === field.type || 'time' === field.type ) {
+							return (
+								<TextControl
+									key={ field.name }
+									type={ field.type }
+									label={ field.label }
+									hideLabelFromVision={ ! isColumn }
+									value={ row[ field.name ] || '' }
+									onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+									help={ field.help }
+								/>
+							);
+						}
+
 						if ( 'number' === field.type ) {
 							return (
 								<TextControl
@@ -237,6 +293,23 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 									onChange={ ( v ) => updateRow( index, { [ field.name ]: '' === v ? '' : Number( v ) } ) }
 									help={ field.help }
 								/>
+							);
+						}
+
+						if ( 'repeater' === field.type ) {
+							// A repeater inside a row (e.g. a summit's documents): the same component,
+							// stacked ('column') by default, editing this row's array.
+							return (
+								<div className="cb-istp2027-repeater-field__nested" key={ field.name }>
+									<RepeaterField
+										label={ field.label }
+										value={ row[ field.name ] }
+										onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+										fields={ field.fields }
+										emptyRow={ field.emptyRow }
+										layout={ field.layout || 'column' }
+									/>
+								</div>
 							);
 						}
 

@@ -8,6 +8,10 @@
 	"attributes": {
 		"eyebrow": { "type": "string", "default": "" },
 		"title": { "type": "string", "default": "" },
+		"titleStyle": { "type": "string", "default": "h2" },
+		"showIcons": { "type": "boolean", "default": false },
+		"icons": { "type": "array", "default": [] },
+		"lineAbove": { "type": "boolean", "default": false },
 		"linkText": { "type": "string", "default": "" },
 		"linkUrl": { "type": "string", "default": "" },
 		"linkTarget": { "type": "boolean", "default": false },

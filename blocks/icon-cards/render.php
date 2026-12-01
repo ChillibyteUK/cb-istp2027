@@ -26,7 +26,14 @@ $count     = count( $cards );
 $per_row   = ( 0 === $count % 3 || $count >= 5 ) ? 3 : 2;
 $col_class = 3 === $per_row ? 'col-12 col-lg-4' : 'col-12 col-md-6';
 
-$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'icon-cards' ) );
+// Card titles are h3 under the block's h2 title; with no block title they are the page's
+// h2s instead, so the heading outline never skips a level. Styling is by class, so they look the same.
+$card_tag = $title ? 'h3' : 'h2';
+
+// "above": icon stacked over the text in an outlined card (e.g. contact details); default "beside".
+$above = 'above' === ( $attributes['cardLayout'] ?? 'beside' );
+
+$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'icon-cards' . ( $above ? ' icon-cards--above' : '' ) ) );
 ?>
 <section <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
 	<div class="container">
@@ -52,21 +59,31 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'icon-card
 							$icon_url = $icon_id ? wp_get_attachment_url( $icon_id ) : '';
 							if ( $icon_url ) {
 								// Root-relative so the mask isn't a cross-origin fetch on a second hostname.
-								?>
-								<span class="icon-cards__icon" style="--icon-url: url('<?php echo esc_url( wp_make_link_relative( $icon_url ) ); ?>')" aria-hidden="true"></span>
-								<?php
+								$icon_span = '<span class="icon-cards__icon" style="--icon-url: url(\'' . esc_url( wp_make_link_relative( $icon_url ) ) . '\')" aria-hidden="true"></span>';
+								echo $above ? '<span class="icon-cards__icon-box" aria-hidden="true">' . $icon_span . '</span>' : $icon_span; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped above.
 							}
 							?>
 							<div class="icon-cards__body">
 								<?php
 								if ( $card_title ) {
 									?>
-									<h3 class="icon-cards__card-title"><?php echo esc_html( $card_title ); ?></h3>
+									<<?php echo esc_attr( $card_tag ); ?> class="icon-cards__card-title"><?php echo esc_html( $card_title ); ?></<?php echo esc_attr( $card_tag ); ?>>
 									<?php
 								}
 
 								if ( $card_text ) {
 									echo wp_kses_post( wpautop( esc_html( $card_text ) ) );
+								}
+
+								// Optional per-card link (repeater `link` field: linkText, link, linkTarget).
+								// An email or phone link is just the underlined address; any other URL gets the arrow.
+								$link_text = $card['linkText'] ?? '';
+								$link_url  = $card['link'] ?? '';
+								if ( $link_text && $link_url ) {
+									$is_contact = (bool) preg_match( '#^(mailto|tel):#i', $link_url );
+									?>
+									<p class="icon-cards__link"><a<?php echo $is_contact ? '' : ' class="link-arrow"'; ?> href="<?php echo esc_url( $link_url ); ?>"<?php echo ! empty( $card['linkTarget'] ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $link_text ); ?><?php echo $is_contact ? '' : cb_istp2027_link_arrow_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></a></p>
+									<?php
 								}
 								?>
 							</div>

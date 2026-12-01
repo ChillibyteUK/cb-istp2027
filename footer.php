@@ -1,18 +1,19 @@
 </main>
 
 <?php
-$footer_logos = cb_istp2027_get_repeater_setting( 'footer_logos' );
-$footer_email = cb_istp2027_get_setting( 'email' );
-
 // Site-wide CTA (Site-Wide Settings → Footer). Same markup/CSS as the Landing CTA block.
-// Not shown on the one-off landing page template.
+// Not shown on the one-off landing page template, nor on a page that already has its own CTA block.
 $cta_title = cb_istp2027_get_setting( 'cta_title' );
 $cta_text  = cb_istp2027_get_setting( 'cta_link_text' );
 $cta_raw   = cb_istp2027_get_setting( 'cta_link_url' );
 $cta_url   = $cta_raw ? ( preg_match( '#^(https?:)?//#', $cta_raw ) ? $cta_raw : home_url( '/' . ltrim( $cta_raw, '/' ) ) ) : '';
 $cta_new   = (bool) cb_istp2027_get_setting( 'cta_new_tab' );
 
-if ( ! is_page_template( 'template-landing.php' ) && ( $cta_title || ( $cta_text && $cta_url ) ) ) {
+// The page whose blocks are on screen: the queried page, or the posts page (which renders its own blocks).
+$cta_source_id = is_home() ? (int) get_option( 'page_for_posts' ) : ( is_singular() ? get_queried_object_id() : 0 );
+$page_has_cta  = $cta_source_id && has_block( 'cb-istp2027/landing-cta', $cta_source_id );
+
+if ( ! cb_istp2027_is_portal() && ! is_page_template( 'template-landing.php' ) && ! $page_has_cta && ( $cta_title || ( $cta_text && $cta_url ) ) ) {
 	?>
 <section class="cta cta--site has-teal-background-color">
 	<div class="container">
@@ -36,77 +37,72 @@ if ( ! is_page_template( 'template-landing.php' ) && ( $cta_title || ( $cta_text
 	<?php
 }
 ?>
+<?php
+// Delegate portal pages use their own footer menus and add the portal Contact page to the colophon stack.
+// Signed out (the login screen) only the colophon shows.
+$in_portal      = cb_istp2027_is_portal();
+$menu_prefix    = $in_portal ? 'portal-footer' : 'footer';
+$show_menus     = ! $in_portal || cb_istp2027_portal_authorised();
+$portal_contact = $in_portal ? cb_istp2027_portal_contact_link() : null;
+?>
 <footer id="footer">
 	<div class="container">
-		<?php
-		wp_nav_menu(
-			array(
-				'theme_location' => 'footer',
-				'menu_class'     => 'navbar-nav',
-				'container'      => false,
-				'fallback_cb'    => false,
-			)
-		);
-		?>
 		<div class="footer__inner">
-			<ul class="footer__logos">
-				<?php
-				foreach ( $footer_logos as $footer_logo ) {
-					$logo_id = absint( $footer_logo['logo'] ?? 0 );
-					if ( ! $logo_id ) {
-						continue;
-					}
-					?>
-					<li>
-						<?php
-						echo wp_get_attachment_image(
-							$logo_id,
-							'medium',
-							false,
-							array( 'alt' => $footer_logo['name'] ?? '' )
-						);
-						?>
-					</li>
-					<?php
-				}
-				?>
-			</ul>
+			<?php
+			echo cb_istp2027_footer_logos_html( 'footer__logos' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
+			?>
 			<div class="footer__meta">
 				<?php
-				if ( $footer_email ) {
-					?>
-					<a class="footer__email" href="mailto:<?php echo esc_attr( antispambot( $footer_email ) ); ?>">
-						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
-						<?php echo esc_html( antispambot( $footer_email ) ); ?>
-					</a>
-					<?php
-				}
-				?>
-				<ul class="footer__links">
-					<?php
-					$footer_links = cb_istp2027_get_repeater_setting( 'footer_links' );
-					if ( ! $footer_links ) {
-						$footer_links = array(
+				if ( $show_menus ) {
+					foreach ( array( 1, 2 ) as $menu_number ) {
+						wp_nav_menu(
 							array(
-								'label' => 'Cookies',
-								'url'   => '/cookie-policy/',
-							),
+								'theme_location' => $menu_prefix . '-' . $menu_number,
+								'container'      => false,
+								'menu_class'     => 'footer__nav',
+								'items_wrap'     => '<ul class="%2$s">%3$s</ul>',
+								'depth'          => 1,
+								'fallback_cb'    => false,
+							)
 						);
 					}
-					foreach ( $footer_links as $footer_link ) {
-						$footer_file = ! empty( $footer_link['file'] ) ? wp_get_attachment_url( absint( $footer_link['file'] ) ) : '';
-						$footer_raw  = $footer_file ? $footer_file : ( $footer_link['url'] ?? '' );
-						if ( empty( $footer_link['label'] ) || empty( $footer_raw ) ) {
-							continue;
-						}
-						$footer_new = ! empty( $footer_link['new_tab'] );
-						$footer_url = preg_match( '#^(https?:)?//#', $footer_raw ) ? $footer_raw : home_url( '/' . ltrim( $footer_raw, '/' ) );
-						?>
-						<li><a href="<?php echo esc_url( $footer_url ); ?>"<?php echo $footer_new ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $footer_link['label'] ); ?></a></li>
+				}
+
+				// Third column: the colophon, from Site-Wide Settings (plus the portal Contact page in the portal).
+				?>
+				<div class="footer__colophon">
+					<ul class="footer__links">
 						<?php
-					}
-					?>
-				</ul>
+						if ( $portal_contact ) {
+							?>
+							<li><a href="<?php echo esc_url( $portal_contact['url'] ); ?>"><?php echo esc_html( $portal_contact['title'] ); ?></a></li>
+							<?php
+						}
+
+						$footer_links = cb_istp2027_get_repeater_setting( 'footer_links' );
+						if ( ! $footer_links ) {
+							$footer_links = array(
+								array(
+									'label' => 'Cookies',
+									'url'   => '/cookie-policy/',
+								),
+							);
+						}
+						foreach ( $footer_links as $footer_link ) {
+							$footer_file = ! empty( $footer_link['file'] ) ? wp_get_attachment_url( absint( $footer_link['file'] ) ) : '';
+							$footer_raw  = $footer_file ? $footer_file : ( $footer_link['url'] ?? '' );
+							if ( empty( $footer_link['label'] ) || empty( $footer_raw ) ) {
+								continue;
+							}
+							$footer_new = ! empty( $footer_link['new_tab'] );
+							$footer_url = preg_match( '#^(https?:)?//#', $footer_raw ) ? $footer_raw : home_url( '/' . ltrim( $footer_raw, '/' ) );
+							?>
+							<li><a href="<?php echo esc_url( $footer_url ); ?>"<?php echo $footer_new ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $footer_link['label'] ); ?></a></li>
+							<?php
+						}
+						?>
+					</ul>
+				</div>
 			</div>
 		</div>
 	</div>

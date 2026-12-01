@@ -72,6 +72,36 @@
           "origin": "theme"
         },
         {
+          "name": "teal-50",
+          "slug": "teal-50",
+          "color": "#eef6f6",
+          "origin": "theme"
+        },
+        {
+          "name": "teal-100",
+          "slug": "teal-100",
+          "color": "#e7f2f2",
+          "origin": "theme"
+        },
+        {
+          "name": "teal-600",
+          "slug": "teal-600",
+          "color": "#3c7c7a",
+          "origin": "theme"
+        },
+        {
+          "name": "teal-900",
+          "slug": "teal-900",
+          "color": "#1f5452",
+          "origin": "theme"
+        },
+        {
+          "name": "navy-700",
+          "slug": "navy-700",
+          "color": "#17275c",
+          "origin": "theme"
+        },
+        {
           "name": "teal-light",
           "slug": "teal-light",
           "color": "#8fcbc7",
@@ -81,6 +111,12 @@
           "name": "amber-hover",
           "slug": "amber-hover",
           "color": "#ffc75e",
+          "origin": "theme"
+        },
+        {
+          "name": "amber-50",
+          "slug": "amber-50",
+          "color": "#fdf3df",
           "origin": "theme"
         },
         {
@@ -112,6 +148,11 @@
         {
           "name": "h3",
           "slug": "h3",
+          "size": "clamp(1.458rem, 1.128rem + 1.411vw, 2.292rem)"
+        },
+        {
+          "name": "card-title",
+          "slug": "card-title",
           "size": "1.25rem"
         },
         {

@@ -1,10 +1,10 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { TextControl, Button } from '@wordpress/components';
+import { TextControl, Button, SelectControl } from '@wordpress/components';
 import EditorBlockShell from '../../_shared/EditorBlockShell';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { title, content, iconId, iconUrl } = attributes;
+	const { title, content, iconId, iconUrl, tone } = attributes;
 	const blockProps = useBlockProps( { className: 'container cb-istp2027-editor-block' } );
 
 	return (
@@ -46,6 +46,16 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				label={ __( 'Title', 'cb-istp2027' ) }
 				value={ title }
 				onChange={ ( value ) => setAttributes( { title: value } ) }
+			/>
+			<SelectControl
+				label={ __( 'Style (Refined design)', 'cb-istp2027' ) }
+				help={ __( 'Information is the standard tinted panel; Important is an amber panel for things like "the programme may change". The Classic design shows both the same.', 'cb-istp2027' ) }
+				value={ tone }
+				options={ [
+					{ label: __( 'Information', 'cb-istp2027' ), value: 'info' },
+					{ label: __( 'Important', 'cb-istp2027' ), value: 'notice' },
+				] }
+				onChange={ ( value ) => setAttributes( { tone: value } ) }
 			/>
 			<div className="cb-istp2027-editor-field">
 				<label className="cb-istp2027-editor-field__label">{ __( 'Content', 'cb-istp2027' ) }</label>

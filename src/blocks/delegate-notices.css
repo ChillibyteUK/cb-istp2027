@@ -1,0 +1,72 @@
+.delegate-notices {
+	padding-block: var(--space-5);
+
+	.delegate-notices__title {
+		margin: 0;
+		text-wrap: balance;
+
+		@media (min-width: 992px) {
+			padding-inline-end: 3rem;
+		}
+	}
+
+	/* A stack of outlined rows, one rule between each. White whatever the section background. */
+	.delegate-notices__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+	}
+
+	.delegate-notices__item {
+		padding: var(--space-3);
+
+		& + & {
+			border-top: 1px solid var(--col-line);
+		}
+	}
+
+	.delegate-notices__meta {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		margin: 0 0 var(--space-1);
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+
+	.delegate-notices__bell {
+		flex: none;
+		color: var(--col-teal-deep);
+	}
+
+	.delegate-notices__message {
+		margin: 0;
+		color: var(--col-body);
+	}
+
+	/* "Show all" button under the list. Only shown once JS has collapsed the list. */
+	.delegate-notices__toggle {
+		margin-top: var(--space-3);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--col-teal-deep);
+		font: inherit;
+		font-weight: var(--fw-500);
+		cursor: pointer;
+
+		&[hidden] {
+			display: none;
+		}
+
+		&[aria-expanded="true"] svg {
+			transform: rotate(180deg);
+		}
+
+		&[aria-expanded="true"]:is(:hover, :focus-visible) svg {
+			transform: rotate(180deg);
+		}
+	}
+}

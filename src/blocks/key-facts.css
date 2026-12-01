@@ -52,7 +52,7 @@
 
 	.key-facts__value {
 		grid-area: value;
-		font-size: var(--fs-h3);
+		font-size: var(--fs-card-title);
 		font-weight: var(--fw-700);
 		line-height: 1.2;
 		color: var(--col-navy);
