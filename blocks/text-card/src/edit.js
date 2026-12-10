@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
-import { TextControl, TextareaControl, ToggleControl } from '@wordpress/components';
+import { useBlockProps, useInnerBlocksProps, RichText } from '@wordpress/block-editor';
+import { TextControl, ToggleControl } from '@wordpress/components';
 import SiteUrlInput from '../../_shared/SiteUrlInput';
 import EditorBlockShell from '../../_shared/EditorBlockShell';
 import ImageField from '../../_shared/ImageField';
@@ -40,11 +40,18 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				value={ cardTitle }
 				onChange={ ( value ) => setAttributes( { cardTitle: value } ) }
 			/>
-			<TextareaControl
-				label={ __( 'Card text', 'cb-istp2027' ) }
-				value={ cardText }
-				onChange={ ( value ) => setAttributes( { cardText: value } ) }
-			/>
+			<div className="cb-istp2027-editor-field">
+				<label className="cb-istp2027-editor-field__label">{ __( 'Card text', 'cb-istp2027' ) }</label>
+				<RichText
+					tagName="div"
+					className="cb-istp2027-editor-field__control"
+					aria-label={ __( 'Card text', 'cb-istp2027' ) }
+					placeholder={ __( 'Card text', 'cb-istp2027' ) }
+					value={ cardText }
+					onChange={ ( value ) => setAttributes( { cardText: value } ) }
+					allowedFormats={ [ 'core/bold', 'core/italic', 'core/link' ] }
+				/>
+			</div>
 			<div className="cb-istp2027-editor-field-pair">
 				<TextControl
 					label={ __( 'Card link title', 'cb-istp2027' ) }

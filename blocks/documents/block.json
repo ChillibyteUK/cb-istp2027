@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/documents",
+	"title": "Documents",
+	"category": "cb-istp2027",
+	"icon": "media-document",
+	"description": "A list of documents in one or two columns. Each is an uploaded file (shown with its type and size, to download) or a link to another page or website, with an optional description, source and date.",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"columns": { "type": "string", "default": "2" },
+		"items": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

@@ -630,4 +630,13 @@
 	gap: 1rem;
 }
 
+.cb-istp2027-repeater-field__richtext {
+	min-width: 0;
+}
+
+.cb-istp2027-repeater-field__richtext .cb-istp2027-editor-field__control {
+	background: #fff;
+	min-height: 5rem;
+}
+
 /*# sourceMappingURL=editor.css.map */

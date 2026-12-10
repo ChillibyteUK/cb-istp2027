@@ -26,8 +26,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{
 						name: 'answer',
 						label: __( 'Answer', 'cb-istp2027' ),
-						type: 'textarea',
-						help: __( 'Blank line = new paragraph. Basic HTML such as links and bold is allowed.', 'cb-istp2027' ),
+						type: 'richtext',
+						help: __( 'Use the toolbar for bold, italic and links. Shortcodes such as [contact_phone] also work.', 'cb-istp2027' ),
 					},
 				] }
 				emptyRow={ { question: '', answer: '' } }

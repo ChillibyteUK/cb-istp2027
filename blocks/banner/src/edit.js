@@ -48,8 +48,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				onChange={ ( value ) => setAttributes( { title: value } ) }
 			/>
 			<SelectControl
-				label={ __( 'Style (Refined design)', 'cb-istp2027' ) }
-				help={ __( 'Information is the standard tinted panel; Important is an amber panel for things like "the programme may change". The Classic design shows both the same.', 'cb-istp2027' ) }
+				label={ __( 'Style', 'cb-istp2027' ) }
+				help={ __( 'Information is the standard tinted panel; Important is an amber panel for things like "the programme may change".', 'cb-istp2027' ) }
 				value={ tone }
 				options={ [
 					{ label: __( 'Information', 'cb-istp2027' ), value: 'info' },

@@ -1,10 +1,9 @@
 .logo-strip {
 	padding-block: var(--space-5);
 
-	/* The logos are white SVGs, so navy unless another (dark) colour is chosen. */
-	&:not(.has-background) {
-		background-color: var(--col-navy);
-	}
+	/* The strip shows the colour versions of the logos, so it is always white (src/css/design.css forces it over an editor-chosen colour). */
+	background-color: var(--col-white);
+	border-block: 1px solid var(--col-line);
 
 	.logo-strip__list {
 		display: flex;

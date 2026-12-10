@@ -27,7 +27,7 @@ function cb_istp2027_seed_person_roles() {
 		return;
 	}
 
-	foreach ( array( 'Representatives', 'Moderator' ) as $role ) {
+	foreach ( array( 'Representatives', 'Moderator', 'Rapporteur' ) as $role ) {
 		if ( ! term_exists( $role, 'person_role' ) ) {
 			wp_insert_term( $role, 'person_role' );
 		}
@@ -187,7 +187,8 @@ function cb_istp2027_person_card( $person_id, $with_modal = false, $variant = ''
 		<?php
 	};
 
-	if ( ! $with_modal ) {
+	// No biography, nothing to open: a plain card, not a button.
+	if ( ! $with_modal || ! $bio ) {
 		?>
 		<div class="person-card person-card--static<?php echo $variant ? esc_attr( ' person-card--' . $variant ) : ''; ?>">
 			<?php $card_inner(); ?>
@@ -196,7 +197,7 @@ function cb_istp2027_person_card( $person_id, $with_modal = false, $variant = ''
 		return ob_get_clean();
 	}
 	?>
-	<button type="button" class="person-card<?php echo $variant ? esc_attr( ' person-card--' . $variant ) : ''; ?>" data-dialog-target="<?php echo esc_attr( $dialog ); ?>">
+	<button type="button" class="person-card<?php echo $variant ? esc_attr( ' person-card--' . $variant ) : ''; ?><?php echo $bio ? ' person-card--has-bio' : ''; ?>" data-dialog-target="<?php echo esc_attr( $dialog ); ?>">
 		<?php $card_inner(); ?>
 	</button>
 	<dialog id="<?php echo esc_attr( $dialog ); ?>" class="person-modal" aria-labelledby="<?php echo esc_attr( $dialog ); ?>-name">
@@ -204,22 +205,24 @@ function cb_istp2027_person_card( $person_id, $with_modal = false, $variant = ''
 			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
 		</button>
 		<div class="person-modal__inner">
-			<div class="person__photo person-modal__photo">
-				<?php echo $photo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core output. ?>
-				<?php echo $flag_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+			<div class="person-modal__head">
+				<div class="person__photo person-modal__photo">
+					<?php echo $photo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core output. ?>
+					<?php echo $flag_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+				</div>
+				<div class="person-modal__text">
+					<h2 class="person-modal__name" id="<?php echo esc_attr( $dialog ); ?>-name"><?php echo esc_html( $name ); ?></h2>
+					<?php if ( $job ) { ?>
+						<p class="person-modal__job"><?php echo esc_html( $job ); ?></p>
+					<?php } ?>
+					<?php if ( $org ) { ?>
+						<p class="person-modal__org"><?php echo esc_html( $org ); ?></p>
+					<?php } ?>
+				</div>
 			</div>
-			<div class="person-modal__text">
-				<h2 class="person-modal__name" id="<?php echo esc_attr( $dialog ); ?>-name"><?php echo esc_html( $name ); ?></h2>
-				<?php if ( $job ) { ?>
-					<p class="person-modal__job"><?php echo esc_html( $job ); ?></p>
-				<?php } ?>
-				<?php if ( $org ) { ?>
-					<p class="person-modal__org"><?php echo esc_html( $org ); ?></p>
-				<?php } ?>
-				<?php if ( $bio ) { ?>
-					<div class="person-modal__bio"><?php echo $bio; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content output. ?></div>
-				<?php } ?>
-			</div>
+			<?php if ( $bio ) { ?>
+				<div class="person-modal__bio"><?php echo $bio; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content output. ?></div>
+			<?php } ?>
 		</div>
 	</dialog>
 	<?php

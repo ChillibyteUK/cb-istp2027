@@ -72,7 +72,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'icon-card
 								}
 
 								if ( $card_text ) {
-									echo wp_kses_post( wpautop( esc_html( $card_text ) ) );
+									echo do_shortcode( wpautop( wp_kses_post( $card_text ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses-filtered; shortcode output is trusted.
 								}
 
 								// Optional per-card link (repeater `link` field: linkText, link, linkTarget).

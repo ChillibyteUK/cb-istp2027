@@ -34,7 +34,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				fields={ [
 					{ name: 'icon', label: __( 'Icon (SVG or PNG)', 'cb-istp2027' ), type: 'image' },
 					{ name: 'title', label: __( 'Title (h3)', 'cb-istp2027' ), type: 'text' },
-					{ name: 'content', label: __( 'Content', 'cb-istp2027' ), type: 'textarea' },
+					{ name: 'content', label: __( 'Content', 'cb-istp2027' ), type: 'richtext' },
 					{
 						name: 'link',
 						label: __( 'Link', 'cb-istp2027' ),

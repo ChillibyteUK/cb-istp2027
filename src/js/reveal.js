@@ -9,7 +9,24 @@
  * is added, so they never flash hidden. Never runs in the block editor — that
  * has its own document and doesn't load theme.min.js.
  */
+/**
+ * Grids stagger: each child of these lists reveals a beat after the one before
+ * it, in rows of four. Added here, not in the markup, so the render templates
+ * stay plain.
+ */
+const STAGGERED_LISTS = '.people__list, .image-cards__list, .key-facts__list, .latest-news__list, .news-listing__list';
+
+function staggerGrids() {
+	document.querySelectorAll(STAGGERED_LISTS).forEach((list) => {
+		[...list.children].forEach((child, index) => {
+			child.classList.add('reveal');
+			child.style.setProperty('--reveal-delay', `${(index % 4) * 0.08}s`);
+		});
+	});
+}
+
 export function initReveal() {
+	staggerGrids();
 	const items = document.querySelectorAll('.reveal');
 
 	if (

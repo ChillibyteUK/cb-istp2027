@@ -1,5 +1,6 @@
 #footer {
-	padding-block: var(--space-5);
+	/* Slimmer than a content section: the client asked for a smaller footer. */
+	padding-block: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
 	color: var(--col-white);
 	background: var(--col-navy);
 

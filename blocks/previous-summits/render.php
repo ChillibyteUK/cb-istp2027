@@ -1,7 +1,7 @@
 <?php
 /**
  * Block template for Previous Summit Cards — one card per summit: image,
- * "Title • Country", "City • Dates", themes, summary, website link, and a
+ * "Title • Country", "City • Dates", themes, website link, and a
  * collapsible (native <details>) list of document links with type and size.
  *
  * @package cb-istp2027
@@ -9,13 +9,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$label = $attributes['documentsLabel'] ?? 'Outcomes & reports';
-
 $summits = array_values(
 	array_filter(
 		(array) ( $attributes['summits'] ?? array() ),
 		static function ( $summit ) {
-			return ! empty( $summit['title'] ) || ! empty( $summit['country'] ) || ! empty( $summit['summary'] );
+			return ! empty( $summit['title'] ) || ! empty( $summit['country'] );
 		}
 	)
 );
@@ -41,14 +39,13 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'summits' 
 ?>
 <section <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
 	<div class="container">
-		<ul class="summits__list" data-accordion>
+		<ul class="summits__list">
 			<?php
 			foreach ( $summits as $index => $summit ) {
 				$image_id = absint( $summit['image'] ?? 0 );
 				$heading  = $join_dot( array( $summit['title'] ?? '', $summit['country'] ?? '' ) );
 				$where    = $join_dot( array( $summit['city'] ?? '', $summit['dates'] ?? '' ) );
 				$themes   = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', $summit['themes'] ?? '' ) ) ) );
-				$summary  = $summit['summary'] ?? '';
 
 				// Website link: underlined text link; external sites get the "opens elsewhere" icon, the rest the arrow.
 				$link_text = $summit['linkText'] ?? '';
@@ -127,12 +124,6 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'summits' 
 							<?php
 						}
 
-						if ( $summary ) {
-							?>
-							<div class="summit__summary"><?php echo wp_kses_post( wpautop( esc_html( $summary ) ) ); ?></div>
-							<?php
-						}
-
 						if ( $link_html ) {
 							?>
 							<p class="summit__link"><?php echo $link_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></p>
@@ -143,36 +134,29 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'summits' 
 					<?php
 					if ( $docs ) {
 						?>
-						<details class="summit__docs">
-							<summary>
-								<span class="summit__docs-label"><?php echo esc_html( $label ); ?></span>
-								<span class="summit__docs-count" aria-hidden="true"><?php echo (int) count( $docs ); ?></span>
-								<svg class="summit__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-							</summary>
-							<ul class="summit__doc-list">
-								<?php
-								foreach ( $docs as $doc ) {
-									?>
-									<li>
-										<a class="summit__doc" href="<?php echo esc_url( $doc['url'] ); ?>"<?php echo $doc['target'] ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
-											<?php echo $file_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
-											<span class="summit__doc-title"><?php echo esc_html( $doc['title'] ); ?></span>
-											<?php
-											if ( $doc['meta'] ) {
-												?>
-												<span class="summit__doc-meta"><?php echo esc_html( $doc['meta'] ); ?></span>
-												<?php
-											} elseif ( $doc['ext'] ) {
-												echo cb_istp2027_external_link_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
-											}
-											?>
-										</a>
-									</li>
-									<?php
-								}
+						<ul class="summit__doc-list">
+							<?php
+							foreach ( $docs as $doc ) {
 								?>
-							</ul>
-						</details>
+								<li>
+									<a class="summit__doc" href="<?php echo esc_url( $doc['url'] ); ?>"<?php echo $doc['target'] ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+										<?php echo $file_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+										<span class="summit__doc-title"><?php echo esc_html( $doc['title'] ); ?></span>
+										<?php
+										if ( $doc['meta'] ) {
+											?>
+											<span class="summit__doc-meta"><?php echo esc_html( $doc['meta'] ); ?></span>
+											<?php
+										} elseif ( $doc['ext'] ) {
+											echo cb_istp2027_external_link_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+										}
+										?>
+									</a>
+								</li>
+								<?php
+							}
+							?>
+						</ul>
 						<?php
 					}
 					?>

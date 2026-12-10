@@ -13,7 +13,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4em;
-		margin-bottom: var(--space-3);
+		min-height: 2rem; /* WCAG 2.2 target size: at least 24px tall */
+		margin-bottom: var(--space-2);
 		font-size: var(--fs-meta);
 		font-weight: var(--fw-500);
 		color: var(--col-slate);
@@ -141,7 +142,9 @@
 
 			.wp-block-file__button.wp-element-button {
 				flex: none;
-				min-height: 0;
+				display: inline-flex;
+				align-items: center;
+				min-height: 2.75rem; /* style guide: other controls at least 44px */
 				padding: 0;
 				border: 0;
 				background: none;
@@ -173,8 +176,8 @@
 		button {
 			display: grid;
 			place-items: center;
-			width: 2.25rem;
-			height: 2.25rem;
+			width: 2.75rem; /* style guide: other controls at least 44px */
+			height: 2.75rem;
 			padding: 0;
 			border: 1px solid var(--col-line);
 			background: var(--col-white);

@@ -1,6 +1,5 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
-import { TextControl } from '@wordpress/components';
 import EditorBlockShell from '../../_shared/EditorBlockShell';
 import RepeaterField from '../../_shared/RepeaterField';
 
@@ -15,17 +14,11 @@ const DOCUMENT_TYPES = [
 ];
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { documentsLabel, summits } = attributes;
+	const { summits } = attributes;
 	const blockProps = useBlockProps( { className: 'container cb-istp2027-editor-block' } );
 
 	return (
 		<EditorBlockShell blockProps={ blockProps } clientId={ clientId } title="Previous Summit Cards" textDomain="cb-istp2027">
-			<TextControl
-				label={ __( 'Documents heading', 'cb-istp2027' ) }
-				help={ __( 'The label on the collapsible list of documents under each summit.', 'cb-istp2027' ) }
-				value={ documentsLabel }
-				onChange={ ( value ) => setAttributes( { documentsLabel: value } ) }
-			/>
 			<RepeaterField
 				label={ __( 'Summits (first is shown first)', 'cb-istp2027' ) }
 				value={ summits }
@@ -43,7 +36,6 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						type: 'textarea',
 						help: __( 'One per line.', 'cb-istp2027' ),
 					},
-					{ name: 'summary', label: __( 'Summary', 'cb-istp2027' ), type: 'textarea' },
 					{ name: 'link', label: __( 'Website link', 'cb-istp2027' ), type: 'link', linkTarget: true },
 					{
 						name: 'documents',
@@ -69,7 +61,6 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					city: '',
 					dates: '',
 					themes: '',
-					summary: '',
 					linkText: '',
 					link: '',
 					linkTarget: false,

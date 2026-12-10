@@ -1,13 +1,13 @@
 <?php
 /**
- * Block template for Logo Strip — the footer's partner logos, same order.
+ * Block template for Logo Strip — the footer's partner logos, same order, in their colour versions on white.
  *
  * @package cb-istp2027
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$logos = cb_istp2027_footer_logos_html( 'logo-strip__list', cb_istp2027_is_refined() );
+$logos = cb_istp2027_footer_logos_html( 'logo-strip__list', true );
 
 if ( ! $logos ) {
 	return;

@@ -66,7 +66,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'text-card
 
 					if ( $card_text ) {
 						?>
-						<div class="text-card__card-text"><?php echo wp_kses_post( wpautop( esc_html( $card_text ) ) ); ?></div>
+						<div class="text-card__card-text"><?php echo do_shortcode( wpautop( wp_kses_post( $card_text ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses-filtered; shortcode output is trusted. ?></div>
 						<?php
 					}
 

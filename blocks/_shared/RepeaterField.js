@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
+import { MediaUpload, MediaUploadCheck, RichText } from '@wordpress/block-editor';
 import { TextControl, TextareaControl, ToggleControl, Button, RadioControl } from '@wordpress/components';
 import SiteUrlInput from './SiteUrlInput';
 import useRowMotion from './useRowMotion';
@@ -28,7 +28,10 @@ import PostTypeMultiPicker from './PostTypeMultiPicker';
  * @param {string}   props.label    Field group label.
  * @param {Object[]} props.value    Current rows.
  * @param {Function} props.onChange ( rows ) => void
- * @param {Object[]} props.fields   [ { name, label, type: 'text'|'number'|'date'|'time'|'timerange'|'posts'|'textarea'|'image'|'file'|'link'|'radio'|'repeater', help, mimeTypes, linkTarget, options } ]
+ * @param {Object[]} props.fields   [ { name, label, type: 'text'|'number'|'date'|'time'|'timerange'|'posts'|'textarea'|'richtext'|'url'|'image'|'file'|'link'|'radio'|'repeater', help, mimeTypes, linkTarget, options } ]
+ *                                  A `url` field is just the URL (SiteUrlInput, same type-ahead as `link`, no title).
+ *                                  A `richtext` field is a RichText limited to `formats` (default bold, italic,
+ *                                  link); the value is stored as HTML, so render it through wp_kses_post().
  *                                  A `repeater` field nests another repeater: it takes its own `fields`, `emptyRow`
  *                                  and optional `layout`, and edits the row's array of that name.
  *                                  The URL half of a `link` field is SiteUrlInput (type-ahead search of
@@ -204,6 +207,38 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 										) }
 									/>
 								</MediaUploadCheck>
+							);
+						}
+
+						if ( 'url' === field.type ) {
+							return withColumnLabel(
+								field,
+								<div className="cb-istp2027-repeater-field__link-url" key={ field.name }>
+									<span className="screen-reader-text">{ field.label }</span>
+									<SiteUrlInput
+										value={ row[ field.name ] }
+										onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+									/>
+									{ field.help && <p className="cb-istp2027-editor-field__help">{ field.help }</p> }
+								</div>
+							);
+						}
+
+						if ( 'richtext' === field.type ) {
+							return withColumnLabel(
+								field,
+								<div className="cb-istp2027-repeater-field__richtext" key={ field.name }>
+									<RichText
+										tagName="div"
+										className="cb-istp2027-editor-field__control"
+										aria-label={ field.label }
+										placeholder={ field.label }
+										value={ row[ field.name ] || '' }
+										onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+										allowedFormats={ field.formats || [ 'core/bold', 'core/italic', 'core/link' ] }
+									/>
+									{ field.help && <p className="cb-istp2027-editor-field__help">{ field.help }</p> }
+								</div>
 							);
 						}
 

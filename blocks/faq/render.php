@@ -56,7 +56,7 @@ $wrapper_attributes = get_block_wrapper_attributes( $extra );
 							<?php
 							if ( ! empty( $item['answer'] ) ) {
 								?>
-								<div class="faq__answer"><?php echo wp_kses_post( wpautop( $item['answer'] ) ); ?></div>
+								<div class="faq__answer"><?php echo do_shortcode( wpautop( wp_kses_post( $item['answer'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses-filtered; shortcode output is trusted. ?></div>
 								<?php
 							}
 							?>

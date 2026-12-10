@@ -6,14 +6,14 @@ import RepeaterField from '../../_shared/RepeaterField';
 import LinkFields from '../../_shared/LinkFields';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { title, headingLevel, titleStyle, cardStyle, cards, paddingTop, paddingBottom } = attributes;
+	const { title, headingLevel, titleStyle, cardStyle, columns, modal, iconSize, cards, paddingTop, paddingBottom } = attributes;
 	const blockProps = useBlockProps( { className: 'container cb-istp2027-editor-block' } );
 	const useIcons = 'icons' === cardStyle;
 
 	const fields = [
 		...( useIcons ? [ { name: 'icon', label: __( 'Icon (SVG or PNG)', 'cb-istp2027' ), type: 'image' } ] : [] ),
 		{ name: 'title', label: __( 'Card title', 'cb-istp2027' ), type: 'text' },
-		{ name: 'content', label: __( 'Card content', 'cb-istp2027' ), type: 'textarea' },
+		{ name: 'content', label: __( 'Card content', 'cb-istp2027' ), type: 'richtext' },
 		{ name: 'link', label: __( 'Link', 'cb-istp2027' ), type: 'link', linkTarget: true },
 	];
 
@@ -56,6 +56,42 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					onChange={ ( value ) => setAttributes( { cardStyle: value } ) }
 				/>
 			</div>
+			{ useIcons && (
+				<div className="cb-istp2027-radio-inline">
+					<RadioControl
+						label={ __( 'Columns (desktop)', 'cb-istp2027' ) }
+						selected={ columns || '3' }
+						options={ [
+							{ label: '2', value: '2' },
+							{ label: '3', value: '3' },
+							{ label: '4', value: '4' },
+						] }
+						onChange={ ( value ) => setAttributes( { columns: value } ) }
+					/>
+				</div>
+			) }
+			{ useIcons && (
+				<div className="cb-istp2027-radio-inline">
+					<RadioControl
+						label={ __( 'Image size', 'cb-istp2027' ) }
+						help={ __( 'Logo gives a wide image area above the title, for organisation logos.', 'cb-istp2027' ) }
+						selected={ iconSize || 'icon' }
+						options={ [
+							{ label: __( 'Icon', 'cb-istp2027' ), value: 'icon' },
+							{ label: __( 'Logo', 'cb-istp2027' ), value: 'logo' },
+						] }
+						onChange={ ( value ) => setAttributes( { iconSize: value } ) }
+					/>
+				</div>
+			) }
+			{ useIcons && (
+				<ToggleControl
+					label={ __( 'Show each card\'s content in a popup', 'cb-istp2027' ) }
+					help={ __( 'The card shows its icon and title with a "Read more" button; the content and link open in a dialog. Cards with no content are left as they are.', 'cb-istp2027' ) }
+					checked={ !! modal }
+					onChange={ ( value ) => setAttributes( { modal: value } ) }
+				/>
+			) }
 			<RepeaterField
 				label={ __( 'Cards', 'cb-istp2027' ) }
 				value={ cards }

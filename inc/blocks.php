@@ -245,6 +245,7 @@ function cb_istp2027_wrap_block_in_container( $attributes, $content ) { // phpcs
  * Is this block empty — nothing visible in it?
  *
  * Containers (columns, groups) are empty when everything inside them is.
+ * Spacers are never empty: their whole point is the gap they leave.
  * Custom HTML counts as empty only if it holds no markup at all, so a lone
  * JSON-LD script or shortcode block is kept.
  *
@@ -267,7 +268,8 @@ function cb_istp2027_block_is_empty( $block ) {
 		return true;
 	}
 
-	if ( in_array( $name, array( 'core/paragraph', 'core/heading', 'core/list', 'core/spacer' ), true ) ) {
+	// A spacer is meant to be empty, so it is never trimmed; only text blocks someone left blank by mistake are.
+	if ( in_array( $name, array( 'core/paragraph', 'core/heading', 'core/list' ), true ) ) {
 		if ( 'core/list' === $name && ! empty( $block['innerBlocks'] ) ) {
 			return false;
 		}

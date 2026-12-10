@@ -3,12 +3,10 @@
 
 	/* Transparent unless a background colour is chosen in the editor. */
 
-	/* One column on small screens, two from md, three from lg. Cards are
-	   top-aligned at their own natural heights (ragged, as in the design), so
-	   opening one card's documents grows only that card. */
+	/* One column on small screens, two from md, three from lg. The cards in a row
+	   are all the same height; each card's document links are pinned to its foot. */
 	.summits__list {
 		display: grid;
-		align-items: start;
 		grid-template-columns: 1fr;
 		gap: var(--space-3);
 		margin: 0;
@@ -81,12 +79,12 @@
 		vertical-align: middle;
 	}
 
+	/* Plain list: the first line is the summit's main theme, so it is bold; the sub-themes follow. */
 	.summit__themes {
 		margin-top: var(--space-3);
 
 		ul {
-			display: flex;
-			flex-wrap: wrap;
+			display: grid;
 			gap: var(--space-1);
 			margin: 0;
 			padding: 0;
@@ -94,12 +92,13 @@
 		}
 
 		li {
-			padding: 0.2rem 0.6rem;
-			background-color: var(--col-pale-teal);
-			color: var(--col-navy);
 			font-size: var(--fs-meta);
-			font-weight: var(--fw-500);
-			line-height: 1.3;
+			line-height: 1.4;
+
+			&:first-child {
+				font-weight: var(--fw-700);
+				color: var(--col-navy);
+			}
 		}
 	}
 
@@ -112,77 +111,16 @@
 		color: var(--col-slate);
 	}
 
-	.summit__summary {
-		margin-top: var(--space-3);
-
-		> :last-child {
-			margin-bottom: 0;
-		}
-	}
-
 	.summit__link {
 		margin: var(--space-3) 0 0;
 	}
 
-	/* Collapsible documents: native <details>, so keyboard, screen readers and
-	   no-JS all work. */
-	.summit__docs {
-		border-top: 1px solid var(--col-line);
-
-		summary {
-			display: flex;
-			align-items: center;
-			gap: var(--space-2);
-			padding: var(--space-3) var(--space-4);
-			font-weight: var(--fw-700);
-			color: var(--col-navy);
-			cursor: pointer;
-			list-style: none;
-
-			&::-webkit-details-marker {
-				display: none;
-			}
-
-			&:hover .summit__docs-label {
-				text-decoration: underline;
-				text-underline-offset: 0.2em;
-			}
-		}
-
-		&[open] summary {
-			border-bottom: 1px solid var(--col-line);
-		}
-	}
-
-	.summit__docs-count {
-		display: grid;
-		place-items: center;
-		min-width: 1.5rem;
-		height: 1.5rem;
-		padding-inline: 0.35rem;
-		background-color: var(--col-pale-teal);
-		font-size: var(--fs-meta);
-		font-weight: var(--fw-600);
-		line-height: 1;
-	}
-
-	.summit__chevron {
-		margin-left: auto;
-		flex: none;
-		transition: transform var(--transition);
-
-		@media (prefers-reduced-motion: reduce) {
-			transition: none;
-		}
-	}
-
-	.summit__docs[open] .summit__chevron {
-		transform: rotate(180deg);
-	}
-
+	/* The document links sit under the summit's details, set off by a rule. */
 	.summit__doc-list {
 		margin: 0;
+		margin-top: auto;
 		padding: var(--space-2) var(--space-4) var(--space-3);
+		border-top: 1px solid var(--col-line);
 		list-style: none;
 
 		li + li {

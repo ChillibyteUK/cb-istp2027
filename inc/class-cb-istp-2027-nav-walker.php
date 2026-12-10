@@ -74,7 +74,9 @@ if ( ! class_exists( 'CB_ISTP_2027_Nav_Walker' ) ) {
 			if ( $has_children ) {
 				// Dropdown parents never navigate — the whole item is the toggle.
 				$this->current_submenu_id = 'dropdown-' . $item->ID;
-				$output                  .= '<button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="' . esc_attr( $this->current_submenu_id ) . '">';
+				// The parent of the current page is marked like any other active top-level link.
+				$is_ancestor              = (bool) array_intersect( array( 'current-menu-ancestor', 'current-menu-parent', 'current-page-ancestor' ), $item->classes );
+				$output                  .= '<button type="button" class="nav-link dropdown-toggle' . ( $is_ancestor ? ' active' : '' ) . '" aria-haspopup="true" aria-expanded="false" aria-controls="' . esc_attr( $this->current_submenu_id ) . '"' . ( $is_ancestor ? ' aria-current="true"' : '' ) . '>';
 				$output                  .= '<span>' . esc_html( $item->title ) . '</span>';
 				$output                  .= '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>';
 				$output                  .= '</button>';

@@ -24,9 +24,17 @@
 		list-style: none;
 
 		@media (min-width: 992px) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--cards-cols, 3), minmax(0, 1fr));
 			gap: var(--space-4);
 		}
+	}
+
+	&.cards--cols-2 {
+		--cards-cols: 2;
+	}
+
+	&.cards--cols-4 {
+		--cards-cols: 4;
 	}
 
 	/* Always white, with a fine outline, whatever the section background. */
@@ -115,6 +123,50 @@
 		.block-link {
 			margin: 0;
 		}
+	}
+
+	/* Logo size: organisation logos need more room than an icon, so the image is wide and sits above
+	   the title, in the cards and in the popup. */
+	&.cards--logos {
+		.cards__head,
+		.cards-modal__head {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--space-2);
+		}
+
+		/* Shown as is (not a teal mask), so a colour logo stays in colour. */
+		.cards__logo {
+			display: block;
+			width: auto;
+			max-width: 11rem;
+			height: 4rem;
+			object-fit: contain;
+			object-position: left center;
+		}
+	}
+
+	/* Modal option: the "Read more" button is a text link with an arrow, and the dialog head is the
+	   icon beside the name (the dialog itself reuses the person-modal styles). */
+	.cards__more {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--col-teal-deep);
+		font: inherit;
+		font-weight: var(--fw-500);
+		cursor: pointer;
+	}
+
+	.cards__more-wrap {
+		margin: 0;
+	}
+
+	.cards-modal__head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding-right: 3rem;
 	}
 
 	.cards__link {

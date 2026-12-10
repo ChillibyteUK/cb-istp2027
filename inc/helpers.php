@@ -57,7 +57,7 @@ function cb_istp2027_footer_logos_html( $class, $colour = false ) {
 	$items = '';
 
 	foreach ( cb_istp2027_get_repeater_setting( 'footer_logos' ) as $footer_logo ) {
-		// The refined design's logo strip sits on white, so it prefers the colour version when one is set.
+		// The Logo Strip block sits on white, so it prefers the colour version when one is set.
 		$logo_id = absint( ( $colour ? $footer_logo['logo_colour'] ?? 0 : 0 ) ?: ( $footer_logo['logo'] ?? 0 ) );
 		if ( ! $logo_id ) {
 			continue;

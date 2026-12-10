@@ -1,0 +1,96 @@
+.documents {
+	padding-block: var(--space-5);
+
+	/* Sits close under the paragraph above it. */
+	padding-top: 0;
+
+	.documents__title {
+		margin: 0 0 var(--space-4);
+		text-wrap: balance;
+	}
+
+	/* One column on small screens, two from lg (992px, kept in sync with src/build/tokens.config.js). */
+	.documents__list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@media (min-width: 992px) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+	}
+
+	&.documents--cols-1 .documents__list {
+		grid-template-columns: 1fr;
+	}
+
+	/* Always white, with a fine outline, whatever the section background. */
+	.doc {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		padding: var(--space-4);
+		border: 1px solid var(--col-line);
+		background-color: var(--col-white);
+		--col-heading: var(--col-navy);
+		--col-body: var(--col-ink);
+		color: var(--col-ink);
+	}
+
+	.doc__icon {
+		flex: none;
+		width: 2rem;
+		height: 2rem;
+		color: var(--col-teal-deep);
+	}
+
+	.doc__body {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.doc__name {
+		margin: 0;
+		font-size: var(--fs-card-title);
+		text-wrap: balance;
+	}
+
+	.doc__byline {
+		margin: var(--space-1, 0.25rem) 0 0;
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+
+	.doc__description {
+		margin: var(--space-2) 0 0;
+	}
+
+	.doc__action {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1, 0.25rem) var(--space-3);
+		margin: var(--space-3) 0 0;
+	}
+
+	.doc__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		font-weight: var(--fw-500);
+		overflow-wrap: anywhere;
+
+		svg {
+			flex: none;
+		}
+	}
+
+	.doc__filemeta {
+		font-size: var(--fs-meta);
+		color: var(--col-slate);
+	}
+}

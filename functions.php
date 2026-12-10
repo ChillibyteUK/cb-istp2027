@@ -22,7 +22,6 @@ define( 'CB_ISTP2027_DIR', get_template_directory() );
 
 require_once CB_ISTP2027_DIR . '/inc/setup.php';
 require_once CB_ISTP2027_DIR . '/inc/enqueue.php';
-require_once CB_ISTP2027_DIR . '/inc/design.php';
 require_once CB_ISTP2027_DIR . '/inc/class-cb-istp-2027-nav-walker.php';
 require_once CB_ISTP2027_DIR . '/inc/blocks.php';
 require_once CB_ISTP2027_DIR . '/inc/editor.php';

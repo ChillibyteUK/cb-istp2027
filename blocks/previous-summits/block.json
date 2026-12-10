@@ -5,9 +5,8 @@
 	"title": "Previous Summit Cards",
 	"category": "cb-istp2027",
 	"icon": "backup",
-	"description": "One card per previous summit: image, title and country, city and dates, themes, summary, website link, and a collapsible list of document links.",
+	"description": "One card per previous summit: image, title and country, city and dates, themes, website link, and the links to its documents.",
 	"attributes": {
-		"documentsLabel": { "type": "string", "default": "Outcomes & reports" },
 		"summits": { "type": "array", "default": [] }
 	},
 	"supports": {

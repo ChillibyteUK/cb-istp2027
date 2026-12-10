@@ -128,33 +128,60 @@ function cb_istp2027_contact_phone_shortcode( $atts ) {
 add_shortcode( 'contact_phone', 'cb_istp2027_contact_phone_shortcode' );
 
 /**
- * [contact_email] shortcode — mailto: link built from Site-Wide Settings'
- * `email` field, obfuscated with antispambot().
+ * Build an obfuscated mailto: link from a Site-Wide Settings email field.
+ * Link text: the shortcode's text="" if given, else the matching
+ * `{key}_text` setting, else the address itself.
  *
- * @param array $atts class (string), text (string, defaults to the email
- *                    address itself).
+ * @param string $key  Setting key holding the address ('email', 'press_email').
+ * @param array  $atts class (string), text (string).
+ * @param string $tag  Shortcode tag, for shortcode_atts().
  * @return string
  */
-function cb_istp2027_contact_email_shortcode( $atts ) {
+function cb_istp2027_mailto_link( $key, $atts, $tag ) {
 	$atts = shortcode_atts(
 		array(
 			'class' => '',
 			'text'  => '',
 		),
 		$atts,
-		'contact_email'
+		$tag
 	);
 
-	$email = cb_istp2027_get_setting( 'email' );
+	$email = cb_istp2027_get_setting( $key );
 	if ( ! $email ) {
 		return '';
 	}
 
-	$anchor_text = ! empty( $atts['text'] ) ? wp_kses_post( $atts['text'] ) : esc_html( $email );
+	$text = ! empty( $atts['text'] ) ? $atts['text'] : cb_istp2027_get_setting( $key . '_text' );
+
+	$anchor_text = $text ? wp_kses_post( $text ) : esc_html( $email );
 
 	return '<a href="mailto:' . esc_attr( antispambot( $email ) ) . '" class="' . esc_attr( $atts['class'] ) . '">' . $anchor_text . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $anchor_text built from wp_kses_post()/esc_html().
 }
+
+/**
+ * [contact_email] shortcode — mailto: link for Site-Wide Settings' `email`,
+ * with link text from `email_text` (or text="" on the shortcode).
+ *
+ * @param array $atts class, text.
+ * @return string
+ */
+function cb_istp2027_contact_email_shortcode( $atts ) {
+	return cb_istp2027_mailto_link( 'email', $atts, 'contact_email' );
+}
 add_shortcode( 'contact_email', 'cb_istp2027_contact_email_shortcode' );
+
+/**
+ * [contact_press] shortcode — mailto: link for Site-Wide Settings'
+ * `press_email`, with link text from `press_email_text` (or text="").
+ *
+ * @param array $atts class, text.
+ * @return string
+ */
+function cb_istp2027_contact_press_shortcode( $atts ) {
+	return cb_istp2027_mailto_link( 'press_email', $atts, 'contact_press' );
+}
+add_shortcode( 'contact_press', 'cb_istp2027_contact_press_shortcode' );
 
 /**
  * Queue Q&A pairs for the aggregated FAQPage JSON-LD schema, output once in
@@ -501,4 +528,5 @@ function cb_istp2027_block_link( $attributes ) {
 
 	return '<p class="block-link"><a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '"' . $target . '>' . $inner . '</a></p>';
 }
+
 
