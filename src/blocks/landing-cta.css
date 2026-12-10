@@ -1,5 +1,5 @@
 .cta {
-	padding-block: var(--space-5);
+	padding-block: calc(var(--space-5) * 1.2);
 	text-align: center;
 
 	/* One measure for every CTA title (the Landing CTA block and the footer CTA

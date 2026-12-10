@@ -10,7 +10,27 @@
 		align-items: flex-start;
 		gap: var(--space-3);
 		padding: var(--space-3) var(--space-4);
-		background: var(--col-pale-teal);
+		border-radius: var(--radius-sm);
+	}
+
+	/* Information: a light teal panel. Important: an amber panel with navy text and icon. */
+	&.banner--info .banner__box {
+		background: var(--col-teal-50);
+		border: 1px solid var(--col-pale-teal);
+	}
+
+	&.banner--notice .banner__box {
+		background: var(--col-amber-50);
+		border: 1px solid var(--col-amber);
+		--col-heading: var(--col-navy);
+
+		.banner__icon {
+			background-color: var(--col-navy);
+		}
+
+		.banner__divider {
+			background: var(--col-amber);
+		}
 	}
 
 	/* The uploaded file is a mask over deep teal, so any SVG/PNG takes the colour. */
@@ -38,6 +58,14 @@
 
 	.banner__content > :last-child {
 		margin-bottom: 0;
+	}
+
+	/* Smaller icon on a phone. */
+	@media (max-width: 767px) {
+		.banner__icon {
+			width: 1.25rem;
+			height: 1.25rem;
+		}
 	}
 }
 
@@ -86,6 +114,8 @@
 		display: flex;
 		flex-direction: column;
 		border: 1px solid var(--col-line);
+		border-top: 3px solid var(--col-teal-deep);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		--col-heading: var(--col-navy);
 		--col-body: var(--col-ink);
@@ -221,6 +251,160 @@
 			margin: 0;
 		}
 	}
+
+	/* Smaller icons on a phone. */
+	@media (max-width: 767px) {
+		.cards__icon {
+			width: 2rem;
+			height: 2rem;
+		}
+	}
+
+	/* Numbered cards as a row, not boxes: a large numeral, the title and the text under it, a fine
+	   vertical line between the columns, and the block's link as a text link on the title row. A card's
+	   own link (e.g. to an anchor on the Themes page) sits at the bottom of its column. */
+	&:has(.cards__number) {
+		.cards__list {
+			column-gap: 0;
+			padding-top: var(--space-3);
+			border-top: 1px solid color-mix(in srgb, var(--col-teal-deep) 30%, transparent);
+		}
+
+		.cards__card {
+			border: 0;
+			border-radius: 0;
+			background: transparent;
+			padding-inline: var(--space-4);
+
+			@media (min-width: 992px) {
+				&:nth-child(3n + 1) {
+					padding-left: 0;
+				}
+
+				&:nth-child(3n) {
+					padding-right: 0;
+				}
+
+				& + .cards__card {
+					border-left: 1px solid color-mix(in srgb, var(--col-teal-deep) 30%, transparent);
+				}
+
+				&:nth-child(3n + 1) {
+					border-left: 0;
+				}
+			}
+
+			@media (max-width: 991px) {
+				padding-inline: 0;
+
+				& + .cards__card {
+					padding-top: var(--space-4);
+					border-top: 1px solid color-mix(in srgb, var(--col-teal-deep) 30%, transparent);
+				}
+			}
+		}
+
+		.cards__head {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--space-2);
+			padding: 0;
+			border-bottom: 0;
+		}
+
+		.cards__number {
+			width: auto;
+			height: auto;
+			background: none;
+			font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+			font-weight: var(--fw-400);
+			line-height: 1;
+			color: var(--col-teal-600);
+		}
+
+		.cards__body {
+			padding: var(--space-2) 0 0;
+		}
+
+		.container {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+			column-gap: var(--space-4);
+
+			@media (max-width: 767px) {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+
+		.cards__title {
+			grid-column: 1;
+			grid-row: 1;
+			margin-bottom: var(--space-2);
+		}
+
+		.cards__list {
+			grid-column: 1 / -1;
+			grid-row: 2;
+		}
+
+		.cards__link {
+			grid-column: 2;
+			grid-row: 1;
+			margin: 0 0 var(--space-3);
+			text-align: right;
+
+			@media (max-width: 767px) {
+				grid-column: 1;
+				grid-row: 3;
+				margin: var(--space-4) 0 0;
+				text-align: left;
+			}
+
+			.btn {
+				min-height: 2.75rem;
+				padding: 0;
+				border: 0;
+				background: none;
+				color: var(--col-teal-deep);
+				font-weight: var(--fw-500);
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+			}
+
+			/* The arrow follows the words, as on the other Read more links, and nudges on hover. */
+			.btn::after {
+				content: "";
+				flex: none;
+				width: 1.125em;
+				height: 1.125em;
+				background-color: currentColor;
+				mask: url("../img/arrow-right.svg") center / contain no-repeat;
+				-webkit-mask: url("../img/arrow-right.svg") center / contain no-repeat;
+				transition: transform var(--transition);
+			}
+
+			.btn:is(:hover, :focus-visible) {
+				background: none;
+				color: var(--col-teal-900);
+				text-decoration-thickness: 2px;
+
+				&::after {
+					transform: translateX(0.25em);
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.btn::after {
+					transition: none;
+				}
+
+				.btn:is(:hover, :focus-visible)::after {
+					transform: none;
+				}
+			}
+		}
+	}
 }
 
 /* --- src/blocks/delegate-notices.css --- */
@@ -236,13 +420,14 @@
 		}
 	}
 
-	/* A stack of outlined rows, one rule between each. White whatever the section background. */
+	/* A tinted panel, a hairline between the notices. */
 	.delegate-notices__list {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border: 1px solid var(--col-line);
-		background-color: var(--col-white);
+		border: 0;
+		border-radius: var(--radius-sm);
+		background-color: var(--col-teal-50);
 	}
 
 	.delegate-notices__item {
@@ -439,12 +624,13 @@
 		gap: var(--space-3);
 		padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
 		border: 1px solid var(--col-line);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		color: var(--col-navy);
 		font-weight: var(--fw-700);
 		line-height: 1.3;
 		text-decoration: none;
-		transition: border-color var(--transition);
+		transition: background-color var(--transition), border-color var(--transition);
 
 		svg {
 			flex: none;
@@ -454,10 +640,15 @@
 
 		&:is(:hover, :focus-visible) {
 			border-color: var(--col-teal-deep);
+			background-color: var(--col-teal-50);
 
 			svg {
 				transform: translateX(0.25rem);
 			}
+		}
+
+		&:active {
+			background-color: var(--col-pale-teal);
 		}
 
 		@media (prefers-reduced-motion: reduce) {
@@ -488,6 +679,19 @@
 		background-color: var(--col-teal-deep);
 		mask: var(--icon-url) center / contain no-repeat;
 		-webkit-mask: var(--icon-url) center / contain no-repeat;
+	}
+
+	/* Smaller icons on a phone. */
+	@media (max-width: 767px) {
+		.explore__icon {
+			width: 2.25rem;
+			height: 2.25rem;
+		}
+
+		.explore__glyph {
+			width: 1.25rem;
+			height: 1.25rem;
+		}
 	}
 
 	.explore__text {
@@ -576,6 +780,18 @@
 		text-wrap: balance;
 	}
 
+	/* The questions get the wider column (40 : 60, title to questions) from lg, where the two sit side by side.
+	   Breakpoint kept in sync with src/build/tokens.config.js. */
+	@media (min-width: 992px) {
+		.row {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+
+			> * {
+				grid-column: auto;
+			}
+		}
+	}
+
 	.faq__list {
 		display: grid;
 		gap: var(--space-2);
@@ -584,6 +800,7 @@
 	/* Native <details>: closed to start, keyboard and screen-reader friendly, no JS. */
 	.faq__item {
 		border: 1px solid var(--col-line);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		--col-heading: var(--col-navy);
 		color: var(--col-ink);
@@ -597,6 +814,8 @@
 			color: var(--col-navy);
 			cursor: pointer;
 			list-style: none;
+			/* The heading row sits inside the rounded border, so it follows the curve (the border is 1px, hence the minus 1px). */
+			border-radius: calc(var(--radius-sm) - 1px);
 
 			&::-webkit-details-marker {
 				display: none;
@@ -608,8 +827,15 @@
 			}
 		}
 
+		&[open] {
+			border-color: var(--col-teal-deep);
+		}
+
 		&[open] summary {
 			border-bottom: 1px solid var(--col-line);
+			border-end-start-radius: 0;
+			border-end-end-radius: 0;
+			background-color: var(--col-teal-50);
 		}
 	}
 
@@ -742,6 +968,16 @@
 			mask: var(--icon-url) center / contain no-repeat;
 			-webkit-mask: var(--icon-url) center / contain no-repeat;
 		}
+
+		/* Smaller on a phone. */
+		@media (max-width: 767px) {
+			width: 2.5rem;
+			height: 2.5rem;
+
+			&::after {
+				inset: 0.625rem;
+			}
+		}
 	}
 
 	.page-hero__title {
@@ -852,6 +1088,8 @@
 		gap: var(--space-3);
 		height: 100%;
 		padding: var(--space-4);
+		border-top: 3px solid var(--col-teal-deep);
+		border-radius: var(--radius-sm);
 		background: var(--col-white);
 		--col-heading: var(--col-teal-deep);
 		--col-body: var(--col-ink);
@@ -866,6 +1104,14 @@
 		background-color: var(--col-teal);
 		mask: var(--icon-url) left top / contain no-repeat;
 		-webkit-mask: var(--icon-url) left top / contain no-repeat;
+	}
+
+	/* Smaller icons on a phone. */
+	@media (max-width: 767px) {
+		.icon-cards__icon {
+			width: 2.25rem;
+			height: 2.25rem;
+		}
 	}
 
 	.icon-cards__card-title {
@@ -924,6 +1170,13 @@
 			margin-top: auto;
 			padding-top: var(--space-3);
 		}
+
+		@media (max-width: 767px) {
+			.icon-cards__icon-box {
+				width: 2rem;
+				height: 2rem;
+			}
+		}
 	}
 }
 
@@ -979,6 +1232,7 @@
 		display: flex;
 		flex-direction: column;
 		border: 1px solid var(--col-line);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		--col-heading: var(--col-navy);
 		--col-body: var(--col-ink);
@@ -989,6 +1243,8 @@
 		aspect-ratio: 21 / 10;
 		overflow: hidden;
 		background-color: var(--col-grey-300);
+		border-start-start-radius: calc(var(--radius-sm) - 1px);
+		border-start-end-radius: calc(var(--radius-sm) - 1px);
 
 		img {
 			display: block;
@@ -1085,10 +1341,10 @@
 	/* The icon file is a mask over the icon colour, so any SVG/PNG takes it. */
 	.key-facts__icon {
 		grid-area: icon;
-		width: 1.5rem;
-		height: 1.5rem;
+		width: 2rem;
+		height: 2rem;
 		margin-bottom: var(--space-1);
-		background-color: var(--col-teal-deep);
+		background-color: var(--col-teal-600);
 		mask: var(--icon-url) center / contain no-repeat;
 		-webkit-mask: var(--icon-url) center / contain no-repeat;
 	}
@@ -1102,7 +1358,7 @@
 
 	.key-facts__value {
 		grid-area: value;
-		font-size: var(--fs-card-title);
+		font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
 		font-weight: var(--fw-700);
 		line-height: 1.2;
 		color: var(--col-navy);
@@ -1134,6 +1390,8 @@
 		}
 
 		.key-facts__icon {
+			width: 1.25rem;
+			height: 1.25rem;
 			margin-bottom: 0;
 		}
 	}
@@ -1141,7 +1399,7 @@
 
 /* --- src/blocks/landing-cta.css --- */
 .cta {
-	padding-block: var(--space-5);
+	padding-block: calc(var(--space-5) * 1.2);
 	text-align: center;
 
 	/* One measure for every CTA title (the Landing CTA block and the footer CTA
@@ -1256,7 +1514,6 @@
 		font-size: var(--hero-fs-title);
 		font-weight: var(--fw-300);
 		line-height: 1.1;
-		letter-spacing: -0.01em;
 		color: var(--col-white);
 		text-wrap: balance;
 	}
@@ -1322,9 +1579,9 @@
 
 /* --- src/blocks/logo-strip.css --- */
 .logo-strip {
-	padding-block: var(--space-5);
+	padding-block: calc(var(--space-5) * 0.65);
 
-	/* The strip shows the colour versions of the logos, so it is always white (src/css/design.css forces it over an editor-chosen colour). */
+	/* The strip shows the colour versions of the logos, so it is always white (see the !important rule below). */
 	background-color: var(--col-white);
 	border-block: 1px solid var(--col-line);
 
@@ -1342,11 +1599,17 @@
 		   size, so the height is definite and max-width caps the wide ones. */
 		img {
 			width: auto;
-			height: 3rem;
-			max-width: 11rem;
+			height: 3.25rem;
+			max-width: 12rem;
 			object-fit: contain;
 		}
 	}
+}
+
+/* !important beats a background colour chosen in the editor: the colour logos only work on white.
+   (An element selector, so it outweighs the editor's colour class.) */
+section.logo-strip {
+	background-color: var(--col-white) !important;
 }
 
 /* --- src/blocks/news-card.css --- */
@@ -1358,15 +1621,30 @@
 	display: flex;
 	flex-direction: column;
 	border: 1px solid var(--col-line);
+	border-radius: var(--radius-sm);
 	background-color: var(--col-white);
 	--col-heading: var(--col-navy);
 	color: var(--col-ink);
+	transition: border-color var(--transition), box-shadow var(--transition);
+
+	/* The hover is a 2px teal edge: the 1px border turned teal plus a 1px ring outside it. */
+	&:is(:hover, :focus-within) {
+		border-color: var(--col-teal-deep);
+		box-shadow: 0 0 0 1px var(--col-teal-deep);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
 }
 
 .news-card__media {
 	aspect-ratio: 3 / 2;
 	overflow: hidden;
 	background-color: var(--col-grey-300);
+	/* The picture sits inside the rounded border, so it takes the same curve (the border is 1px, hence the minus 1px). */
+	border-start-start-radius: calc(var(--radius-sm) - 1px);
+	border-start-end-radius: calc(var(--radius-sm) - 1px);
 
 	img {
 		display: block;
@@ -1405,6 +1683,7 @@
 	line-height: 1.25;
 	text-wrap: balance;
 
+	/* No underline, even on hover: the card's own edge is the cue that it is clickable. */
 	a {
 		color: inherit;
 		text-decoration: none;
@@ -1413,11 +1692,6 @@
 			content: "";
 			position: absolute;
 			inset: 0;
-		}
-
-		&:is(:hover, :focus-visible) {
-			text-decoration: underline;
-			text-underline-offset: 0.2em;
 		}
 	}
 }
@@ -1443,12 +1717,20 @@
 		display: grid;
 		grid-template-columns: 1fr;
 		border: 1px solid var(--col-line);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		--col-heading: var(--col-navy);
 		color: var(--col-ink);
+		transition: border-color var(--transition), box-shadow var(--transition);
 
 		@media (min-width: 992px) {
 			grid-template-columns: 7fr 5fr;
+		}
+
+		/* The same 2px teal edge on hover as the other news cards. */
+		&:is(:hover, :focus-within) {
+			border-color: var(--col-teal-deep);
+			box-shadow: 0 0 0 1px var(--col-teal-deep);
 		}
 	}
 
@@ -1456,10 +1738,15 @@
 		aspect-ratio: 3 / 2;
 		overflow: hidden;
 		background-color: var(--col-grey-300);
+		/* The picture follows the card's curve: its top corners stacked, its left corners beside the text. */
+		border-start-start-radius: calc(var(--radius-sm) - 1px);
+		border-start-end-radius: calc(var(--radius-sm) - 1px);
 
 		@media (min-width: 992px) {
 			aspect-ratio: auto;
 			min-height: 20rem;
+			border-start-end-radius: 0;
+			border-end-start-radius: calc(var(--radius-sm) - 1px);
 		}
 
 		img {
@@ -1736,11 +2023,11 @@
 /* The clickable variant (opens the biography modal). */
 button.person-card {
 	cursor: pointer;
+}
 
-	&:is(:hover, :focus-visible) .person__name {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
+.person__photo,
+.person-modal__photo {
+	border-radius: var(--radius-sm);
 }
 
 .person__photo {
@@ -1754,6 +2041,52 @@ button.person-card {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+}
+
+/* "View bio" over the photo, only where there is a biography. A pointer device gets a navy wash and
+   the words when the card is hovered or focused (the name does not underline as well). A touch screen
+   has no hover, so there it is a small label that is always on the photo. */
+button.person-card--has-bio .person__photo::after {
+	content: "View bio";
+	position: absolute;
+	color: var(--col-white);
+	font-size: var(--fs-meta);
+	font-weight: var(--fw-700);
+	line-height: 1;
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+	transition: opacity var(--transition);
+}
+
+@media (hover: hover) {
+	button.person-card--has-bio .person__photo::after {
+		inset: 0;
+		display: flex;
+		align-items: flex-end;
+		padding: var(--space-3);
+		background: linear-gradient(to top, color-mix(in srgb, var(--col-navy) 88%, transparent), color-mix(in srgb, var(--col-navy) 50%, transparent));
+		opacity: 0;
+	}
+
+	button.person-card--has-bio:is(:hover, :focus-visible) .person__photo::after {
+		opacity: 1;
+	}
+}
+
+@media (hover: none) {
+	button.person-card--has-bio .person__photo::after {
+		left: var(--space-2);
+		bottom: var(--space-2);
+		padding: var(--space-2);
+		border-radius: var(--radius-sm);
+		background: color-mix(in srgb, var(--col-navy) 88%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	button.person-card--has-bio .person__photo::after {
+		transition: none;
 	}
 }
 
@@ -1797,6 +2130,7 @@ button.person-card {
 	border: 0;
 	background-color: var(--col-white);
 	color: var(--col-ink);
+	border-radius: var(--radius-sm);
 	--col-heading: var(--col-navy);
 	--col-body: var(--col-ink);
 
@@ -1815,6 +2149,7 @@ button.person-card {
 		height: 2.5rem;
 		padding: 0;
 		border: 1px solid var(--col-navy);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		color: var(--col-navy);
 		cursor: pointer;
@@ -1905,6 +2240,7 @@ body:has(dialog[open]) {
 		display: flex;
 		flex-direction: column;
 		border: 1px solid var(--col-line);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		--col-heading: var(--col-navy);
 		--col-body: var(--col-ink);
@@ -1918,6 +2254,8 @@ body:has(dialog[open]) {
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
 		background-color: var(--col-grey-100);
+		border-start-start-radius: calc(var(--radius-sm) - 1px);
+		border-start-end-radius: calc(var(--radius-sm) - 1px);
 
 		img {
 			display: block;
@@ -1983,8 +2321,6 @@ body:has(dialog[open]) {
 		margin: 0 0 var(--space-1);
 		font-size: var(--fs-meta);
 		font-weight: var(--fw-600);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		color: var(--col-slate);
 	}
 
@@ -2070,8 +2406,9 @@ body:has(dialog[open]) {
 		}
 
 		&[aria-selected="true"] {
-			border-bottom-color: var(--col-navy);
-			color: var(--col-navy);
+			border-bottom-width: 4px;
+			border-bottom-color: var(--col-teal-deep);
+			color: var(--col-teal-deep);
 			font-weight: var(--fw-700);
 		}
 	}
@@ -2165,7 +2502,8 @@ body:has(dialog[open]) {
 
 	.programme__when {
 		font-variant-numeric: tabular-nums;
-		color: var(--col-slate);
+		color: var(--col-teal-deep);
+		font-weight: var(--fw-700);
 	}
 
 	.programme__what {
@@ -2237,8 +2575,10 @@ body:has(dialog[open]) {
 			width: auto;
 		}
 
+		/* The same deepening hover as the default button. */
 		&:is(:hover, :focus-visible) {
-			background-color: var(--col-navy);
+			border-color: var(--col-teal-900);
+			background-color: var(--col-teal-900);
 			color: var(--col-white);
 		}
 	}
@@ -2408,15 +2748,31 @@ body:has(dialog[open]) {
 		}
 	}
 
+	/* The image sits on an offset pale-teal block (the picture is not clipped, so the block can show past it). */
 	.text-media__media {
 		margin: 0;
-		overflow: hidden;
+		overflow: visible;
+		position: relative;
+		isolation: isolate;
+
+		&::before {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			inset: var(--space-3) calc(var(--space-3) * -1) calc(var(--space-3) * -1) var(--space-3);
+			background-color: var(--col-pale-teal);
+		}
 
 		img {
 			display: block;
+			position: relative;
 			width: 100%;
 			height: auto;
 		}
+	}
+
+	&.text-media--image-left .text-media__media::before {
+		inset: var(--space-3) var(--space-3) calc(var(--space-3) * -1) calc(var(--space-3) * -1);
 	}
 
 	/* Fixed shapes crop with object-fit; "native" keeps the upload's own proportions. */
@@ -2472,9 +2828,9 @@ body:has(dialog[open]) {
 			place-items: center;
 			width: 2.5rem;
 			height: 2.5rem;
-			background-color: var(--col-pale-teal);
+			background-color: var(--col-teal-600);
 			font-weight: var(--fw-700);
-			color: var(--col-navy);
+			color: var(--col-white);
 		}
 	}
 
@@ -2528,6 +2884,7 @@ body:has(dialog[open]) {
 		display: none;
 		align-items: center;
 		gap: 0.4em;
+		min-height: 2.75rem; /* marketing controls stand 44px or more */
 		margin-top: var(--space-3);
 		padding: 0;
 		border: 0;

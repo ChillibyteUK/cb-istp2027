@@ -222,7 +222,7 @@ src/
     quote.css / footnotes.css / toc.css  core/quote reset, [Footnote] list, [cb_toc] — styles for the inc/ features above
     tables.css / accordion.css  Opt-in, not imported by default
     utilities.css        GENERATED — do not hand-edit, see generate-utilities.js
-    design.css           The design layer (card roles, bands, murmuration watermark, title weights, states). Last import in theme.css; every rule sits under :root so it outranks a block's own rule without !important
+    design.css           Cross-cutting design rules only (block-title weight/size, teal band colour + murmuration watermark, Latest News band, section rhythm). Last import in theme.css; rules sit under :root so they outrank a block's own `.block .block__title`. Everything block-specific lives in that block's src/blocks/*.css
     blocks.css           GENERATED — concatenation of src/blocks/*.css
   blocks/               Block-specific CSS, separate from theme-wide src/css/.
                         {block-slug}.css — add_block.sh does NOT create this file;

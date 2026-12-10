@@ -26,6 +26,8 @@
 	z-index: 50;
 	color: var(--col-white);
 	background-color: var(--col-navy);
+	/* The header finishes with a thin brand-teal line, like the footer's top rule, so the navy bar ends cleanly against a white page. */
+	border-bottom: 2px solid var(--col-teal);
 
 	--col-body: var(--col-white);
 
@@ -154,4 +156,9 @@ body.admin-bar #masthead {
 	#masthead .navbar-collapse.is-open {
 		background-color: transparent;
 	}
+}
+
+/* The delegate portal's header has a thicker line, so it is obvious which site you are on. */
+body.is-portal #masthead {
+	border-bottom: 4px solid var(--col-teal);
 }

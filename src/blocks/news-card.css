@@ -6,15 +6,30 @@
 	display: flex;
 	flex-direction: column;
 	border: 1px solid var(--col-line);
+	border-radius: var(--radius-sm);
 	background-color: var(--col-white);
 	--col-heading: var(--col-navy);
 	color: var(--col-ink);
+	transition: border-color var(--transition), box-shadow var(--transition);
+
+	/* The hover is a 2px teal edge: the 1px border turned teal plus a 1px ring outside it. */
+	&:is(:hover, :focus-within) {
+		border-color: var(--col-teal-deep);
+		box-shadow: 0 0 0 1px var(--col-teal-deep);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
 }
 
 .news-card__media {
 	aspect-ratio: 3 / 2;
 	overflow: hidden;
 	background-color: var(--col-grey-300);
+	/* The picture sits inside the rounded border, so it takes the same curve (the border is 1px, hence the minus 1px). */
+	border-start-start-radius: calc(var(--radius-sm) - 1px);
+	border-start-end-radius: calc(var(--radius-sm) - 1px);
 
 	img {
 		display: block;
@@ -53,6 +68,7 @@
 	line-height: 1.25;
 	text-wrap: balance;
 
+	/* No underline, even on hover: the card's own edge is the cue that it is clickable. */
 	a {
 		color: inherit;
 		text-decoration: none;
@@ -61,11 +77,6 @@
 			content: "";
 			position: absolute;
 			inset: 0;
-		}
-
-		&:is(:hover, :focus-visible) {
-			text-decoration: underline;
-			text-underline-offset: 0.2em;
 		}
 	}
 }

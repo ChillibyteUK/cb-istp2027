@@ -71,6 +71,25 @@ select {
 	line-height: 1;
 	text-decoration: none;
 	cursor: pointer;
+	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+
+	/* The default (deep teal) button deepens on hover; the primary, light and outline buttons have their own hover. */
+	&:is(:hover, :focus-visible):not(.btn-primary, .btn-light, .btn-outline) {
+		border-color: var(--col-teal-900);
+		background-color: var(--col-teal-900);
+	}
+
+	&:active {
+		transform: translateY(1px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+
+		&:active {
+			transform: none;
+		}
+	}
 }
 
 .btn svg {

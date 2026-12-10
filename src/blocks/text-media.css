@@ -38,15 +38,31 @@
 		}
 	}
 
+	/* The image sits on an offset pale-teal block (the picture is not clipped, so the block can show past it). */
 	.text-media__media {
 		margin: 0;
-		overflow: hidden;
+		overflow: visible;
+		position: relative;
+		isolation: isolate;
+
+		&::before {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			inset: var(--space-3) calc(var(--space-3) * -1) calc(var(--space-3) * -1) var(--space-3);
+			background-color: var(--col-pale-teal);
+		}
 
 		img {
 			display: block;
+			position: relative;
 			width: 100%;
 			height: auto;
 		}
+	}
+
+	&.text-media--image-left .text-media__media::before {
+		inset: var(--space-3) var(--space-3) calc(var(--space-3) * -1) calc(var(--space-3) * -1);
 	}
 
 	/* Fixed shapes crop with object-fit; "native" keeps the upload's own proportions. */

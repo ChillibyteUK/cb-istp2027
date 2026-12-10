@@ -23,6 +23,8 @@
 		gap: var(--space-3);
 		height: 100%;
 		padding: var(--space-4);
+		border-top: 3px solid var(--col-teal-deep);
+		border-radius: var(--radius-sm);
 		background: var(--col-white);
 		--col-heading: var(--col-teal-deep);
 		--col-body: var(--col-ink);
@@ -37,6 +39,14 @@
 		background-color: var(--col-teal);
 		mask: var(--icon-url) left top / contain no-repeat;
 		-webkit-mask: var(--icon-url) left top / contain no-repeat;
+	}
+
+	/* Smaller icons on a phone. */
+	@media (max-width: 767px) {
+		.icon-cards__icon {
+			width: 2.25rem;
+			height: 2.25rem;
+		}
 	}
 
 	.icon-cards__card-title {
@@ -94,6 +104,13 @@
 		.icon-cards__link {
 			margin-top: auto;
 			padding-top: var(--space-3);
+		}
+
+		@media (max-width: 767px) {
+			.icon-cards__icon-box {
+				width: 2rem;
+				height: 2rem;
+			}
 		}
 	}
 }

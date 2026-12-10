@@ -30,8 +30,9 @@
 		}
 
 		&[aria-selected="true"] {
-			border-bottom-color: var(--col-navy);
-			color: var(--col-navy);
+			border-bottom-width: 4px;
+			border-bottom-color: var(--col-teal-deep);
+			color: var(--col-teal-deep);
 			font-weight: var(--fw-700);
 		}
 	}
@@ -125,7 +126,8 @@
 
 	.programme__when {
 		font-variant-numeric: tabular-nums;
-		color: var(--col-slate);
+		color: var(--col-teal-deep);
+		font-weight: var(--fw-700);
 	}
 
 	.programme__what {
@@ -197,8 +199,10 @@
 			width: auto;
 		}
 
+		/* The same deepening hover as the default button. */
 		&:is(:hover, :focus-visible) {
-			background-color: var(--col-navy);
+			border-color: var(--col-teal-900);
+			background-color: var(--col-teal-900);
 			color: var(--col-white);
 		}
 	}

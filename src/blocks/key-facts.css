@@ -35,10 +35,10 @@
 	/* The icon file is a mask over the icon colour, so any SVG/PNG takes it. */
 	.key-facts__icon {
 		grid-area: icon;
-		width: 1.5rem;
-		height: 1.5rem;
+		width: 2rem;
+		height: 2rem;
 		margin-bottom: var(--space-1);
-		background-color: var(--col-teal-deep);
+		background-color: var(--col-teal-600);
 		mask: var(--icon-url) center / contain no-repeat;
 		-webkit-mask: var(--icon-url) center / contain no-repeat;
 	}
@@ -52,7 +52,7 @@
 
 	.key-facts__value {
 		grid-area: value;
-		font-size: var(--fs-card-title);
+		font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
 		font-weight: var(--fw-700);
 		line-height: 1.2;
 		color: var(--col-navy);
@@ -84,6 +84,8 @@
 		}
 
 		.key-facts__icon {
+			width: 1.25rem;
+			height: 1.25rem;
 			margin-bottom: 0;
 		}
 	}

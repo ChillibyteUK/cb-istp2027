@@ -1,6 +1,7 @@
 #footer {
 	/* Slimmer than a content section: the client asked for a smaller footer. */
 	padding-block: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+	border-top: 4px solid var(--col-teal);
 	color: var(--col-white);
 	background: var(--col-navy);
 
@@ -79,7 +80,14 @@
 			display: inline-flex;
 			align-items: center;
 			min-height: 2rem; /* still above the 24px WCAG 2.2 target minimum */
-			text-decoration: underline;
+			font-size: 1.0625rem;
+			text-decoration: none; /* no resting underline: the hover (and the focus ring) is the cue */
+
+			&:hover {
+				text-decoration: underline;
+				text-decoration-thickness: 2px;
+				text-underline-offset: 0.25em;
+			}
 		}
 	}
 
@@ -100,7 +108,14 @@
 			display: inline-flex;
 			align-items: center;
 			min-height: 2rem; /* still above the 24px WCAG 2.2 target minimum */
-			text-decoration: underline;
+			font-size: 1.0625rem;
+			text-decoration: none;
+
+			&:hover {
+				text-decoration: underline;
+				text-decoration-thickness: 2px;
+				text-underline-offset: 0.25em;
+			}
 		}
 	}
 }

@@ -36,7 +36,7 @@ h6 {
 	font-weight: var(--fw-700);
 	line-height: var(--line-height-heading);
 	color: var(--col-heading);
-	letter-spacing: -0.015em;
+	letter-spacing: 0.01em;
 	text-wrap: balance;
 }
 
@@ -48,10 +48,12 @@ h1 {
 h2,
 .h2 {
 	font-size: var(--fs-h2);
+	letter-spacing: 0.01em;
 }
 h3,
 .h3 {
 	font-size: var(--fs-h3);
+	letter-spacing: 0.01em;
 }
 h4 {
 	font-size: var(--fs-h4);
@@ -210,5 +212,15 @@ ol {
 		background-color: var(--col-teal-deep);
 		mask: var(--icon-url) center / contain no-repeat;
 		-webkit-mask: var(--icon-url) center / contain no-repeat;
+	}
+
+	/* Smaller on a phone. */
+	@media (max-width: 767px) {
+		width: 2.5rem;
+		height: 2.5rem;
+
+		&::after {
+			inset: 0.625rem;
+		}
 	}
 }

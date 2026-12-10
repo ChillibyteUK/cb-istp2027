@@ -12,12 +12,20 @@
 		display: grid;
 		grid-template-columns: 1fr;
 		border: 1px solid var(--col-line);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		--col-heading: var(--col-navy);
 		color: var(--col-ink);
+		transition: border-color var(--transition), box-shadow var(--transition);
 
 		@media (min-width: 992px) {
 			grid-template-columns: 7fr 5fr;
+		}
+
+		/* The same 2px teal edge on hover as the other news cards. */
+		&:is(:hover, :focus-within) {
+			border-color: var(--col-teal-deep);
+			box-shadow: 0 0 0 1px var(--col-teal-deep);
 		}
 	}
 
@@ -25,10 +33,15 @@
 		aspect-ratio: 3 / 2;
 		overflow: hidden;
 		background-color: var(--col-grey-300);
+		/* The picture follows the card's curve: its top corners stacked, its left corners beside the text. */
+		border-start-start-radius: calc(var(--radius-sm) - 1px);
+		border-start-end-radius: calc(var(--radius-sm) - 1px);
 
 		@media (min-width: 992px) {
 			aspect-ratio: auto;
 			min-height: 20rem;
+			border-start-end-radius: 0;
+			border-end-start-radius: calc(var(--radius-sm) - 1px);
 		}
 
 		img {

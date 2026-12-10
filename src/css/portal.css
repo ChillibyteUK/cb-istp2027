@@ -93,3 +93,8 @@
 		color: var(--col-slate);
 	}
 }
+
+/* Inside the portal the light band tint is a shade deeper, so panels still read against the page. */
+body.is-portal {
+	--col-teal-50: var(--col-teal-100);
+}

@@ -37,9 +37,9 @@
 			place-items: center;
 			width: 2.5rem;
 			height: 2.5rem;
-			background-color: var(--col-pale-teal);
+			background-color: var(--col-teal-600);
 			font-weight: var(--fw-700);
-			color: var(--col-navy);
+			color: var(--col-white);
 		}
 	}
 
@@ -93,6 +93,7 @@
 		display: none;
 		align-items: center;
 		gap: 0.4em;
+		min-height: 2.75rem; /* marketing controls stand 44px or more */
 		margin-top: var(--space-3);
 		padding: 0;
 		border: 0;

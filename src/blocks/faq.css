@@ -23,6 +23,18 @@
 		text-wrap: balance;
 	}
 
+	/* The questions get the wider column (40 : 60, title to questions) from lg, where the two sit side by side.
+	   Breakpoint kept in sync with src/build/tokens.config.js. */
+	@media (min-width: 992px) {
+		.row {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+
+			> * {
+				grid-column: auto;
+			}
+		}
+	}
+
 	.faq__list {
 		display: grid;
 		gap: var(--space-2);
@@ -31,6 +43,7 @@
 	/* Native <details>: closed to start, keyboard and screen-reader friendly, no JS. */
 	.faq__item {
 		border: 1px solid var(--col-line);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		--col-heading: var(--col-navy);
 		color: var(--col-ink);
@@ -44,6 +57,8 @@
 			color: var(--col-navy);
 			cursor: pointer;
 			list-style: none;
+			/* The heading row sits inside the rounded border, so it follows the curve (the border is 1px, hence the minus 1px). */
+			border-radius: calc(var(--radius-sm) - 1px);
 
 			&::-webkit-details-marker {
 				display: none;
@@ -55,8 +70,15 @@
 			}
 		}
 
+		&[open] {
+			border-color: var(--col-teal-deep);
+		}
+
 		&[open] summary {
 			border-bottom: 1px solid var(--col-line);
+			border-end-start-radius: 0;
+			border-end-end-radius: 0;
+			background-color: var(--col-teal-50);
 		}
 	}
 

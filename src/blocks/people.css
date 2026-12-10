@@ -56,11 +56,11 @@
 /* The clickable variant (opens the biography modal). */
 button.person-card {
 	cursor: pointer;
+}
 
-	&:is(:hover, :focus-visible) .person__name {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
+.person__photo,
+.person-modal__photo {
+	border-radius: var(--radius-sm);
 }
 
 .person__photo {
@@ -74,6 +74,52 @@ button.person-card {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+}
+
+/* "View bio" over the photo, only where there is a biography. A pointer device gets a navy wash and
+   the words when the card is hovered or focused (the name does not underline as well). A touch screen
+   has no hover, so there it is a small label that is always on the photo. */
+button.person-card--has-bio .person__photo::after {
+	content: "View bio";
+	position: absolute;
+	color: var(--col-white);
+	font-size: var(--fs-meta);
+	font-weight: var(--fw-700);
+	line-height: 1;
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+	transition: opacity var(--transition);
+}
+
+@media (hover: hover) {
+	button.person-card--has-bio .person__photo::after {
+		inset: 0;
+		display: flex;
+		align-items: flex-end;
+		padding: var(--space-3);
+		background: linear-gradient(to top, color-mix(in srgb, var(--col-navy) 88%, transparent), color-mix(in srgb, var(--col-navy) 50%, transparent));
+		opacity: 0;
+	}
+
+	button.person-card--has-bio:is(:hover, :focus-visible) .person__photo::after {
+		opacity: 1;
+	}
+}
+
+@media (hover: none) {
+	button.person-card--has-bio .person__photo::after {
+		left: var(--space-2);
+		bottom: var(--space-2);
+		padding: var(--space-2);
+		border-radius: var(--radius-sm);
+		background: color-mix(in srgb, var(--col-navy) 88%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	button.person-card--has-bio .person__photo::after {
+		transition: none;
 	}
 }
 
@@ -117,6 +163,7 @@ button.person-card {
 	border: 0;
 	background-color: var(--col-white);
 	color: var(--col-ink);
+	border-radius: var(--radius-sm);
 	--col-heading: var(--col-navy);
 	--col-body: var(--col-ink);
 
@@ -135,6 +182,7 @@ button.person-card {
 		height: 2.5rem;
 		padding: 0;
 		border: 1px solid var(--col-navy);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		color: var(--col-navy);
 		cursor: pointer;

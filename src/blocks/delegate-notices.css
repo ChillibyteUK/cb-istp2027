@@ -10,13 +10,14 @@
 		}
 	}
 
-	/* A stack of outlined rows, one rule between each. White whatever the section background. */
+	/* A tinted panel, a hairline between the notices. */
 	.delegate-notices__list {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border: 1px solid var(--col-line);
-		background-color: var(--col-white);
+		border: 0;
+		border-radius: var(--radius-sm);
+		background-color: var(--col-teal-50);
 	}
 
 	.delegate-notices__item {

@@ -28,6 +28,7 @@
 		display: flex;
 		flex-direction: column;
 		border: 1px solid var(--col-line);
+		border-radius: var(--radius-sm);
 		background-color: var(--col-white);
 		--col-heading: var(--col-navy);
 		--col-body: var(--col-ink);
@@ -41,6 +42,8 @@
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
 		background-color: var(--col-grey-100);
+		border-start-start-radius: calc(var(--radius-sm) - 1px);
+		border-start-end-radius: calc(var(--radius-sm) - 1px);
 
 		img {
 			display: block;
@@ -106,8 +109,6 @@
 		margin: 0 0 var(--space-1);
 		font-size: var(--fs-meta);
 		font-weight: var(--fw-600);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		color: var(--col-slate);
 	}
 
