@@ -5,7 +5,7 @@ import EditorBlockShell from '../../_shared/EditorBlockShell';
 import RepeaterField from '../../_shared/RepeaterField';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { eyebrow, title, items } = attributes;
+	const { eyebrow, title, items, emptyText } = attributes;
 	const blockProps = useBlockProps( { className: 'container cb-istp2027-editor-block' } );
 
 	return (
@@ -29,6 +29,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{ name: 'message', label: __( 'Message', 'cb-istp2027' ), type: 'textarea' },
 				] }
 				emptyRow={ { date: '', message: '' } }
+			/>
+			<TextControl
+				label={ __( 'Text to show when there are no notices (optional)', 'cb-istp2027' ) }
+				help={ __( 'e.g. "There are no notices at the moment." Shown in place of the list; leave empty to show just the title.', 'cb-istp2027' ) }
+				value={ emptyText }
+				onChange={ ( value ) => setAttributes( { emptyText: value } ) }
 			/>
 		</EditorBlockShell>
 	);

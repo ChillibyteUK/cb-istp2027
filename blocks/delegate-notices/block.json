@@ -7,9 +7,22 @@
 	"icon": "bell",
 	"description": "A title beside a list of dated notices, each with a bell icon, a date and a short message.",
 	"attributes": {
-		"eyebrow": { "type": "string", "default": "" },
-		"title": { "type": "string", "default": "Delegate notices" },
-		"items": { "type": "array", "default": [] }
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": "Delegate notices"
+		},
+		"items": {
+			"type": "array",
+			"default": []
+		},
+		"emptyText": {
+			"type": "string",
+			"default": ""
+		}
 	},
 	"supports": {
 		"anchor": true,

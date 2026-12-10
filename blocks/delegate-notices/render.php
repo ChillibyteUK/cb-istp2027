@@ -31,7 +31,10 @@ usort(
 	}
 );
 
-if ( ! $title && ! $items ) {
+// With no notices the block shows the "no notices" text instead of the list, if one is set.
+$empty_text = trim( (string) ( $attributes['emptyText'] ?? '' ) );
+
+if ( ! $title && ! $items && '' === $empty_text ) {
 	return;
 }
 
@@ -98,6 +101,12 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'delegate-
 						<?php
 					}
 					?>
+				</div>
+				<?php
+			} elseif ( '' !== $empty_text ) {
+				?>
+				<div class="col-12 col-lg-6 reveal" style="--reveal-delay: 0.12s">
+					<p class="delegate-notices__empty"><?php echo esc_html( $empty_text ); ?></p>
 				</div>
 				<?php
 			}
