@@ -139,6 +139,21 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 														? __( 'Replace', 'cb-istp2027' )
 														: __( 'Select', 'cb-istp2027' ) }
 												</Button>
+												{ row[ field.name ] ? (
+													<Button
+														variant="tertiary"
+														size="small"
+														isDestructive
+														onClick={ () =>
+															updateRow( index, {
+																[ field.name ]: 0,
+																[ `${ field.name }Url` ]: '',
+															} )
+														}
+													>
+														{ __( 'Remove', 'cb-istp2027' ) }
+													</Button>
+												) : null }
 											</div>
 										) }
 									/>

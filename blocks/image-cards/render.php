@@ -55,7 +55,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 					$subtitle = trim( (string) ( $card['subtitle'] ?? '' ) );
 					$intro    = trim( (string) ( $card['intro'] ?? '' ) );
 					?>
-					<li class="image-cards__card">
+					<li class="image-cards__card<?php echo $image_id ? '' : ' image-cards__card--no-image'; ?>">
 						<?php
 						if ( $image_id ) {
 							?>

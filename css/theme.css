@@ -3450,10 +3450,18 @@ article h2[id] {
 	}
 		}
 .image-cards .image-cards__body {
+		flex: 1;
 		display: grid;
 		gap: var(--space-1);
 		align-content: start;
 		padding: var(--space-3);
+	}
+/* No image: the text section takes the whole card, on a light tint, centred, so the card
+	   holds its place in the row beside the cards that have a picture. */
+.image-cards .image-cards__card--no-image .image-cards__body {
+		align-content: center;
+		padding: var(--space-4);
+		background-color: var(--col-teal-50);
 	}
 .image-cards .image-cards__meta {
 		margin: 0;
