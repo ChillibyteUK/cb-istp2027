@@ -5,7 +5,7 @@ import EditorBlockShell from '../../_shared/EditorBlockShell';
 import RepeaterField from '../../_shared/RepeaterField';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { title, headingLevel, columns, cards, paddingTop, paddingBottom } = attributes;
+	const { title, headingLevel, columns, cards, emptyText, paddingTop, paddingBottom } = attributes;
 	const blockProps = useBlockProps( { className: 'container cb-istp2027-editor-block' } );
 
 	return (
@@ -50,6 +50,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{ name: 'intro', label: __( 'Short intro', 'cb-istp2027' ), type: 'textarea' },
 				] }
 				emptyRow={ { image: 0, imageUrl: '', meta: '', title: '', subtitle: '', intro: '' } }
+			/>
+			<TextControl
+				label={ __( 'Text to show when there are no cards (optional)', 'cb-istp2027' ) }
+				help={ __( 'e.g. "Details to be announced." Shown in place of the cards; leave empty to show just the title.', 'cb-istp2027' ) }
+				value={ emptyText }
+				onChange={ ( value ) => setAttributes( { emptyText: value } ) }
 			/>
 			<div className="cb-istp2027-editor-field-pair">
 				<ToggleControl

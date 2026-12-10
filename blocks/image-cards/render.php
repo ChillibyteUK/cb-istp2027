@@ -23,7 +23,10 @@ $cards = array_values(
 	)
 );
 
-if ( ! $title && ! $cards ) {
+// With no cards the block shows the "nothing here yet" text instead of the grid, if one is set.
+$empty_text = trim( (string) ( $attributes['emptyText'] ?? '' ) );
+
+if ( ! $title && ! $cards && '' === $empty_text ) {
 	return;
 }
 
@@ -89,6 +92,10 @@ $wrapper_attributes = get_block_wrapper_attributes(
 				}
 				?>
 			</ul>
+			<?php
+		} elseif ( '' !== $empty_text ) {
+			?>
+			<p class="image-cards__empty"><?php echo esc_html( $empty_text ); ?></p>
 			<?php
 		}
 		?>

@@ -30,6 +30,10 @@
 		"cards": {
 			"type": "array",
 			"default": []
+		},
+		"emptyText": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {

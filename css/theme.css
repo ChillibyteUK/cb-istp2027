@@ -3379,6 +3379,15 @@ article h2[id] {
 		margin: 0 0 var(--space-4);
 		text-wrap: balance;
 	}
+/* The "no cards" text, as a quiet outlined panel the width of the grid. */
+.image-cards .image-cards__empty {
+		margin: 0;
+		padding: var(--space-4);
+		border: 1px solid var(--col-line);
+		border-radius: var(--radius-sm);
+		background-color: var(--col-white);
+		color: var(--col-ink);
+	}
 /* One column on small screens; two (or three) from lg. */
 .image-cards .image-cards__list {
 		display: grid;
