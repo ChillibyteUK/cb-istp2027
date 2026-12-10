@@ -5,10 +5,20 @@
 	"title": "People by Role",
 	"category": "cb-istp2027",
 	"icon": "groups",
-	"description": "Everyone in the People list, grouped under their role (Representatives, Moderator…). Each card opens a biography modal.",
+	"description": "Everyone in the People list, grouped under their role (Representatives, Moderator\u2026). Each card opens a biography modal.",
 	"attributes": {
-		"roles": { "type": "array", "default": [] },
-		"headingLevel": { "type": "string", "default": "h2" }
+		"roles": {
+			"type": "array",
+			"default": []
+		},
+		"headingLevel": {
+			"type": "string",
+			"default": "h2"
+		},
+		"hiddenRoles": {
+			"type": "array",
+			"default": []
+		}
 	},
 	"supports": {
 		"anchor": true,

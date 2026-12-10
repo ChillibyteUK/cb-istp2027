@@ -25,6 +25,9 @@ $roles    = $role_ids
 		)
 	);
 
+// Roles whose heading is hidden on screen. The heading stays in the page for screen readers, so the group keeps its name.
+$hidden_role_ids = array_map( 'absint', (array) ( $attributes['hiddenRoles'] ?? array() ) );
+
 $groups = '';
 if ( ! is_wp_error( $roles ) ) {
 	foreach ( $roles as $role ) {
@@ -61,7 +64,8 @@ if ( ! is_wp_error( $roles ) ) {
 			continue;
 		}
 
-		$heading = '<' . $level . ' class="people__title reveal">' . esc_html( $role->name ) . '</' . $level . '>';
+		$is_hidden = in_array( (int) $role->term_id, $hidden_role_ids, true );
+		$heading   = '<' . $level . ' class="people__title ' . ( $is_hidden ? 'screen-reader-text' : 'reveal' ) . '">' . esc_html( $role->name ) . '</' . $level . '>';
 		$groups .= '<div class="people__group">' . $heading . '<ul class="people__list">' . $cards . '</ul></div>';
 	}
 }
