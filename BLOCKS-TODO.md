@@ -49,6 +49,7 @@ Not reviewed in detail: Home menu dropdown frames, "Note for developers" sticky 
 - [x] **Contact cards** — done via `icon-cards` (Card layout: icon above, outlined; per-card link incl. mailto:/tel:) — was: Contact cards — icon, title, description, mailto link (Contact, Press office)
 - [x] **Previous Summit Cards** (`previous-summits`, done — single-use block; nested documents repeater) — was: Summit cards (Previous summits) — host image, year/country eyebrow, city–dates, theme, summary, external link, "Outcomes & reports" disclosure
 - [x] **Image Cards** (`image-cards`) — done: 2 or 3 columns, image, optional `meta · meta`, title, optional subtitle, short intro (portal visit options / hotel details)
+- [x] **Map** (`map`) — done: 50:50, title (h2) and address (rich text) left, Google embed right, background colour support; only google.com/maps/embed links are accepted
 - [ ] **Media assets grid** — thumbnail + label + download icon (Press)
 
 ### Themes

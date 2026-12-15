@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-istp2027/map",
+	"title": "Map",
+	"category": "cb-istp2027",
+	"icon": "location-alt",
+	"description": "A title and an address on the left, a Google map on the right (50:50), from a Google Maps embed link.",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"address": { "type": "string", "default": "" },
+		"embedUrl": { "type": "string", "default": "" },
+		"mapTitle": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"background": true,
+			"text": false,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

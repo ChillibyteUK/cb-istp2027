@@ -1,0 +1,30 @@
+.map-block {
+	padding-block: var(--space-5);
+
+	/* Transparent unless a background colour is chosen in the editor. */
+	.map-block__title {
+		margin: 0 0 var(--space-3);
+		text-wrap: balance;
+	}
+
+	.map-block__address {
+		font-style: normal;
+		color: var(--col-body);
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	/* The map fills its column at a steady shape, and the whole column on a phone. */
+	.map-block__map {
+		iframe {
+			display: block;
+			width: 100%;
+			aspect-ratio: 4 / 3;
+			border: 0;
+			border-radius: var(--radius-sm);
+			background-color: var(--col-grey-100);
+		}
+	}
+}
