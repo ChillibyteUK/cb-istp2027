@@ -63,7 +63,9 @@ function cb_istp2027_footer_logos_html( $class, $colour = false ) {
 			continue;
 		}
 
-		$items .= '<li>' . wp_get_attachment_image( $logo_id, 'medium', false, array( 'alt' => $footer_logo['name'] ?? '' ) ) . '</li>';
+		// Alt text comes from the image itself (Media Library); the logo's name in settings is only the fallback if that's empty.
+		$logo_alt = trim( (string) get_post_meta( $logo_id, '_wp_attachment_image_alt', true ) );
+		$items   .= '<li>' . wp_get_attachment_image( $logo_id, 'medium', false, array( 'alt' => $logo_alt ? $logo_alt : ( $footer_logo['name'] ?? '' ) ) ) . '</li>';
 	}
 
 	return $items ? '<ul class="' . esc_attr( $class ) . '">' . $items . '</ul>' : '';

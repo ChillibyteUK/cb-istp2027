@@ -14,7 +14,7 @@ The website is run by the ISTP 2027 Secretariat on behalf of the Department for 
 
 ## How accessible this website is
 
-We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. We believe the website meets most of these requirements, but we have not yet had it independently audited, so we describe it as **partially compliant** with WCAG 2.2 AA. The known issues are listed below.
+The standard this website is required to meet is the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. It was designed and built to meet that standard, and in many places it goes further and also meets the additional WCAG 2.2 AA requirements, for example minimum touch-target size. We believe the website meets most of the requirements, but we have not yet had it independently audited, so we describe it as **partially compliant** with WCAG 2.1 AA. The known issues are listed below.
 
 ## Non-accessible content
 
@@ -22,7 +22,7 @@ The content listed below is not fully accessible.
 
 **Content we are fixing**
 
-- Some links share the same text, such as "Read more", and go to different pages. This does not meet WCAG 2.4.4 (Link Purpose, in context). [Target date: ___]
+- Some links share the same text, such as "Read more", and go to different pages. This does not meet WCAG 2.1 success criterion 2.4.4 (Link Purpose, in context). This is a matter of page copy, which we are editing. [Target date: ___]
 - Some organisation logos have short alt text such as "DfE" and "EI" rather than the full name. This does not meet WCAG 1.1.1 (Non-text Content). [Target date: ___]
 
 **Content outside our control**
@@ -56,7 +56,7 @@ The Equality and Human Rights Commission (EHRC) is responsible for enforcing the
 
 The ISTP 2027 Secretariat is committed to making its website accessible, in accordance with the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018.
 
-This website is partially compliant with the Web Content Accessibility Guidelines version 2.2 AA standard, due to the non-compliances listed above.
+This website is partially compliant with the Web Content Accessibility Guidelines version 2.1 AA standard, due to the non-compliances listed above. It also meets many of the additional WCAG 2.2 AA criteria.
 
 ## How we tested this website
 
@@ -71,7 +71,7 @@ We have not yet had an independent accessibility audit. [Update this section if 
 
 ## What we are doing to improve accessibility
 
-- We test new pages and features against WCAG 2.2 AA before they are published.
+- We test new pages and features against WCAG 2.1 AA, and 2.2 AA where practical, before they are published.
 - We will review this statement at least once a year, and whenever the website changes significantly.
 
 This statement was prepared on [date]. It was last reviewed on [date].
