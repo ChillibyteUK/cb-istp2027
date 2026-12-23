@@ -129,7 +129,7 @@ if ( $active_cat && ! in_array( $active_cat, wp_list_pluck( $categories, 'slug' 
 			<?php
 		}
 		?>
-		<p class="screen-reader-text" role="status" aria-live="polite" data-news-status><?php echo esc_html( $results['status'] ); ?></p>
+		<p class="visually-hidden" role="status" aria-live="polite" data-news-status><?php echo esc_html( $results['status'] ); ?></p>
 		<ul class="news-listing__list" data-news-list>
 			<?php
 			if ( $results['cards'] ) {

@@ -130,7 +130,9 @@ ol {
 	padding-left: var(--space-4);
 }
 
-.visually-hidden {
+/* .screen-reader-text is WordPress's name for the same thing; core only styles it in the admin bar, so the theme must. */
+.visually-hidden,
+.screen-reader-text {
 	position: absolute !important;
 	width: 1px !important;
 	height: 1px !important;

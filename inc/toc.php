@@ -33,10 +33,12 @@ function cb_istp2027_collect_h2s( $html ) {
 		return $entries;
 	}
 
+	// Every id already in the markup, not just on h2s: an FAQ block puts its slug on the <section>, and a generated
+	// h2 id equal to it would be a duplicate id (breaks anchors and aria references).
 	$used_ids = array();
-	foreach ( $matches as $match ) {
-		if ( preg_match( '/\sid\s*=\s*(["\'])(.*?)\1/i', $match[1], $id_match ) ) {
-			$used_ids[] = html_entity_decode( $id_match[2], ENT_QUOTES, 'UTF-8' );
+	if ( preg_match_all( '/\sid\s*=\s*(["\'])(.*?)\1/i', $html, $all_ids ) ) {
+		foreach ( $all_ids[2] as $existing_id ) {
+			$used_ids[] = html_entity_decode( $existing_id, ENT_QUOTES, 'UTF-8' );
 		}
 	}
 
