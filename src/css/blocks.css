@@ -131,7 +131,13 @@
 		border-bottom: 1px solid var(--col-line);
 	}
 
+	/* The numeral is generated, not text, so it isn't mistaken for a heading (WCAG 1.3.1) and screen readers never hear a stray "1". */
+	.cards__list {
+		counter-reset: card-n;
+	}
+
 	.cards__number {
+		counter-increment: card-n;
 		flex: none;
 		display: grid;
 		place-items: center;
@@ -140,6 +146,10 @@
 		background-color: var(--col-pale-teal);
 		font-weight: var(--fw-700);
 		color: var(--col-navy);
+	}
+
+	.cards__number::before {
+		content: counter(card-n);
 	}
 
 	/* The icon file is a mask over brand teal, so any SVG/PNG takes the colour. */
@@ -1385,6 +1395,8 @@
 	}
 
 	.key-facts__value {
+		margin: 0;
+		letter-spacing: normal;
 		grid-area: value;
 		font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
 		font-weight: var(--fw-700);

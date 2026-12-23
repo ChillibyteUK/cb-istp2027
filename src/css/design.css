@@ -68,9 +68,13 @@
 		}
 	}
 
+	/* On the teal bands the particles are a darker teal, not white: white text over lightened dots drops below 4.5:1
+	   (WCAG 1.4.3), whereas darker dots can only raise its contrast. On the pale bands white dots lighten the
+	   background behind dark text, which is also safe. */
 	.has-teal-background-color::before,
 	.cta--site::before {
-		opacity: 0.16;
+		background-color: var(--col-teal-900);
+		opacity: 0.5;
 	}
 
 	/* Every other band mirrors it to the left and shrinks it, so successive bands do not repeat. */

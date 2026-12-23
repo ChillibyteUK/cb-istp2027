@@ -51,6 +51,8 @@
 	}
 
 	.key-facts__value {
+		margin: 0;
+		letter-spacing: normal;
 		grid-area: value;
 		font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
 		font-weight: var(--fw-700);

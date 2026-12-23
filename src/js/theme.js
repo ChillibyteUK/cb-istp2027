@@ -9,6 +9,7 @@ import { initCopyLink } from './copy-link';
 import { initDelegateNotices } from './delegate-notices';
 import { initProgramme } from './programme';
 import { initAccordions } from './accordion';
+import { initLinkA11y } from './a11y';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initReveal();
@@ -22,4 +23,5 @@ document.addEventListener('DOMContentLoaded', () => {
 	initDelegateNotices();
 	initProgramme();
 	initAccordions();
+	initLinkA11y();
 });

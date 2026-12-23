@@ -1,4 +1,3 @@
-</main>
 
 <?php
 // Site-wide CTA (Site-Wide Settings → Footer). Same markup/CSS as the Landing CTA block.
@@ -45,6 +44,8 @@ $menu_prefix    = $in_portal ? 'portal-footer' : 'footer';
 $show_menus     = ! $in_portal || cb_istp2027_portal_authorised();
 $portal_contact = $in_portal ? cb_istp2027_portal_contact_link() : null;
 ?>
+</main>
+
 <footer id="footer">
 	<div class="container">
 		<div class="footer__inner">

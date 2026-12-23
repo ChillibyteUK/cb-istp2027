@@ -48,7 +48,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'key-facts
 
 					if ( ! empty( $item['value'] ) ) {
 						?>
-						<strong class="key-facts__value"><?php echo esc_html( $item['value'] ); ?></strong>
+						<h2 class="key-facts__value"><?php echo esc_html( $item['value'] ); ?></h2>
 						<?php
 					}
 					?>

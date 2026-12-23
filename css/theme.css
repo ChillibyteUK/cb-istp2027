@@ -2429,7 +2429,12 @@ article h2[id] {
 		padding: var(--space-3) var(--space-4);
 		border-bottom: 1px solid var(--col-line);
 	}
+/* The numeral is generated, not text, so it isn't mistaken for a heading (WCAG 1.3.1) and screen readers never hear a stray "1". */
+.cards .cards__list {
+		counter-reset: card-n;
+	}
 .cards .cards__number {
+		counter-increment: card-n;
 		flex: none;
 		display: grid;
 		place-items: center;
@@ -2438,6 +2443,9 @@ article h2[id] {
 		background-color: var(--col-pale-teal);
 		font-weight: var(--fw-700);
 		color: var(--col-navy);
+	}
+.cards .cards__number::before {
+		content: counter(card-n);
 	}
 /* The icon file is a mask over brand teal, so any SVG/PNG takes the colour. */
 .cards .cards__icon {
@@ -3541,6 +3549,8 @@ article h2[id] {
 		color: var(--col-slate);
 	}
 .key-facts .key-facts__value {
+		margin: 0;
+		letter-spacing: normal;
 		grid-area: value;
 		font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
 		font-weight: var(--fw-700);
@@ -5284,8 +5294,12 @@ body.is-portal #masthead {
 			-webkit-mask: url("../img/murmuration-watermark.svg") 100% 100% / 200% auto no-repeat;
 			pointer-events: none;
 		}
+/* On the teal bands the particles are a darker teal, not white: white text over lightened dots drops below 4.5:1
+	   (WCAG 1.4.3), whereas darker dots can only raise its contrast. On the pale bands white dots lighten the
+	   background behind dark text, which is also safe. */
 :root .has-teal-background-color::before,:root .cta--site::before {
-		opacity: 0.16;
+		background-color: var(--col-teal-900);
+		opacity: 0.5;
 	}
 /* Every other band mirrors it to the left and shrinks it, so successive bands do not repeat. */
 :root :is(.has-pale-teal-background-color,.has-teal-background-color,.cta--site):nth-of-type(even)::before {

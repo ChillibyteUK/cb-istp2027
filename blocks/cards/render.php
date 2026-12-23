@@ -90,7 +90,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 								}
 							} else {
 								?>
-								<span class="cards__number" aria-hidden="true"><?php echo (int) ( $index + 1 ); ?></span>
+								<span class="cards__number" aria-hidden="true"></span>
 								<?php
 							}
 
